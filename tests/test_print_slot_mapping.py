@@ -78,7 +78,7 @@ class PrintSlotMappingTests(unittest.TestCase):
                     machine_type=20030,
                     machine_name="Test Printer",
                     id=1,
-                    multi_color_box=[data],
+                    multi_color_box=[self._box(-1, ["PLA"] * 4), data],
                     ignore_init_errors=True,
                 )
                 self.assertEqual(printer.print_slot_numbers_to_indices([4, 5]), [0, 1])
@@ -89,6 +89,7 @@ class PrintSlotMappingTests(unittest.TestCase):
             machine_type=20030,
             machine_name="Anycubic Kobra X",
             id=1,
+            multi_color_box=[self._box(-1, ["PLA"] * 4), self._box(0, ["PLA"] * 4)],
             ignore_init_errors=True,
         )
 
@@ -103,6 +104,7 @@ class PrintSlotMappingTests(unittest.TestCase):
             machine_type=20030,
             machine_name="Anycubic Kobra X",
             id=1,
+            multi_color_box=[self._box(-1, ["PLA"] * 4), self._box(0, ["PLA"] * 4)],
             ignore_init_errors=True,
         )
 

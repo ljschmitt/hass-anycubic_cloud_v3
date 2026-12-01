@@ -1982,6 +1982,11 @@ class AnycubicPrinter:
         return None
 
     @property
+    def has_print_material_sources(self) -> bool:
+        """An internal Kobra X rack can supply print material without an ACE."""
+        return self.primary_multi_color_box is not None or self.kobra_x_internal_material_rack is not None
+
+    @property
     def secondary_multi_color_box(self) -> AnycubicMultiColorBox | None:
         if self.connected_ace_units > 1:
             assert self._multi_color_box
@@ -2642,6 +2647,17 @@ class AnycubicPrinter:
         if not self._multi_color_box:
             return list()
 
+        if self.is_kobra_x:
+            for slot_index in slot_index_list:
+                box_id, local_slot_index = divmod(slot_index, 4)
+                box_index = self._multi_color_box_index_by_id(box_id)
+                if (
+                    box_index is None
+                    or local_slot_index >= len(self._multi_color_box[box_index].slots)
+                    or (slot_index == -1 and self.connected_ace_units > 0)
+                ):
+                    raise AnycubicAPIError(ErrorsGeneral.unavailable_material_slot.format(slot_index))
+
         highest_box = max(slot_index_list) // 4
 
         material_source_units = len(self._multi_color_box)
@@ -2784,7 +2800,10 @@ class AnycubicPrinter:
         """Translate visible one-based material accesses to protocol indices."""
         if self.is_kobra_x:
             # Kobra X exposes its internal rack as box -1 and its first ACE as
-            # box 0. Accesses 1-3 are rack slots; access 4 starts the ACE.
+            # box 0. Without an ACE all four rack slots remain selectable.
+            # With an ACE, rack slot 4 is its feed and access 4 starts the ACE.
+            if self.connected_ace_units == 0:
+                return [slot_number - 5 for slot_number in slot_number_list]
             return [
                 slot_number - 5 if slot_number < 4 else slot_number - 4
                 for slot_number in slot_number_list
