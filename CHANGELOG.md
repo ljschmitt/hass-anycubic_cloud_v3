@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2
+
+- Fix Kobra X rack-only print selection: visible slots 1–4 map to protocol indices -4..-1 when no external ACE is connected. Keep existing ACE numbering (4–7 and 8–11) and reserve the internal feed when an ACE is present. [#52](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/52)
+- Accept a Kobra X internal rack as a print material source in cloud-file, cloud-G-code and both upload-and-print paths. Preserve existing ACE mapping requirements for other printers and for X setups with ACEs.
+- Reject unavailable Kobra X material sources and the reserved ACE feed instead of sending an empty or incorrect mapping. Add offline regression coverage for rack-only X, one/two ACEs, repeated colors, local/USB and cloud/upload printing, and standard printer numbering. Hardware print confirmation for the rack-only X remains pending.
+- Synchronize the integration, panel and bundled/standalone card releases as 0.5.2.
+
 ## 0.5.1
 
 - Hide unknown or invalid spool-fill labels in the panel and dashboard card; retain valid estimates including 0% and 100%. Backend unknown values, spool materials, colors and controls remain unchanged.

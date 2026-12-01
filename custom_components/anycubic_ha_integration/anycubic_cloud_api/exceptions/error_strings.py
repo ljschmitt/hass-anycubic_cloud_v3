@@ -17,6 +17,9 @@ class ErrorsGeneral:
     no_slot_list_for_ace = str(
         "Must supply a slot list when using ACE."
     )
+    unavailable_material_slot = str(
+        "Selected material slot index {0} is unavailable."
+    )
     name_change_fail_revert = str(
         "Failed to change printer name, reverted to previous."
     )

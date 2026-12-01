@@ -1966,7 +1966,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         if printer is None:
             raise AnycubicAPIError(ErrorsGeneral.no_printer_to_print)
 
-        if ams_box_mapping and not printer.primary_multi_color_box:
+        if ams_box_mapping and not printer.has_print_material_sources:
             raise AnycubicAPIError(ErrorsGeneral.no_ace_for_map)
 
         if ams_box_mapping is None and printer.primary_multi_color_box:
@@ -2004,7 +2004,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         if printer is None:
             raise AnycubicAPIError(ErrorsGeneral.no_printer_to_print)
 
-        if slot_index_list is not None and not printer.primary_multi_color_box:
+        if slot_index_list is not None and not printer.has_print_material_sources:
             raise AnycubicAPIError(ErrorsGeneral.no_ace_for_slot_list)
 
         if slot_index_list is None and printer.primary_multi_color_box:
@@ -2064,7 +2064,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         if printer is None:
             raise AnycubicAPIError(ErrorsGeneral.no_printer_to_print)
 
-        if slot_index_list is not None and not printer.primary_multi_color_box:
+        if slot_index_list is not None and not printer.has_print_material_sources:
             raise AnycubicAPIError(ErrorsGeneral.no_ace_for_slot_list)
 
         if slot_index_list is None and printer.primary_multi_color_box:
@@ -2101,7 +2101,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         if printer is None:
             raise AnycubicAPIError(ErrorsGeneral.no_printer_to_print)
 
-        if slot_index_list is not None and not printer.primary_multi_color_box:
+        if slot_index_list is not None and not printer.has_print_material_sources:
             raise AnycubicAPIError(ErrorsGeneral.no_ace_for_slot_list)
 
         if slot_index_list is None and printer.primary_multi_color_box:
