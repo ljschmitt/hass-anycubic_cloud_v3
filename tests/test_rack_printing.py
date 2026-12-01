@@ -13,13 +13,12 @@ import test_print_slot_mapping as mapping_tests
 ROOT = Path(__file__).resolve().parents[1] / "custom_components/anycubic_ha_integration"
 sys.path.insert(0, str(ROOT))
 
-from anycubic_cloud_api.data_models.print_response import AnycubicPrintResponse  # noqa: E402
 from anycubic_cloud_api.const.enums import AnycubicOrderID  # noqa: E402
+from anycubic_cloud_api.data_models.orders import AnycubicProjectCtrlOrderRequest, AnycubicStartPrintRequestCloud  # noqa: E402
+from anycubic_cloud_api.data_models.print_response import AnycubicPrintResponse  # noqa: E402
 from anycubic_cloud_api.data_models.printer import AnycubicPrinter  # noqa: E402
 from anycubic_cloud_api.exceptions.error_strings import ErrorsGcodeParsing, ErrorsGeneral  # noqa: E402
 from anycubic_cloud_api.exceptions.exceptions import AnycubicAPIError, AnycubicGcodeParsingError  # noqa: E402
-from anycubic_cloud_api.data_models.orders import AnycubicProjectCtrlOrderRequest, AnycubicStartPrintRequestCloud  # noqa: E402
-
 
 NAMES = {"print_with_cloud_file_id", "print_with_cloud_gcode_id", "print_and_upload_save_in_cloud", "print_and_upload_no_cloud_save"}
 tree = ast.parse((ROOT / "anycubic_cloud_api/api/functions.py").read_text(encoding="utf-8"))
