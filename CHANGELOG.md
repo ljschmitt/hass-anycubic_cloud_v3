@@ -1,9 +1,17 @@
 # Changelog
 
+## 0.5.4
+
+- Register Anycubic printer devices through the DeviceInfo-aware registry API on modern Home Assistant, avoiding the HA 2026.12 dictionary-unpacking deprecation. Retain the previous registration path for older supported HA versions; device/entity identities and printer settings are unchanged.
+
+- Ship the pinned Agora SDK as a separate same-origin module and import it only for an explicitly opened Agora camera in a secure context. Avoid eager SDK initialization during ordinary panel/card loading; preserve Kinesis/local cameras and cancel a pending camera start if the viewer closes during SDK loading.
+- Document obsolete duplicate dashboard resources and malformed CSS string lists in additional button-card configurations. These are local dashboard configuration repairs; no printer-specific settings are included in the release.
+- Rebuild and synchronize integration, panel, bundled card and optional standalone card as 0.5.4. #52 was confirmed on 0.5.3 by a rack-only X owner.
+
 ## 0.5.3
 
 - Correct outgoing `ams_index` values to 0–3 for Kobra X rack selections 1–4 only when no external ACE is connected. Keep negative indices for internal source lookup so colors, materials and repeated paint assignments remain correct. [#52](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/52)
-- Fix the remaining 0.5.2 protocol mismatch: a reporter reproduced abort code 10111 with -4 and completed two two-color prints with wire indices 0–3. The complete 0.5.3 release still awaits that reporter's hardware confirmation.
+- Fix the remaining 0.5.2 protocol mismatch: a reporter reproduced abort code 10111 with -4 and completed two two-color prints with wire indices 0–3. The reporter subsequently confirmed cloud print starts with all four rack slots on released 0.5.3 without error 10111.
 - Preserve ACE-equipped X mappings, reserved-feed validation and other printer mappings. Regression tests verify the serialized wire values rather than assuming they match internal lookup indices, including cloud/upload and local/USB paths.
 - Synchronize integration, rebuilt panel and bundled/standalone card as 0.5.3 without changing card configuration or entity IDs.
 

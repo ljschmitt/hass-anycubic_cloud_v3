@@ -25,6 +25,7 @@ from .helpers import extract_panel_card_config
 PANEL_URL = "/anycubic-cloud-panel-static"
 HARDWARE_IMAGES_URL = "/anycubic-cloud-hardware"
 CARD_URL = "/anycubic-cloud-card.js"
+AGORA_SDK_URL = "/anycubic-cloud-agora-sdk.mjs"
 
 
 def process_card_config(
@@ -71,6 +72,11 @@ async def async_register_panel(
                 [
                     StaticPathConfig(HARDWARE_IMAGES_URL, os.path.join(root_dir, "hardware_images"), cache_headers=False),
                     StaticPathConfig(CARD_URL, os.path.join(root_dir, PANEL_FOLDER, "dist", "anycubic-card.js"), cache_headers=False),
+                    StaticPathConfig(
+                        AGORA_SDK_URL,
+                        os.path.join(root_dir, PANEL_FOLDER, "dist", "anycubic-agora-sdk.mjs"),
+                        cache_headers=False,
+                    ),
                 ]
             )
             domain_data["frontend_assets_registered"] = True

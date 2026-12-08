@@ -870,10 +870,17 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 data_dict,
                 printer_id,
             )
-            printer_device = dev_reg.async_get_or_create(
-                config_entry_id=self.entry.entry_id,
-                **printer_device_info,
-            )
+            if hasattr(dev_reg, "async_get_or_create_from_info"):
+                printer_device = dev_reg.async_get_or_create_from_info(
+                    config_entry_id=self.entry.entry_id,
+                    device_info=printer_device_info,
+                )
+            else:
+                # HA before 2026.11 still uses a plain DeviceInfo dictionary.
+                printer_device = dev_reg.async_get_or_create(
+                    config_entry_id=self.entry.entry_id,
+                    **printer_device_info,
+                )
             self._printer_device_map[printer_device.id] = printer_id
 
     async def _check_or_save_tokens(self) -> None:
