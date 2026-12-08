@@ -284,3 +284,5 @@ The `DeviceInfo.keys()` warning concerns registration of Anycubic 3D printers, n
 ### Browser console: additional dashboard resources
 
 For resource 404 errors, check Settings → Dashboards → Resources for an obsolete entry alongside the working installed resource, and remove only the verified stale duplicate. Additional `custom:button-card` configurations need CSS object lists under `styles`, e.g. `- padding: 0`, rather than strings such as `- "padding: 0"`. String lists create numeric CSS keys and can trigger `CSSStyleDeclaration: Indexed property setter is not supported`. This is a configuration issue in those additional cards, not the `custom:anycubic-card` type.
+
+If the bundled card still reports an old version after an update, add a version parameter to the existing resource, e.g. `/anycubic-cloud-card.js?v=0.5.4`, and reload the browser. Card configurations remain unchanged. Adjust the parameter on future updates if the browser retains an older module.

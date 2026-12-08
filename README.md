@@ -557,3 +557,5 @@ GNU General Public License v3.0. Siehe [LICENSE](LICENSE).
 ### Browserkonsole: zusaetzliche Dashboard-Ressourcen
 
 Bei 404-Meldungen in der Browserkonsole unter Einstellungen → Dashboards → Ressourcen pruefen, ob ein alter Eintrag neben der funktionierenden installierten Ressource existiert. Nur den nachweislich falschen doppelten Eintrag entfernen. Bei zusaetzlichen `custom:button-card`-Karten muessen `styles`-Listen CSS-Objekte enthalten, beispielsweise `- padding: 0`, nicht Zeichenketten wie `- "padding: 0"`. Zeichenketten koennen numerische CSS-Schluessel und den Fehler `CSSStyleDeclaration: Indexed property setter is not supported` erzeugen. Das betrifft die Konfiguration dieser zusaetzlichen Karten, nicht den Typ `custom:anycubic-card`.
+
+Bei der enthaltenen Card kann nach einem Update ein alter Browser-Modulcache bestehen bleiben. Verwende dann fuer die bestehende Ressource eine Versionskennung, zum Beispiel `/anycubic-cloud-card.js?v=0.5.4`, und lade den Browser neu. Die Konfigurationen der Karten selbst bleiben unveraendert. Passe die Versionskennung bei kuenftigen Updates an, falls der Browser noch eine alte Card meldet.
