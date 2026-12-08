@@ -15,6 +15,7 @@ INTEGRATION = ROOT / "custom_components" / DOMAIN
 PANEL_URL = "/anycubic-cloud-panel-static"
 IMAGES_URL = "/anycubic-cloud-hardware"
 CARD_URL = "/anycubic-cloud-card.js"
+AGORA_SDK_URL = "/anycubic-cloud-agora-sdk.mjs"
 
 
 def load_functions(filename, namespace):
@@ -50,6 +51,7 @@ class EntryLifecycleTests(unittest.IsolatedAsyncioTestCase):
         panel_namespace = {
             "DOMAIN": DOMAIN, "CUSTOM_COMPONENTS": "custom_components", "INTEGRATION_FOLDER": DOMAIN,
             "PANEL_URL": PANEL_URL, "HARDWARE_IMAGES_URL": IMAGES_URL, "CARD_URL": CARD_URL,
+            "AGORA_SDK_URL": AGORA_SDK_URL,
             "PANEL_FOLDER": "frontend_panel", "PANEL_FILENAME": "dist/anycubic-cloud-panel.js",
             "PANEL_ICON": "mdi:printer-3d", "PANEL_NAME": "anycubic-cloud-panel", "PANEL_TITLE": "Anycubic Cloud",
             "LOGGER": Mock(), "os": os, "json": json, "StaticPathConfig": self.static_path,
@@ -101,6 +103,10 @@ class EntryLifecycleTests(unittest.IsolatedAsyncioTestCase):
         second = await self.setup("second")
         route = self.routes[IMAGES_URL]
         card = self.routes[CARD_URL]
+        sdk = self.routes[AGORA_SDK_URL]
+        self.assertEqual(sdk.path, INTEGRATION / "frontend_panel/dist/anycubic-agora-sdk.mjs")
+        self.assertTrue(sdk.path.is_file())
+        self.assertFalse(sdk.cache_headers)
         self.assertEqual(card.path, INTEGRATION / "frontend_panel/dist/anycubic-card.js")
         self.assertTrue(card.path.is_file())
         self.assertFalse(card.cache_headers)
@@ -122,6 +128,7 @@ class EntryLifecycleTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(self.routes[PANEL_URL].path.is_file())
         self.assertIs(self.routes[IMAGES_URL], route)
         self.assertIs(self.routes[CARD_URL], card)
+        self.assertIs(self.routes[AGORA_SDK_URL], sdk)
         self.register_websocket.assert_called_once_with(self.hass)
         for filename in ("textured_pei_plate", "smooth_transfer_plate", "low_temperature_plate", "brass", "hardened_steel"):
             self.assertTrue((route.path / f"{filename}.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))

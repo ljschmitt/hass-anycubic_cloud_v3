@@ -1,4 +1,4 @@
-import AgoraRTC, {
+import type {
   EncryptionMode,
   IAgoraRTCClient,
   IAgoraRTCRemoteUser,
@@ -314,6 +314,18 @@ export class AnycubicPrintercardCameraview extends LitElement {
         return;
       }
 
+      if (!window.isSecureContext) {
+        throw new Error("secure_context_required");
+      }
+
+      const sdkUrl = "/anycubic-cloud-agora-sdk.mjs";
+      const { default: AgoraRTC } = (await import(
+        sdkUrl
+      )) as typeof import("agora-rtc-sdk-ng");
+      if (requestId !== this._startRequest) {
+        return;
+      }
+
       const client = AgoraRTC.createClient({
         mode: "live",
         codec: "h264",
@@ -363,10 +375,6 @@ export class AnycubicPrintercardCameraview extends LitElement {
         this.cloudCameraStatus = "error";
         this.cloudCameraError = this._localize("camera.errors.session_expired");
       });
-
-      if (!window.isSecureContext) {
-        throw new Error("secure_context_required");
-      }
 
       client.setEncryptionConfig(
         this._normaliseEncryptionMode(session.encryption_mode),

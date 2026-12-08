@@ -76,6 +76,8 @@ jobs:
         run: node tests/test_ace_drying_frontend.cjs
       - name: Test Kobra 2 Max camera signaling
         run: node tests/test_kinesis_viewer_frontend.cjs
+      - name: Test lazy cloud camera SDK loading
+        run: node tests/test_camera_lazy_frontend.cjs
       - name: Build and check diff
         run: |
           npm run build && npm run build_card

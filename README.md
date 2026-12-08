@@ -10,7 +10,9 @@
 
 Home-Assistant-Integration fuer Anycubic-Cloud-Drucker mit Statussensoren, MQTT-Echtzeitupdates, Druck- und Dateifunktionen, ACE-/Materialverwaltung und optionaler Kameraansicht.
 
-**0.5.3 stabil** korrigiert die gesendeten Druckindizes beim **Kobra X ohne externe ACE** ([#52](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/52)): Spulen 1–4 werden als `ams_index` 0–3 gesendet. Die internen Regalindizes -4 bis -1 bleiben fuer die Auswahl der richtigen Farbe und des Materials erhalten. Version 0.5.2 hatte diese internen Indizes unveraendert gesendet; ein Melder beobachtete damit bei -4 einen Druckabbruch mit Code 10111 und bestaetigte mit 0–3 zwei vollstaendige Zweifarbdrucke. Die Korrektur gilt ausschliesslich ohne externe ACE. Mit ACE bleiben interne Spulen 1–3, erste ACE 4–7, zweite ACE 8–11 und die reservierte Zuleitung unveraendert. Andere Druckermodelle behalten ihre bisherige Zuordnung. Regressionstests pruefen fertige Druckbefehle, Farben, Materialien, wiederholte Zuweisungen und Cloud-/Upload-/Lokal-/USB-Druck. Der Praxistest des fertigen Releases auf dem X ohne ACE steht noch aus. Integration, Panel und optionale separate Card werden gemeinsam als 0.5.3 veroeffentlicht; bestehende Karten und Einstellungen bleiben erhalten. Aktualisiere ueber Marketplace und starte Home Assistant neu.
+**0.5.4 stabil** beseitigt die DeviceInfo-Warnung beim Registrieren der Anycubic-3D-Drucker unter HA 2026.12 und laedt das Agora-Kamera-SDK erst beim Oeffnen einer passenden Cloudkamera. Das SDK wird als separate Datei von der Integration mitgeliefert; es wird kein externer Download im Browser benoetigt. Die normale Karten- und Panelansicht initialisiert keine Agora-Kamera. Auf HTTP bleibt die Meldung zum erforderlichen sicheren Kontext beim tatsaechlichen Agora-Kamerastart erhalten; Kobra-2-Max/Kinesis und lokale Kameras behalten ihren bisherigen Weg. Integration, Panel und enthaltene/optionale separate Card sind auf 0.5.4 abgestimmt. Bestehende Entity-IDs, Karteneinstellungen, Materialzuordnungen sowie Platte und Duese bleiben erhalten. Aktualisiere ueber Marketplace und starte HA neu.
+
+**0.5.3 stabil** korrigiert die gesendeten Druckindizes beim **Kobra X ohne externe ACE** ([#52](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/52)): Spulen 1–4 werden als `ams_index` 0–3 gesendet. Die internen Regalindizes -4 bis -1 bleiben fuer die Auswahl der richtigen Farbe und des Materials erhalten. Version 0.5.2 hatte diese internen Indizes unveraendert gesendet; ein Melder beobachtete damit bei -4 einen Druckabbruch mit Code 10111 und bestaetigte mit 0–3 zwei vollstaendige Zweifarbdrucke. Die Korrektur gilt ausschliesslich ohne externe ACE. Mit ACE bleiben interne Spulen 1–3, erste ACE 4–7, zweite ACE 8–11 und die reservierte Zuleitung unveraendert. Andere Druckermodelle behalten ihre bisherige Zuordnung. Regressionstests pruefen fertige Druckbefehle, Farben, Materialien, wiederholte Zuweisungen und Cloud-/Upload-/Lokal-/USB-Druck. Der Melder hat Cloud-Druckstarts mit allen vier Rack-Slots (1+4 und 2+3) unter 0.5.3 ohne Fehler 10111 bestaetigt. Integration, Panel und optionale separate Card werden gemeinsam als 0.5.3 veroeffentlicht; bestehende Karten und Einstellungen bleiben erhalten. Aktualisiere ueber Marketplace und starte Home Assistant neu.
 
 **0.5.1 stabil** bündelt die Slicer-Anmelde- und Kopierhilfen aus #48/#49, die automatische ACE-Aktualisierung aus #45 und die Kobra-2-Max-Kamerakorrekturen aus der 0.5.1-Betaserie. Unbekannte Spulenfüllstände werden in Karte und Panel ausgeblendet. MQTT, Cloud-Abruf und ACE-Daten wurden nach dem HA-Neustart am Kobra X und Kobra 3 Combo V2 geprüft; hierfür wurde kein Druck- oder Heizzyklus gestartet. Das Kobra-2-Max-Livebild wurde vom Melder bestätigt; die Rückmeldung zum automatischen Neuversuch beim ersten Kamerastart steht noch aus (#31).
 
@@ -24,7 +26,7 @@ Der Anzeigename lautet ab **0.4.5-beta.1** **Anycubic Cloud**, die optionale Das
 
 Die Integration wurde am 02.11.2026 in den [standardmaessigen HACS-Katalog aufgenommen](https://github.com/hacs/default/pull/8869). Eine bestehende Installation als benutzerdefiniertes Repository kann weiterverwendet werden.
 
-> 🗓️ **Aktuelles Release: 0.5.3**
+> 🗓️ **Aktuelles Release: 0.5.4**
 >
 > - Kobra X meldet Druckplatte, Duesenmaterial und Durchmesser beim ersten erfolgreichen Cloud-Abruf.
 > - Platten- und Duesenauswahl in Home Assistant und der passenden Card fuer den Kobra X im Leerlauf.
@@ -143,6 +145,10 @@ Ein Kobra-X-Testdruck mit Firmware 2.0.2.2 zeigte zusaetzlich `print/start/auto_
 Luefterantworten mit `action: query` aktualisieren dieselben Werte wie bisherige `auto`-Berichte. Bekannte `extrudeControl/getInfo`- und neue `extfilbox`-Metadaten werden erkannt; daraus werden keine Materialspulen, Slotzuordnungen oder mehrdeutigen Zieltemperaturen geraten. Fehlt bei `feedFilament` das optionale `feed_status`, bleibt der zuletzt bekannte Status erhalten. Unbekannte Felder werden weiterhin gemeldet. `video/startCapture/pushFailed` bleibt ein echter Kamerafehler mit Hersteller-Code und wird nicht als Erfolg verschluckt.
 
 Der Kobra X absolvierte mit der Beta einen vollstaendigen Druck bis zum Abkuehlen und bestaetigte einen aus Home Assistant ausgeloesten ACE-Stop. Die beobachteten Parserfehler wurden mit Regressionstests nachgestellt und behoben. Rueckmeldungen zu Preset-Anzeige, Start, Status und Stop am S1 Max und Kobra 3 Max sind weiterhin willkommen. Bei zwei ACEs bitte auch pruefen, ob die jeweils andere weiterlaeuft. Neue Meldungen vor dem Teilen bereinigen.
+
+### Home-Assistant-Kompatibilitaet: DeviceInfo
+
+Die Warnung `DeviceInfo.keys()` betrifft die Registrierung der Anycubic-3D-Drucker, nicht Papierdrucker oder deren Druckauftraege. Home Assistant 2026.12 meldet den alten Dictionary-Zugriff als veraltet; ab 2027.12 entfaellt er. Ab 0.5.4 verwendet die Integration auf aktuellen HA-Versionen `async_get_or_create_from_info` und behaelt fuer aeltere unterstuetzte Versionen den bisherigen Dictionary-Pfad. Geraete- und Entity-IDs, Druckerzuordnung, Platten- und Dueseneinstellungen bleiben erhalten.
 
 ### Hardware-Diagnose und Firmware-Meldungen beim Kobra X
 
@@ -547,3 +553,7 @@ GNU General Public License v3.0. Siehe [LICENSE](LICENSE).
 
 - Home Assistant 2025.10.0 oder neuer
 - Home Assistant 2026.11.0 / Marketplace: Laden von Integration und Card sowie Kobra-X-Druckablauf mit der Beta geprueft
+
+### Browserkonsole: zusaetzliche Dashboard-Ressourcen
+
+Bei 404-Meldungen in der Browserkonsole unter Einstellungen → Dashboards → Ressourcen pruefen, ob ein alter Eintrag neben der funktionierenden installierten Ressource existiert. Nur den nachweislich falschen doppelten Eintrag entfernen. Bei zusaetzlichen `custom:button-card`-Karten muessen `styles`-Listen CSS-Objekte enthalten, beispielsweise `- padding: 0`, nicht Zeichenketten wie `- "padding: 0"`. Zeichenketten koennen numerische CSS-Schluessel und den Fehler `CSSStyleDeclaration: Indexed property setter is not supported` erzeugen. Das betrifft die Konfiguration dieser zusaetzlichen Karten, nicht den Typ `custom:anycubic-card`.
