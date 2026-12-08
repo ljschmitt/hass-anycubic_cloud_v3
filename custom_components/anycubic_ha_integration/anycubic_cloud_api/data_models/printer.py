@@ -2674,6 +2674,7 @@ class AnycubicPrinter:
                 mcb.build_mapping_for_material_list(
                     slot_index_list=slot_index_list,
                     material_list=material_list,
+                    local_ams_indices=self.is_kobra_x and self.connected_ace_units == 0,
                 )
             )
 

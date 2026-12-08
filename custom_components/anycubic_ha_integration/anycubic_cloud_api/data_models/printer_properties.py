@@ -645,6 +645,8 @@ class AnycubicMultiColorBox:
         self,
         slot_index_list: list[int],
         material_list: list[dict[str, Any]],
+        *,
+        local_ams_indices: bool = False,
     ) -> list[AnycubicMaterialMapping]:
         box_slots = self.slots
         ams_box_mapping = list()
@@ -659,7 +661,8 @@ class AnycubicMultiColorBox:
 
             ams_slot = box_slots[slot_index]
             material = AnycubicMaterialMapping(
-                spool_index=spool_index,
+                # Rack-only X uses local wire indices after looking up box -1.
+                spool_index=slot_index if local_ams_indices else spool_index,
                 filament_used=mat_conf['filament_used'],
                 material_type=mat_conf['material_type'],
                 color_red=ams_slot.color_red,
