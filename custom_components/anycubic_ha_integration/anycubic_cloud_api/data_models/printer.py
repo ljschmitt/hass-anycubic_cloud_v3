@@ -2674,6 +2674,7 @@ class AnycubicPrinter:
                 mcb.build_mapping_for_material_list(
                     slot_index_list=slot_index_list,
                     material_list=material_list,
+                    local_ams_indices=self.is_kobra_x and self.connected_ace_units == 0,
                 )
             )
 
@@ -2797,7 +2798,7 @@ class AnycubicPrinter:
         self,
         slot_number_list: list[int],
     ) -> list[int]:
-        """Translate visible one-based material accesses to protocol indices."""
+        """Translate visible one-based material accesses to source lookup indices."""
         if self.is_kobra_x:
             # Kobra X exposes its internal rack as box -1 and its first ACE as
             # box 0. Without an ACE all four rack slots remain selectable.

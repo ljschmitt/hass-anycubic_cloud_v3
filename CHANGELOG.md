@@ -1,8 +1,15 @@
 # Changelog
 
+## 0.5.3
+
+- Correct outgoing `ams_index` values to 0–3 for Kobra X rack selections 1–4 only when no external ACE is connected. Keep negative indices for internal source lookup so colors, materials and repeated paint assignments remain correct. [#52](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/52)
+- Fix the remaining 0.5.2 protocol mismatch: a reporter reproduced abort code 10111 with -4 and completed two two-color prints with wire indices 0–3. The complete 0.5.3 release still awaits that reporter's hardware confirmation.
+- Preserve ACE-equipped X mappings, reserved-feed validation and other printer mappings. Regression tests verify the serialized wire values rather than assuming they match internal lookup indices, including cloud/upload and local/USB paths.
+- Synchronize integration, rebuilt panel and bundled/standalone card as 0.5.3 without changing card configuration or entity IDs.
+
 ## 0.5.2
 
-- Fix Kobra X rack-only print selection: visible slots 1–4 map to protocol indices -4..-1 when no external ACE is connected. Keep existing ACE numbering (4–7 and 8–11) and reserve the internal feed when an ACE is present. [#52](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/52)
+- Fix Kobra X rack-only print selection: visible slots 1–4 select internal rack lookup indices -4..-1 when no external ACE is connected. These were also sent as wire indices in 0.5.2; the remaining protocol mismatch is corrected in 0.5.3. Keep existing ACE numbering (4–7 and 8–11) and reserve the internal feed when an ACE is present. [#52](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/52)
 - Accept a Kobra X internal rack as a print material source in cloud-file, cloud-G-code and both upload-and-print paths. Preserve existing ACE mapping requirements for other printers and for X setups with ACEs.
 - Reject unavailable Kobra X material sources and the reserved ACE feed instead of sending an empty or incorrect mapping. Add offline regression coverage for rack-only X, one/two ACEs, repeated colors, local/USB and cloud/upload printing, and standard printer numbering. Hardware print confirmation for the rack-only X remains pending.
 - Synchronize the integration, panel and bundled/standalone card releases as 0.5.2.

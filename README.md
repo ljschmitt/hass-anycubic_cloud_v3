@@ -10,7 +10,7 @@
 
 Home-Assistant-Integration fuer Anycubic-Cloud-Drucker mit Statussensoren, MQTT-Echtzeitupdates, Druck- und Dateifunktionen, ACE-/Materialverwaltung und optionaler Kameraansicht.
 
-**0.5.2 stabil** korrigiert die Spulenauswahl beim Kobra X ohne externe ACE ([#52](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/52)): `slot_number: [4]` wählt die vierte interne Spule. Cloud-Druck und beide Upload-Druckaktionen akzeptieren das interne Materialregal. Mit angeschlossener ACE bleiben die bisherigen Zuordnungen erhalten: interne Spulen 1–3, erste ACE 4–7, zweite ACE 8–11; der vierte interne Anschluss bleibt die reservierte ACE-Zuleitung. Nicht vorhandene Quellen und die reservierte Zuleitung werden vor dem Druckbefehl abgelehnt. Andere Druckermodelle behalten ihre bisherige Nummerierung. Integration und optionale separate Card werden gemeinsam als 0.5.2 veröffentlicht; die Card ist weiterhin enthalten. Aktualisiere über Marketplace und starte Home Assistant neu. Die Regressionstests verwenden simulierte Cloud-Grenzen; eine Druckbestätigung des Melders für den X ohne ACE steht noch aus.
+**0.5.3 stabil** korrigiert die gesendeten Druckindizes beim **Kobra X ohne externe ACE** ([#52](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/52)): Spulen 1–4 werden als `ams_index` 0–3 gesendet. Die internen Regalindizes -4 bis -1 bleiben fuer die Auswahl der richtigen Farbe und des Materials erhalten. Version 0.5.2 hatte diese internen Indizes unveraendert gesendet; ein Melder beobachtete damit bei -4 einen Druckabbruch mit Code 10111 und bestaetigte mit 0–3 zwei vollstaendige Zweifarbdrucke. Die Korrektur gilt ausschliesslich ohne externe ACE. Mit ACE bleiben interne Spulen 1–3, erste ACE 4–7, zweite ACE 8–11 und die reservierte Zuleitung unveraendert. Andere Druckermodelle behalten ihre bisherige Zuordnung. Regressionstests pruefen fertige Druckbefehle, Farben, Materialien, wiederholte Zuweisungen und Cloud-/Upload-/Lokal-/USB-Druck. Der Praxistest des fertigen Releases auf dem X ohne ACE steht noch aus. Integration, Panel und optionale separate Card werden gemeinsam als 0.5.3 veroeffentlicht; bestehende Karten und Einstellungen bleiben erhalten. Aktualisiere ueber Marketplace und starte Home Assistant neu.
 
 **0.5.1 stabil** bündelt die Slicer-Anmelde- und Kopierhilfen aus #48/#49, die automatische ACE-Aktualisierung aus #45 und die Kobra-2-Max-Kamerakorrekturen aus der 0.5.1-Betaserie. Unbekannte Spulenfüllstände werden in Karte und Panel ausgeblendet. MQTT, Cloud-Abruf und ACE-Daten wurden nach dem HA-Neustart am Kobra X und Kobra 3 Combo V2 geprüft; hierfür wurde kein Druck- oder Heizzyklus gestartet. Das Kobra-2-Max-Livebild wurde vom Melder bestätigt; die Rückmeldung zum automatischen Neuversuch beim ersten Kamerastart steht noch aus (#31).
 
@@ -24,7 +24,7 @@ Der Anzeigename lautet ab **0.4.5-beta.1** **Anycubic Cloud**, die optionale Das
 
 Die Integration wurde am 02.11.2026 in den [standardmaessigen HACS-Katalog aufgenommen](https://github.com/hacs/default/pull/8869). Eine bestehende Installation als benutzerdefiniertes Repository kann weiterverwendet werden.
 
-> 🗓️ **Aktuelles Release: 0.5.2**
+> 🗓️ **Aktuelles Release: 0.5.3**
 >
 > - Kobra X meldet Druckplatte, Duesenmaterial und Durchmesser beim ersten erfolgreichen Cloud-Abruf.
 > - Platten- und Duesenauswahl in Home Assistant und der passenden Card fuer den Kobra X im Leerlauf.
