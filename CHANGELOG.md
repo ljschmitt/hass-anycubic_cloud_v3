@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.5.5
 
 - Reload the existing account after successful reauthentication even when the accepted token matches the saved credentials. A failed submission followed by the valid saved token must recover the connection instead of only displaying success. Preserve printer selections, entity identities and options.
 - Use Home Assistant's native reload helpers for reauthentication/printer reconfiguration and `OptionsFlowWithReload` for option changes. Remove the general update listener to avoid duplicate reloads and the HA 2026.12 listener/helper conflict. This is separate from the fresh-client validation fix in #48.
+- Synchronize the panel, bundled card and optional standalone card as 0.5.5. Card behavior and existing settings are unchanged.
 
 ## 0.5.4
 
