@@ -93,6 +93,9 @@ class EntryLifecycleTests(unittest.IsolatedAsyncioTestCase):
     async def setup(self, name):
         entry = SimpleNamespace(entry_id=name, options={}, add_update_listener=Mock(), async_on_unload=Mock())
         self.assertTrue(await self.lifecycle["async_setup_entry"](self.hass, entry))
+        # Config/option flows own the reload; a listener would reload twice
+        # and is rejected with the native reload helpers on HA 2026.12.
+        entry.add_update_listener.assert_not_called()
         return entry
 
     async def unload(self, entry):

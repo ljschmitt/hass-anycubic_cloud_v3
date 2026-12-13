@@ -10,6 +10,8 @@
 
 Home-Assistant-Integration fuer Anycubic-Cloud-Drucker mit Statussensoren, MQTT-Echtzeitupdates, Druck- und Dateifunktionen, ACE-/Materialverwaltung und optionaler Kameraansicht.
 
+**0.5.5 stabil** laedt den bestehenden Kontoeintrag nach erfolgreicher erneuter Token-Eingabe immer neu, auch wenn der gueltige Token bereits unveraendert gespeichert war. Damit bleibt die Verbindung nach „falscher Token → richtiger Token“ nicht trotz Erfolgsmeldung im Fehlerzustand. Druckerauswahl, Entity-IDs, Karteneinstellungen sowie Platte und Duese bleiben erhalten. Optionsaenderungen verwenden den nativen HA-Reload ohne doppelten Listener. Integration, Panel und enthaltene/optionale separate Card sind auf 0.5.5 abgestimmt. Aktualisiere ueber Marketplace und starte HA neu.
+
 **0.5.4 stabil** beseitigt die DeviceInfo-Warnung beim Registrieren der Anycubic-3D-Drucker unter HA 2026.12 und laedt das Agora-Kamera-SDK erst beim Oeffnen einer passenden Cloudkamera. Das SDK wird als separate Datei von der Integration mitgeliefert; es wird kein externer Download im Browser benoetigt. Die normale Karten- und Panelansicht initialisiert keine Agora-Kamera. Auf HTTP bleibt die Meldung zum erforderlichen sicheren Kontext beim tatsaechlichen Agora-Kamerastart erhalten; Kobra-2-Max/Kinesis und lokale Kameras behalten ihren bisherigen Weg. Integration, Panel und enthaltene/optionale separate Card sind auf 0.5.4 abgestimmt. Bestehende Entity-IDs, Karteneinstellungen, Materialzuordnungen sowie Platte und Duese bleiben erhalten. Aktualisiere ueber Marketplace und starte HA neu.
 
 **0.5.3 stabil** korrigiert die gesendeten Druckindizes beim **Kobra X ohne externe ACE** ([#52](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/52)): Spulen 1–4 werden als `ams_index` 0–3 gesendet. Die internen Regalindizes -4 bis -1 bleiben fuer die Auswahl der richtigen Farbe und des Materials erhalten. Version 0.5.2 hatte diese internen Indizes unveraendert gesendet; ein Melder beobachtete damit bei -4 einen Druckabbruch mit Code 10111 und bestaetigte mit 0–3 zwei vollstaendige Zweifarbdrucke. Die Korrektur gilt ausschliesslich ohne externe ACE. Mit ACE bleiben interne Spulen 1–3, erste ACE 4–7, zweite ACE 8–11 und die reservierte Zuleitung unveraendert. Andere Druckermodelle behalten ihre bisherige Zuordnung. Regressionstests pruefen fertige Druckbefehle, Farben, Materialien, wiederholte Zuweisungen und Cloud-/Upload-/Lokal-/USB-Druck. Der Melder hat Cloud-Druckstarts mit allen vier Rack-Slots (1+4 und 2+3) unter 0.5.3 ohne Fehler 10111 bestaetigt. Integration, Panel und optionale separate Card werden gemeinsam als 0.5.3 veroeffentlicht; bestehende Karten und Einstellungen bleiben erhalten. Aktualisiere ueber Marketplace und starte Home Assistant neu.
@@ -26,7 +28,7 @@ Der Anzeigename lautet ab **0.4.5-beta.1** **Anycubic Cloud**, die optionale Das
 
 Die Integration wurde am 02.11.2026 in den [standardmaessigen HACS-Katalog aufgenommen](https://github.com/hacs/default/pull/8869). Eine bestehende Installation als benutzerdefiniertes Repository kann weiterverwendet werden.
 
-> 🗓️ **Aktuelles Release: 0.5.4**
+> 🗓️ **Aktuelles Release: 0.5.5**
 >
 > - Kobra X meldet Druckplatte, Duesenmaterial und Durchmesser beim ersten erfolgreichen Cloud-Abruf.
 > - Platten- und Duesenauswahl in Home Assistant und der passenden Card fuer den Kobra X im Leerlauf.
@@ -408,6 +410,8 @@ Slicer Next 2.0.x schreibt den benoetigten Access-Token weiterhin in das aktuell
 
 **0.5.1 (#48/#49):** Der HA-Einrichtungsdialog zeigt kurze, getrennte Anleitungen für Windows und macOS. Jeder Bereich verlinkt direkt den passenden Webseiten-Befehl mit Kopierknopf. Jede erneute Token-Eingabe prüft einen frischen API-Client mit den neu eingegebenen Zugangsdaten. In bisherigen Versionen bei einer Ablehnung den Dialog schließen und einen neuen Anmeldeversuch starten, damit kein vorheriger Token weitergeprüft wird. Verwende die integrierte Card oder die passende separate Card **0.5.1**. Ein Kopierfehler und eine Ablehnung durch die Cloud sind unterschiedliche Fehlerbilder; ein dreiteiliger JWT allein belegt keine gültige Anmeldung.
 
+**0.5.5 – erneute Anmeldung:** Nach einer erfolgreichen Token-Pruefung wird der bestehende Kontoeintrag auch dann neu geladen, wenn der gueltige Token bereits unveraendert gespeichert war. Zuvor konnte nach „falscher Token → richtiger Token“ eine Erfolgsmeldung erscheinen, waehrend die Verbindung im Fehlerzustand blieb. Die frische Token-Pruefung aus #48 war bereits enthalten; hier fehlte der anschliessende Verbindungsneustart. Druckerauswahl, Entitaeten und Karteneinstellungen bleiben erhalten. Optionsaenderungen laden den Eintrag weiterhin neu, ueber den nativen HA-Ablauf ohne einen zweiten Reload-Listener. In 0.5.4 bei diesem Fehler nach erfolgreicher Anmeldung den Anycubic-Cloud-Eintrag einmal **Neu laden**; nicht loeschen und neu anlegen.
+
 1. **Slicer Next starten, einloggen und die Druckeransicht oeffnen.**
 2. Den Befehl fuer das eigene Betriebssystem vollstaendig kopieren und einmal ausfuehren.
 
@@ -558,4 +562,4 @@ GNU General Public License v3.0. Siehe [LICENSE](LICENSE).
 
 Bei 404-Meldungen in der Browserkonsole unter Einstellungen → Dashboards → Ressourcen pruefen, ob ein alter Eintrag neben der funktionierenden installierten Ressource existiert. Nur den nachweislich falschen doppelten Eintrag entfernen. Bei zusaetzlichen `custom:button-card`-Karten muessen `styles`-Listen CSS-Objekte enthalten, beispielsweise `- padding: 0`, nicht Zeichenketten wie `- "padding: 0"`. Zeichenketten koennen numerische CSS-Schluessel und den Fehler `CSSStyleDeclaration: Indexed property setter is not supported` erzeugen. Das betrifft die Konfiguration dieser zusaetzlichen Karten, nicht den Typ `custom:anycubic-card`.
 
-Bei der enthaltenen Card kann nach einem Update ein alter Browser-Modulcache bestehen bleiben. Verwende dann fuer die bestehende Ressource eine Versionskennung, zum Beispiel `/anycubic-cloud-card.js?v=0.5.4`, und lade den Browser neu. Die Konfigurationen der Karten selbst bleiben unveraendert. Passe die Versionskennung bei kuenftigen Updates an, falls der Browser noch eine alte Card meldet.
+Bei der enthaltenen Card kann nach einem Update ein alter Browser-Modulcache bestehen bleiben. Verwende dann fuer die bestehende Ressource eine Versionskennung, zum Beispiel `/anycubic-cloud-card.js?v=0.5.5`, und lade den Browser neu. Die Konfigurationen der Karten selbst bleiben unveraendert. Passe die Versionskennung bei kuenftigen Updates an, falls der Browser noch eine alte Card meldet.
