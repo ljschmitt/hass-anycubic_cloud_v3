@@ -22,6 +22,7 @@ class AuthenticationRetryTests(unittest.IsolatedAsyncioTestCase):
                 list_my_printers=AsyncMock(return_value=[SimpleNamespace(id=1, name="Printer")]),
                 printer_info_for_id=AsyncMock(return_value=object()),
                 anycubic_auth=SimpleNamespace(api_user_id=123, api_user_identifier="Test account"),
+                get_auth_config_dict=Mock(return_value={"auth_token": "validated-api-session"}),
             )
             self.created.append(api)
             return api
@@ -33,6 +34,7 @@ class AuthenticationRetryTests(unittest.IsolatedAsyncioTestCase):
             "remove_quotes_from_string": lambda value: value.strip('"'),
             "CONF_USER_TOKEN": "user_token", "CONF_USER_DEVICE_ID": "user_device_id",
             "CONF_USER_AUTH_MODE": "user_auth_mode", "CONF_PRINTER_ID_LIST": "printer_id_list",
+            "DOMAIN": "anycubic", "AUTH_HANDOVERS": "auth_handovers",
             "AnycubicAuthMode": SimpleNamespace(SLICER=3),
             "vol": SimpleNamespace(Schema=lambda value: value, Required=lambda value: value),
             "cv": SimpleNamespace(multi_select=lambda value: value),
@@ -43,7 +45,8 @@ class AuthenticationRetryTests(unittest.IsolatedAsyncioTestCase):
                      and n.name == "AnycubicCloudConfigFlow")
         names = {"_async_create_anycubic_api", "_async_check_anycubic_api_instance_exists",
                  "_async_check_login_errors", "_async_check_authentication_with_user_input",
-                 "_errors_unknown_authentication_failure", "_async_handle_auth_mode_step", "async_step_printer"}
+                 "_errors_unknown_authentication_failure", "_async_handle_auth_mode_step", "async_step_printer",
+                 "_async_finish_account_update"}
         methods = [n for n in owner.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
                    and n.name in names]
         module = ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0),
@@ -53,6 +56,7 @@ class AuthenticationRetryTests(unittest.IsolatedAsyncioTestCase):
         cls = type("AuthFlow", (), {n.name: namespace[n.name] for n in methods})
         self.flow = cls()
         self.flow.hass = SimpleNamespace(
+            data={},
             config=SimpleNamespace(language="en"),
             config_entries=SimpleNamespace(async_update_entry=Mock(), async_get_entry=Mock()),
         )
@@ -135,7 +139,20 @@ class AuthenticationRetryTests(unittest.IsolatedAsyncioTestCase):
         )
         self.assertEqual(entry.data["printer_id_list"], [1, 2])
         self.assertEqual(entry.options["card"]["title"], "Keep card")
+        self.assertEqual(
+            self.flow.hass.data["anycubic"]["auth_handovers"][entry.entry_id],
+            {"credentials": ("fresh-token", 3, None), "auth": {"auth_token": "validated-api-session"}},
+        )
         self.flow.async_create_entry.assert_not_called()
+
+    async def test_failed_reload_scheduling_discards_handover_without_touching_other_accounts(self):
+        self.use_existing_account()
+        other = {"auth": {"auth_token": "other-account-session"}}
+        self.flow.hass.data = {"anycubic": {"auth_handovers": {"other": other}}}
+        self.flow.async_update_reload_and_abort.side_effect = RuntimeError("could not schedule reload")
+        with self.assertRaises(RuntimeError):
+            await self.finish_auth("fresh-token")
+        self.assertEqual(self.flow.hass.data["anycubic"]["auth_handovers"], {"other": other})
 
     async def test_changed_token_reauth_requests_reload_without_setup_listener(self):
         self.use_existing_account(token="expired-token")

@@ -22,6 +22,7 @@ from homeassistant.helpers.storage import Store
 from .anycubic_cloud_api.anycubic_api import AnycubicMQTTAPI as AnycubicAPI
 from .anycubic_cloud_api.models.auth import AnycubicAuthMode
 from .const import (
+    AUTH_HANDOVERS,
     CONF_CARD_CONFIG,
     CONF_DEBUG_API_CALLS,
     CONF_DEBUG_DEPRECATED,
@@ -294,9 +295,7 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
 
             if not errors:
                 if self.entry:
-                    # A valid retry can equal the saved token. Recover the
-                    # connection even when HA has no entry-data change to emit.
-                    return self.async_update_reload_and_abort(
+                    return self._async_finish_account_update(
                         self.entry,
                         data_updates={
                             CONF_USER_TOKEN: self._user_token,
@@ -304,7 +303,6 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
                             CONF_USER_DEVICE_ID: self._user_device_id,
                         },
                         reason="reauth_successful",
-                        reload_even_if_entry_is_unchanged=True,
                     )
 
                 else:
@@ -329,6 +327,26 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
             errors=errors,
             description_placeholders=description_placeholders,
         )
+
+    def _async_finish_account_update(
+        self, entry: ConfigEntry, *, data_updates: dict[str, Any], reason: str
+    ) -> ConfigFlowResult:
+        """Pass the validated session once to this account's imminent reload."""
+        assert self._anycubic_api
+        handovers = self.hass.data.setdefault(DOMAIN, {}).setdefault(AUTH_HANDOVERS, {})
+        handovers[entry.entry_id] = {
+            "credentials": tuple(data_updates.get(key) for key in (
+                CONF_USER_TOKEN, CONF_USER_AUTH_MODE, CONF_USER_DEVICE_ID,
+            )),
+            "auth": self._anycubic_api.get_auth_config_dict(),
+        }
+        try:
+            return self.async_update_reload_and_abort(
+                entry, data_updates=data_updates, reason=reason, reload_even_if_entry_is_unchanged=True,
+            )
+        except Exception:
+            handovers.pop(entry.entry_id, None)
+            raise
 
     async def async_step_printer(
         self, user_input: dict[str, Any] | None = None
@@ -392,7 +410,7 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
                     f"{self._anycubic_api.anycubic_auth.api_user_id}"
                 )
                 if existing_entry and self.entry:
-                    return self.async_update_reload_and_abort(
+                    return self._async_finish_account_update(
                         existing_entry,
                         data_updates={
                             CONF_USER_TOKEN: self._user_token,
@@ -401,7 +419,6 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
                             CONF_PRINTER_ID_LIST: printer_id_list,
                         },
                         reason="reconfigure_successful",
-                        reload_even_if_entry_is_unchanged=True,
                     )
                 else:
                     return self.async_create_entry(

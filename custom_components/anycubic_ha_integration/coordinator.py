@@ -37,6 +37,7 @@ from .anycubic_cloud_api.exceptions.exceptions import AnycubicAPIError, Anycubic
 from .const import (
     API_SETUP_RETRIES,
     API_SETUP_RETRY_INTERVAL_SECONDS,
+    AUTH_HANDOVERS,
     CONF_DEBUG_API_CALLS,
     CONF_DEBUG_DEPRECATED,
     CONF_DEBUG_MQTT_MSG,
@@ -803,6 +804,16 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 auth_mode=self.entry.data.get(CONF_USER_AUTH_MODE),
                 device_id=self.entry.data.get(CONF_USER_DEVICE_ID),
             )
+
+            # Reauth has just exchanged the access token. A second immediate
+            # exchange can be rate-limited by Anycubic. Consume only this
+            # entry's matching, in-memory session and still verify it below.
+            handover = self.hass.data.get(DOMAIN, {}).get(AUTH_HANDOVERS, {}).pop(self.entry.entry_id, None)
+            credentials = tuple(self.entry.data.get(key) for key in (
+                CONF_USER_TOKEN, CONF_USER_AUTH_MODE, CONF_USER_DEVICE_ID,
+            ))
+            if handover is not None and handover["credentials"] == credentials:
+                self._anycubic_api.load_auth_config_from_dict(handover["auth"], minimal=True)
 
             debug_all: bool = bool(self.entry.options.get(CONF_DEBUG_DEPRECATED))
             debug_mqtt_msg: bool = bool(
