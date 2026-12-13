@@ -408,6 +408,8 @@ Slicer Next 2.0.x schreibt den benoetigten Access-Token weiterhin in das aktuell
 
 **0.5.1 (#48/#49):** Der HA-Einrichtungsdialog zeigt kurze, getrennte Anleitungen für Windows und macOS. Jeder Bereich verlinkt direkt den passenden Webseiten-Befehl mit Kopierknopf. Jede erneute Token-Eingabe prüft einen frischen API-Client mit den neu eingegebenen Zugangsdaten. In bisherigen Versionen bei einer Ablehnung den Dialog schließen und einen neuen Anmeldeversuch starten, damit kein vorheriger Token weitergeprüft wird. Verwende die integrierte Card oder die passende separate Card **0.5.1**. Ein Kopierfehler und eine Ablehnung durch die Cloud sind unterschiedliche Fehlerbilder; ein dreiteiliger JWT allein belegt keine gültige Anmeldung.
 
+**Noch unveroeffentlichte Korrektur – erneute Anmeldung:** Nach einer erfolgreichen Token-Pruefung wird der bestehende Kontoeintrag auch dann neu geladen, wenn der gueltige Token bereits unveraendert gespeichert war. Zuvor konnte nach „falscher Token → richtiger Token“ eine Erfolgsmeldung erscheinen, waehrend die Verbindung im Fehlerzustand blieb. Die frische Token-Pruefung aus #48 war bereits enthalten; hier fehlte der anschliessende Verbindungsneustart. Druckerauswahl, Entitaeten und Karteneinstellungen bleiben erhalten. Optionsaenderungen laden den Eintrag weiterhin neu, ueber den nativen HA-Ablauf ohne einen zweiten Reload-Listener. In 0.5.4 bei diesem Fehler nach erfolgreicher Anmeldung den Anycubic-Cloud-Eintrag einmal **Neu laden**; nicht loeschen und neu anlegen.
+
 1. **Slicer Next starten, einloggen und die Druckeransicht oeffnen.**
 2. Den Befehl fuer das eigene Betriebssystem vollstaendig kopieren und einmal ausfuehren.
 

@@ -136,6 +136,8 @@ Slicer Next 2.0.x still writes the required access token to its current debug lo
 
 **0.5.1 (#48/#49):** The HA setup dialog shows short, separate Windows and macOS instructions. Each section links directly to the corresponding website command with a copy button. Every explicit authentication submission uses a fresh API client with the new credentials. In earlier versions, close the dialog and start a new authentication attempt after a failure so the previous token is not checked again. Use the bundled card or matching standalone Card **0.5.1**. A copying failure and rejection by the cloud are separate symptoms; a three-part JWT alone does not prove valid authentication.
 
+**Unreleased fix – reauthentication:** After successful token validation, the existing account entry reloads even if the valid token was already saved unchanged. Previously, an invalid token followed by the correct token could show success while leaving the connection in an authentication error state. The fresh-client validation from #48 was already present; the subsequent connection reload was missing. Printer selections, entities and card settings are preserved. Option changes still reload the entry through Home Assistant's native flow without a second reload listener. On 0.5.4, use **Reload** once on the Anycubic Cloud entry after successful authentication if affected; do not delete and recreate the entry.
+
 1. Open Slicer Next, sign in and open the printer view.
 2. Copy the complete command for your operating system and run it once.
 

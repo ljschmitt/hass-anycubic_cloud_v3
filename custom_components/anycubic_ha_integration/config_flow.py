@@ -12,7 +12,7 @@ from homeassistant.config_entries import (
     ConfigEntry,
     ConfigFlow,
     ConfigFlowResult,
-    OptionsFlow,
+    OptionsFlowWithReload,
 )
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
@@ -294,16 +294,18 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
 
             if not errors:
                 if self.entry:
-                    self.hass.config_entries.async_update_entry(
+                    # A valid retry can equal the saved token. Recover the
+                    # connection even when HA has no entry-data change to emit.
+                    return self.async_update_reload_and_abort(
                         self.entry,
-                        data={
-                            **self.entry.data,
+                        data_updates={
                             CONF_USER_TOKEN: self._user_token,
                             CONF_USER_AUTH_MODE: self._user_auth_mode,
                             CONF_USER_DEVICE_ID: self._user_device_id,
                         },
+                        reason="reauth_successful",
+                        reload_even_if_entry_is_unchanged=True,
                     )
-                    return self.async_abort(reason="reauth_successful")
 
                 else:
                     return await self.async_step_printer()
@@ -390,17 +392,17 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
                     f"{self._anycubic_api.anycubic_auth.api_user_id}"
                 )
                 if existing_entry and self.entry:
-                    self.hass.config_entries.async_update_entry(
+                    return self.async_update_reload_and_abort(
                         existing_entry,
-                        data={
-                            **self.entry.data,
+                        data_updates={
                             CONF_USER_TOKEN: self._user_token,
                             CONF_USER_AUTH_MODE: self._user_auth_mode,
                             CONF_USER_DEVICE_ID: self._user_device_id,
                             CONF_PRINTER_ID_LIST: printer_id_list,
                         },
+                        reason="reconfigure_successful",
+                        reload_even_if_entry_is_unchanged=True,
                     )
-                    return self.async_abort(reason="reconfigure_successful")
                 else:
                     return self.async_create_entry(
                         title=self._anycubic_api.anycubic_auth.api_user_identifier,
@@ -460,7 +462,7 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
         )
 
 
-class AnycubicCloudOptionsFlowHandler(OptionsFlow):
+class AnycubicCloudOptionsFlowHandler(OptionsFlowWithReload):
     """Handle Anycubic Cloud options."""
 
     def __init__(self, entry: ConfigEntry) -> None:
