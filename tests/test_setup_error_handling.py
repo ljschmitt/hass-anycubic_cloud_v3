@@ -59,6 +59,7 @@ class SetupErrorHandlingTests(unittest.IsolatedAsyncioTestCase):
             "async_create_clientsession": MagicMock(), "AnycubicAPI": MagicMock(return_value=self.api),
             "LOGGER": MagicMock(), "asyncio": SimpleNamespace(sleep=AsyncMock()),
             "API_SETUP_RETRIES": 1, "API_SETUP_RETRY_INTERVAL_SECONDS": 0,
+            "DOMAIN": "anycubic", "AUTH_HANDOVERS": "auth_handovers",
         }
         for constant in ("STORAGE_VERSION", "STORAGE_KEY", "CONF_USER_TOKEN", "CONF_USER_AUTH_MODE",
                          "CONF_USER_DEVICE_ID", "CONF_DEBUG_DEPRECATED", "CONF_DEBUG_MQTT_MSG",
@@ -71,6 +72,7 @@ class SetupErrorHandlingTests(unittest.IsolatedAsyncioTestCase):
             data={"CONF_USER_TOKEN": "synthetic-token", "CONF_PRINTER_ID_LIST": [1]}, options={}, entry_id="synthetic-entry"
         )
         self.coordinator.hass = MagicMock()
+        self.coordinator.hass.data = {}
         self.coordinator._mqtt_callback_data_updated = MagicMock()
         self.coordinator._mqtt_callback_print_job_started = MagicMock()
         self.coordinator._mqtt_callback_subscribed = MagicMock()
@@ -82,6 +84,47 @@ class SetupErrorHandlingTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(ConfigEntryAuthFailed):
             await self.coordinator._setup_anycubic_api_connection()
         self.api.printer_info_for_id.assert_not_awaited()
+
+    async def test_validated_session_avoids_second_login_and_is_consumed_once(self):
+        auth = {"auth_token": "validated-session", "auth_access_token": "synthetic-token"}
+        self.coordinator.hass.data = {"anycubic": {"auth_handovers": {
+            "synthetic-entry": {"credentials": ("synthetic-token", None, None), "auth": auth},
+        }}}
+        # A fresh access-token exchange would be rate-limited; checking the
+        # already authenticated session succeeds without that second login.
+        self.api.check_api_tokens.side_effect = lambda: self.api.load_auth_config_from_dict.called
+        await self.coordinator._setup_anycubic_api_connection()
+        self.api.load_auth_config_from_dict.assert_called_once_with(auth, minimal=True)
+        self.api.check_api_tokens.assert_awaited_once()
+        self.assertEqual(self.coordinator.hass.data["anycubic"]["auth_handovers"], {})
+
+    async def test_mismatched_credentials_never_reuse_the_handed_over_session(self):
+        for credentials in (("different-token", None, None), ("synthetic-token", 3, None),
+                            ("synthetic-token", None, "different-device")):
+            with self.subTest(credentials=credentials):
+                self.api.load_auth_config_from_dict.reset_mock()
+                self.coordinator.hass.data = {"anycubic": {"auth_handovers": {
+                    "synthetic-entry": {"credentials": credentials, "auth": {"auth_token": "must-not-use"}},
+                }}}
+                await self.coordinator._setup_anycubic_api_connection()
+                self.api.load_auth_config_from_dict.assert_not_called()
+                self.assertEqual(self.coordinator.hass.data["anycubic"]["auth_handovers"], {})
+
+    async def test_handover_for_other_account_is_untouched(self):
+        other = {"credentials": ("other-token", None, None), "auth": {"auth_token": "other-session"}}
+        self.coordinator.hass.data = {"anycubic": {"auth_handovers": {"other-entry": other}}}
+        await self.coordinator._setup_anycubic_api_connection()
+        self.api.load_auth_config_from_dict.assert_not_called()
+        self.assertEqual(self.coordinator.hass.data["anycubic"]["auth_handovers"], {"other-entry": other})
+
+    async def test_rejected_handover_still_requests_reauthentication(self):
+        self.coordinator.hass.data = {"anycubic": {"auth_handovers": {
+            "synthetic-entry": {"credentials": ("synthetic-token", None, None), "auth": {"auth_token": "invalid"}},
+        }}}
+        self.api.check_api_tokens.return_value = False
+        with self.assertRaises(ConfigEntryAuthFailed):
+            await self.coordinator._setup_anycubic_api_connection()
+        self.api.load_auth_config_from_dict.assert_called_once()
 
     async def test_response_data_errors_are_retryable_and_do_not_request_reauthentication(self):
         for error in (KeyError("required_field"), TypeError("null integer field"), ValueError("invalid field")):

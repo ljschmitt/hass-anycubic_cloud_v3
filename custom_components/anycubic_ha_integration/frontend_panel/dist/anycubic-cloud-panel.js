@@ -12028,7 +12028,7 @@
     }
   };
   n([ft()], Ds.prototype, "_serviceName", void 0), Ds = n([wi("anycubic-view-print-save_in_cloud")], Ds);
-  var Ks = "0.5.5";
+  var Ks = "0.5.6";
   const Hs = ["print_count", "total_print_time", "total_material_used"];
   window.console.info(`%c ANYCUBIC-PANEL %c v${Ks} `, "color: orange; font-weight: bold; background: black", "color: white; font-weight: bold; background: dimgray"), t.AnycubicCloudPanel = class extends ut {
     constructor() {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.6
+
+- Pass the just-validated API session once to the same account's reload. Anycubic can reject an immediate second access-token exchange with `Requests are too frequent`, even after the setup dialog accepted the token. This completes the reload correction from 0.5.5.
+- Keep the handover in memory only, scoped to the config entry and matched against token, authentication mode and device ID. Consume it once, verify the session through the normal API check, and retain normal reauthentication for rejected credentials. Other accounts and persistent configuration are unaffected.
+- Synchronize integration, panel, bundled card and optional standalone card as 0.5.6. Entity IDs, card settings, material mappings, plate and nozzle are preserved.
+
 ## 0.5.5
 
 - Reload the existing account after successful reauthentication even when the accepted token matches the saved credentials. A failed submission followed by the valid saved token must recover the connection instead of only displaying success. Preserve printer selections, entity identities and options.

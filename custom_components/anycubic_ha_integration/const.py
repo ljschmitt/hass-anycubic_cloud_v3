@@ -11,6 +11,7 @@ MODEL = "main"
 
 DOMAIN = "anycubic_ha_integration"
 COORDINATOR = "coordinator"
+AUTH_HANDOVERS = "auth_handovers"
 
 CUSTOM_COMPONENTS = "custom_components"
 INTEGRATION_FOLDER = DOMAIN
