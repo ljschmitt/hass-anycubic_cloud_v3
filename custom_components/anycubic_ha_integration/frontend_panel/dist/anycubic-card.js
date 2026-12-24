@@ -368,8 +368,8 @@
       strings: e,
       values: i
     }))(1),
-    X = Symbol.for("lit-noChange"),
-    Z = Symbol.for("lit-nothing"),
+    Z = Symbol.for("lit-noChange"),
+    X = Symbol.for("lit-nothing"),
     Q = new WeakMap(),
     J = B.createTreeWalker(B, 129);
   function tt(t, e) {
@@ -458,7 +458,7 @@
     }
   }
   function rt(t, e, i = t, r) {
-    if (e === X) return e;
+    if (e === Z) return e;
     let n = void 0 !== r ? i._$Co?.[r] : i._$Cl;
     const s = O(e) ? void 0 : e._$litDirective$;
     return n?.constructor !== s && (n?._$AO?.(!1), void 0 === s ? n = void 0 : (n = new s(t), n._$AT(t, i, r)), void 0 !== r ? (i._$Co ??= [])[r] = n : i._$Cl = n), void 0 !== n && (e = rt(t, n._$AS(t, e.values), n, r)), e;
@@ -505,7 +505,7 @@
       return this._$AM?._$AU ?? this._$Cv;
     }
     constructor(t, e, i, r) {
-      this.type = 2, this._$AH = Z, this._$AN = void 0, this._$AA = t, this._$AB = e, this._$AM = i, this.options = r, this._$Cv = r?.isConnected ?? !0;
+      this.type = 2, this._$AH = X, this._$AN = void 0, this._$AA = t, this._$AB = e, this._$AM = i, this.options = r, this._$Cv = r?.isConnected ?? !0;
     }
     get parentNode() {
       let t = this._$AA.parentNode;
@@ -519,7 +519,7 @@
       return this._$AB;
     }
     _$AI(t, e = this) {
-      t = rt(this, t, e), O(t) ? t === Z || null == t || "" === t ? (this._$AH !== Z && this._$AR(), this._$AH = Z) : t !== this._$AH && t !== X && this._(t) : void 0 !== t._$litType$ ? this.$(t) : void 0 !== t.nodeType ? this.T(t) : z(t) ? this.k(t) : this._(t);
+      t = rt(this, t, e), O(t) ? t === X || null == t || "" === t ? (this._$AH !== X && this._$AR(), this._$AH = X) : t !== this._$AH && t !== Z && this._(t) : void 0 !== t._$litType$ ? this.$(t) : void 0 !== t.nodeType ? this.T(t) : z(t) ? this.k(t) : this._(t);
     }
     S(t) {
       return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -528,7 +528,7 @@
       this._$AH !== t && (this._$AR(), this._$AH = this.S(t));
     }
     _(t) {
-      this._$AH !== Z && O(this._$AH) ? this._$AA.nextSibling.data = t : this.T(B.createTextNode(t)), this._$AH = t;
+      this._$AH !== X && O(this._$AH) ? this._$AA.nextSibling.data = t : this.T(B.createTextNode(t)), this._$AH = t;
     }
     $(t) {
       const {
@@ -572,20 +572,20 @@
       return this._$AM._$AU;
     }
     constructor(t, e, i, r, n) {
-      this.type = 1, this._$AH = Z, this._$AN = void 0, this.element = t, this.name = e, this._$AM = r, this.options = n, i.length > 2 || "" !== i[0] || "" !== i[1] ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = Z;
+      this.type = 1, this._$AH = X, this._$AN = void 0, this.element = t, this.name = e, this._$AM = r, this.options = n, i.length > 2 || "" !== i[0] || "" !== i[1] ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = X;
     }
     _$AI(t, e = this, i, r) {
       const n = this.strings;
       let s = !1;
-      if (void 0 === n) t = rt(this, t, e, 0), s = !O(t) || t !== this._$AH && t !== X, s && (this._$AH = t);else {
+      if (void 0 === n) t = rt(this, t, e, 0), s = !O(t) || t !== this._$AH && t !== Z, s && (this._$AH = t);else {
         const r = t;
         let o, a;
-        for (t = n[0], o = 0; o < n.length - 1; o++) a = rt(this, r[i + o], e, o), a === X && (a = this._$AH[o]), s ||= !O(a) || a !== this._$AH[o], a === Z ? t = Z : t !== Z && (t += (a ?? "") + n[o + 1]), this._$AH[o] = a;
+        for (t = n[0], o = 0; o < n.length - 1; o++) a = rt(this, r[i + o], e, o), a === Z && (a = this._$AH[o]), s ||= !O(a) || a !== this._$AH[o], a === X ? t = X : t !== X && (t += (a ?? "") + n[o + 1]), this._$AH[o] = a;
       }
       s && !r && this.j(t);
     }
     j(t) {
-      t === Z ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
+      t === X ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
     }
   }
   class at extends ot {
@@ -593,7 +593,7 @@
       super(...arguments), this.type = 3;
     }
     j(t) {
-      this.element[this.name] = t === Z ? void 0 : t;
+      this.element[this.name] = t === X ? void 0 : t;
     }
   }
   class lt extends ot {
@@ -601,7 +601,7 @@
       super(...arguments), this.type = 4;
     }
     j(t) {
-      this.element.toggleAttribute(this.name, !!t && t !== Z);
+      this.element.toggleAttribute(this.name, !!t && t !== X);
     }
   }
   class ct extends ot {
@@ -609,10 +609,10 @@
       super(t, e, i, r, n), this.type = 5;
     }
     _$AI(t, e = this) {
-      if ((t = rt(this, t, e, 0) ?? Z) === X) return;
+      if ((t = rt(this, t, e, 0) ?? X) === Z) return;
       const i = this._$AH,
-        r = t === Z && i !== Z || t.capture !== i.capture || t.once !== i.once || t.passive !== i.passive,
-        n = t !== Z && (i === Z || r);
+        r = t === X && i !== X || t.capture !== i.capture || t.once !== i.once || t.passive !== i.passive,
+        n = t !== X && (i === X || r);
       r && this.element.removeEventListener(this.name, this, i), n && this.element.addEventListener(this.name, this, t), this._$AH = t;
     }
     handleEvent(t) {
@@ -682,7 +682,7 @@
       super.disconnectedCallback(), this._$Do?.setConnected(!1);
     }
     render() {
-      return X;
+      return Z;
     }
   }
   pt._$litElement$ = !0, pt.finalized = !0, globalThis.litElementHydrateSupport?.({
@@ -1049,7 +1049,7 @@
       nextWeek: "eeee 'at' p",
       other: "P"
     };
-  function Xt(t) {
+  function Zt(t) {
     return (e, i) => {
       let r;
       if ("formatting" === (i?.context ? String(i.context) : "standalone") && t.formattingValues) {
@@ -1064,7 +1064,7 @@
       return r[t.argumentCallback ? t.argumentCallback(e) : e];
     };
   }
-  function Zt(t) {
+  function Xt(t) {
     return (e, i = {}) => {
       const r = i.width,
         n = r && t.matchPatterns[r] || t.matchPatterns[t.defaultMatchWidth],
@@ -1111,7 +1111,7 @@
         }
         return i + "th";
       },
-      era: Xt({
+      era: Zt({
         values: {
           narrow: ["B", "A"],
           abbreviated: ["BC", "AD"],
@@ -1119,7 +1119,7 @@
         },
         defaultWidth: "wide"
       }),
-      quarter: Xt({
+      quarter: Zt({
         values: {
           narrow: ["1", "2", "3", "4"],
           abbreviated: ["Q1", "Q2", "Q3", "Q4"],
@@ -1128,7 +1128,7 @@
         defaultWidth: "wide",
         argumentCallback: t => t - 1
       }),
-      month: Xt({
+      month: Zt({
         values: {
           narrow: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
           abbreviated: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -1136,7 +1136,7 @@
         },
         defaultWidth: "wide"
       }),
-      day: Xt({
+      day: Zt({
         values: {
           narrow: ["S", "M", "T", "W", "T", "F", "S"],
           short: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
@@ -1145,7 +1145,7 @@
         },
         defaultWidth: "wide"
       }),
-      dayPeriod: Xt({
+      dayPeriod: Zt({
         values: {
           narrow: {
             am: "a",
@@ -1231,7 +1231,7 @@
           rest: t.slice(r.length)
         };
       }),
-      era: Zt({
+      era: Xt({
         matchPatterns: {
           narrow: /^(b|a)/i,
           abbreviated: /^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i,
@@ -1243,7 +1243,7 @@
         },
         defaultParseWidth: "any"
       }),
-      quarter: Zt({
+      quarter: Xt({
         matchPatterns: {
           narrow: /^[1234]/i,
           abbreviated: /^q[1234]/i,
@@ -1256,7 +1256,7 @@
         defaultParseWidth: "any",
         valueCallback: t => t + 1
       }),
-      month: Zt({
+      month: Xt({
         matchPatterns: {
           narrow: /^[jfmasond]/i,
           abbreviated: /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i,
@@ -1269,7 +1269,7 @@
         },
         defaultParseWidth: "any"
       }),
-      day: Zt({
+      day: Xt({
         matchPatterns: {
           narrow: /^[smtwf]/i,
           short: /^(su|mo|tu|we|th|fr|sa)/i,
@@ -1283,7 +1283,7 @@
         },
         defaultParseWidth: "any"
       }),
-      dayPeriod: Zt({
+      dayPeriod: Xt({
         matchPatterns: {
           narrow: /^(a|p|mi|n|(in the|at) (morning|afternoon|evening|night))/i,
           any: /^([ap]\.?\s?m\.?|midnight|noon|(in the|at) (morning|afternoon|evening|night))/i
@@ -2172,12 +2172,12 @@
   function Ke(t) {
     return t.toLowerCase().split(" ").map(t => t.charAt(0).toUpperCase() + t.slice(1)).join(" ");
   }
-  function Xe(t, e) {
+  function Ze(t, e) {
     return e ? t.states[e.entity_id] : void 0;
   }
-  function Ze(t, e, i, r) {
+  function Xe(t, e, i, r) {
     const n = function (t, e) {
-      const i = Xe(t, e);
+      const i = Ze(t, e);
       return i ? String(i.state) : "";
     }(t, e);
     return "on" === n ? i : r;
@@ -2228,7 +2228,7 @@
   }
   function ri(t, e, i, r) {
     return function (t, e, i, r, n = "unavailable", s = {}) {
-      return Xe(t, ei(e, i, "button", r)) || qe({
+      return Ze(t, ei(e, i, "button", r)) || qe({
         state: String(n),
         attributes: s
       });
@@ -2241,21 +2241,21 @@
     return !["unavailable"].includes(t.state);
   }
   function si(t, e, i, r) {
-    const n = Xe(t, ei(e, i, "image", r));
+    const n = Ze(t, ei(e, i, "image", r));
     return n ? function (t) {
       const e = t.attributes.access_token;
       return `${window.location.origin}/api/image_proxy/${t.entity_id}?token=${e}`;
     }(n) : void 0;
   }
   function oi(t, e, i, r, n = "unavailable", s = {}) {
-    return Xe(t, ei(e, i, "sensor", r)) || qe({
+    return Ze(t, ei(e, i, "sensor", r)) || qe({
       state: String(n),
       attributes: s
     });
   }
   function ai(t, e, i, r, n, s, o = void 0) {
     const a = ei(e, i, "binary_sensor", r);
-    return a ? Ze(t, a, n, s) : o;
+    return a ? Xe(t, a, n, s) : o;
   }
   function li(t) {
     return ["printing", "preheating", "paused", "downloading", "checking"].includes(t);
@@ -2407,7 +2407,7 @@
           const r = !!e[t];
           r === this.st.has(t) || this.nt?.has(t) || (r ? (i.add(t), this.st.add(t)) : (i.remove(t), this.st.delete(t)));
         }
-        return X;
+        return Z;
       }
     }),
     {
@@ -2453,7 +2453,7 @@
     },
     Ii = Ei(class extends Si {
       constructor() {
-        super(...arguments), this.key = Z;
+        super(...arguments), this.key = X;
       }
       render(t, e) {
         return this.key = t, e;
@@ -2488,7 +2488,7 @@
             t.includes("-") || e ? i.setProperty(t, e ? r.slice(0, -11) : r, e ? Di : "") : i[t] = r;
           }
         }
-        return X;
+        return Z;
       }
     }),
     Li = (t, e) => {
@@ -2557,11 +2557,11 @@
       const i = t - e;
       return 0 === i ? void 0 : i;
     },
-    Xi = (t, e) => {
+    Zi = (t, e) => {
       const i = t / e;
       return 1 === i ? void 0 : i;
     },
-    Zi = {
+    Xi = {
       left: (t, e) => {
         const i = Ki(t, e);
         return {
@@ -2581,7 +2581,7 @@
         0 === e && (e = 1, i = {
           width: "1px"
         });
-        const r = Xi(t, e);
+        const r = Zi(t, e);
         return {
           value: r,
           overrideFrom: i,
@@ -2593,7 +2593,7 @@
         0 === e && (e = 1, i = {
           height: "1px"
         });
-        const r = Xi(t, e);
+        const r = Zi(t, e);
         return {
           value: r,
           overrideFrom: i,
@@ -2621,7 +2621,7 @@
       this.l?.(), this.l = void 0;
     }
     render(t) {
-      return Z;
+      return X;
     }
     getController() {
       return Vi.get(this.u);
@@ -2649,7 +2649,7 @@
         e = this.element.getBoundingClientRect(),
         i = getComputedStyle(this.element);
       return this.options.properties.forEach(r => {
-        const n = e[r] ?? (Zi[r] ? void 0 : i[r]),
+        const n = e[r] ?? (Xi[r] ? void 0 : i[r]),
           s = Number(n);
         t[r] = isNaN(s) ? n + "" : s;
       }), t;
@@ -2772,8 +2772,8 @@
       for (const i in e) {
         const a = t[i],
           l = e[i];
-        if (i in Zi) {
-          const t = Zi[i];
+        if (i in Xi) {
+          const t = Xi[i];
           if (void 0 === a || void 0 === l) continue;
           const e = t(a, l);
           void 0 !== e.transform && (o[i] = e.value, s = !0, r.transform = `${r.transform ?? ""} ${e.transform}`, void 0 !== e.overrideFrom && Object.assign(r, e.overrideFrom));
@@ -2805,8 +2805,16 @@
   var ir,
     rr,
     nr,
-    sr = "Anycubic Cloud",
-    or = {
+    sr = {
+      title: "Print options",
+      auto_leveling: "Bed leveling",
+      ai_detect: "AI detection",
+      flow_calibration: "Flow calibration",
+      vibration_compensation: "Vibration compensation",
+      camera_timelapse: "Timelapse"
+    },
+    or = "Anycubic Cloud",
+    ar = {
       actions: {
         cancel: "Cancel",
         pause: "Pause",
@@ -2820,7 +2828,7 @@
         mqtt_unsupported: "This feature requires MQTT to retrieve data but unfortunately MQTT is not supported with the configured authentication mode."
       }
     },
-    ar = {
+    lr = {
       controls: {
         fullscreen: "Fullscreen",
         play: "Start camera",
@@ -2842,7 +2850,7 @@
         connecting: "Connecting camera..."
       }
     },
-    lr = {
+    cr = {
       actions: {
         delete: "Delete file",
         prepare_print: "Prepare print"
@@ -2872,7 +2880,7 @@
         unknown_printer: "Unknown printer"
       }
     },
-    cr = {
+    hr = {
       power: {
         on: "Toggle power · On",
         off: "Toggle power · Off",
@@ -2988,7 +2996,7 @@
         "Z Down Speed": "Z Down Speed"
       }
     },
-    hr = {
+    dr = {
       statistics: {
         title: "Print statistics",
         print_count: "Print count",
@@ -3055,26 +3063,36 @@
         cards: {}
       }
     },
-    dr = {
-      title: sr,
-      common: or,
-      camera: ar,
-      files: lr,
-      card: cr,
-      panels: hr
+    ur = {
+      start_options: sr,
+      title: or,
+      common: ar,
+      camera: lr,
+      files: cr,
+      card: hr,
+      panels: dr
     },
-    ur = Object.freeze({
+    pr = Object.freeze({
       __proto__: null,
-      title: sr,
-      common: or,
-      camera: ar,
-      files: lr,
-      card: cr,
-      panels: hr,
-      default: dr
+      start_options: sr,
+      title: or,
+      common: ar,
+      camera: lr,
+      files: cr,
+      card: hr,
+      panels: dr,
+      default: ur
     }),
-    pr = "Anycubic Cloud",
     gr = {
+      title: "Druckoptionen",
+      auto_leveling: "Bettnivellierung",
+      ai_detect: "KI-Erkennung",
+      flow_calibration: "Flusskalibrierung",
+      vibration_compensation: "Vibrationskompensation",
+      camera_timelapse: "Zeitraffer"
+    },
+    mr = "Anycubic Cloud",
+    br = {
       actions: {
         cancel: "Abbrechen",
         pause: "Pausieren",
@@ -3088,7 +3106,7 @@
         mqtt_unsupported: "Diese Funktion benötigt MQTT zum Abrufen der Daten. MQTT wird mit dem gewählten Authentifizierungsmodus leider nicht unterstützt."
       }
     },
-    mr = {
+    _r = {
       controls: {
         fullscreen: "Vollbild",
         play: "Kamera starten",
@@ -3110,7 +3128,7 @@
         connecting: "Verbinde Kamera..."
       }
     },
-    br = {
+    yr = {
       actions: {
         delete: "Datei löschen",
         prepare_print: "Druck vorbereiten"
@@ -3140,7 +3158,7 @@
         unknown_printer: "Unbekannter Drucker"
       }
     },
-    _r = {
+    vr = {
       power: {
         on: "Strom umschalten · An",
         off: "Strom umschalten · Aus",
@@ -3256,7 +3274,7 @@
         "Z Down Speed": "Z-Senkgeschwindigkeit"
       }
     },
-    yr = {
+    fr = {
       statistics: {
         title: "Druckstatistik",
         print_count: "Druckanzahl",
@@ -3323,55 +3341,73 @@
         cards: {}
       }
     },
-    vr = {
-      title: pr,
-      common: gr,
-      camera: mr,
-      files: br,
-      card: _r,
-      panels: yr
+    wr = {
+      start_options: gr,
+      title: mr,
+      common: br,
+      camera: _r,
+      files: yr,
+      card: vr,
+      panels: fr
     },
-    fr = Object.freeze({
+    xr = Object.freeze({
       __proto__: null,
-      title: pr,
-      common: gr,
-      camera: mr,
-      files: br,
-      card: _r,
-      panels: yr,
-      default: vr
+      start_options: gr,
+      title: mr,
+      common: br,
+      camera: _r,
+      files: yr,
+      card: vr,
+      panels: fr,
+      default: wr
+    }),
+    Er = {
+      title: "Opzioni di stampa",
+      auto_leveling: "Livellamento del piatto",
+      ai_detect: "Rilevamento AI",
+      flow_calibration: "Calibrazione del flusso",
+      vibration_compensation: "Compensazione della risonanza",
+      camera_timelapse: "Timelapse"
+    },
+    Sr = {
+      start_options: Er
+    },
+    $r = Object.freeze({
+      __proto__: null,
+      start_options: Er,
+      default: Sr
     });
-  function wr(t) {
+  function Cr(t) {
     return t.type === rr.literal;
   }
-  function xr(t) {
+  function Ar(t) {
     return t.type === rr.argument;
   }
-  function Er(t) {
+  function Pr(t) {
     return t.type === rr.number;
   }
-  function Sr(t) {
+  function Tr(t) {
     return t.type === rr.date;
   }
-  function $r(t) {
+  function kr(t) {
     return t.type === rr.time;
   }
-  function Cr(t) {
+  function Hr(t) {
     return t.type === rr.select;
   }
-  function Ar(t) {
+  function Mr(t) {
     return t.type === rr.plural;
   }
-  function Pr(t) {
+  function Ir(t) {
     return t.type === rr.pound;
   }
-  function Tr(t) {
+  function Dr(t) {
     return t.type === rr.tag;
   }
-  function kr(t) {
+  function Fr(t) {
     return !(!t || "object" != typeof t || t.type !== nr.number);
   }
-  function Hr(t) {
+  function Br(t) {
     return !(!t || "object" != typeof t || t.type !== nr.dateTime);
   }
   !function (t) {
@@ -3381,11 +3417,11 @@
   }(rr || (rr = {})), function (t) {
     t[t.number = 0] = "number", t[t.dateTime = 1] = "dateTime";
   }(nr || (nr = {}));
-  var Mr = /[ \xA0\u1680\u2000-\u200A\u202F\u205F\u3000]/,
-    Ir = /(?:[Eec]{1,6}|G{1,5}|[Qq]{1,5}|(?:[yYur]+|U{1,5})|[ML]{1,5}|d{1,2}|D{1,3}|F{1}|[abB]{1,5}|[hkHK]{1,2}|w{1,2}|W{1}|m{1,2}|s{1,2}|[zZOvVxX]{1,4})(?=([^']*'[^']*')*[^']*$)/g;
-  function Dr(t) {
+  var Lr = /[ \xA0\u1680\u2000-\u200A\u202F\u205F\u3000]/,
+    Or = /(?:[Eec]{1,6}|G{1,5}|[Qq]{1,5}|(?:[yYur]+|U{1,5})|[ML]{1,5}|d{1,2}|D{1,3}|F{1}|[abB]{1,5}|[hkHK]{1,2}|w{1,2}|W{1}|m{1,2}|s{1,2}|[zZOvVxX]{1,4})(?=([^']*'[^']*')*[^']*$)/g;
+  function Nr(t) {
     var e = {};
-    return t.replace(Ir, function (t) {
+    return t.replace(Or, function (t) {
       var i = t.length;
       switch (t[0]) {
         case "G":
@@ -3472,18 +3508,18 @@
       return "";
     }), e;
   }
-  var Fr = /[\t-\r \x85\u200E\u200F\u2028\u2029]/i;
-  var Br = /^\.(?:(0+)(\*)?|(#+)|(0+)(#+))$/g,
-    Lr = /^(@+)?(\+|#+)?[rs]?$/g,
-    Or = /(\*)(0+)|(#+)(0+)|(0+)/g,
-    Nr = /^(0+)$/;
-  function zr(t) {
+  var zr = /[\t-\r \x85\u200E\u200F\u2028\u2029]/i;
+  var Ur = /^\.(?:(0+)(\*)?|(#+)|(0+)(#+))$/g,
+    Rr = /^(@+)?(\+|#+)?[rs]?$/g,
+    jr = /(\*)(0+)|(#+)(0+)|(0+)/g,
+    Vr = /^(0+)$/;
+  function Gr(t) {
     var e = {};
-    return "r" === t[t.length - 1] ? e.roundingPriority = "morePrecision" : "s" === t[t.length - 1] && (e.roundingPriority = "lessPrecision"), t.replace(Lr, function (t, i, r) {
+    return "r" === t[t.length - 1] ? e.roundingPriority = "morePrecision" : "s" === t[t.length - 1] && (e.roundingPriority = "lessPrecision"), t.replace(Rr, function (t, i, r) {
       return "string" != typeof r ? (e.minimumSignificantDigits = i.length, e.maximumSignificantDigits = i.length) : "+" === r ? e.minimumSignificantDigits = i.length : "#" === i[0] ? e.maximumSignificantDigits = i.length : (e.minimumSignificantDigits = i.length, e.maximumSignificantDigits = i.length + ("string" == typeof r ? r.length : 0)), "";
     }), e;
   }
-  function Ur(t) {
+  function Yr(t) {
     switch (t) {
       case "sign-auto":
         return {
@@ -3523,7 +3559,7 @@
         };
     }
   }
-  function Rr(t) {
+  function Wr(t) {
     var e;
     if ("E" === t[0] && "E" === t[1] ? (e = {
       notation: "engineering"
@@ -3531,16 +3567,16 @@
       notation: "scientific"
     }, t = t.slice(1)), e) {
       var i = t.slice(0, 2);
-      if ("+!" === i ? (e.signDisplay = "always", t = t.slice(2)) : "+?" === i && (e.signDisplay = "exceptZero", t = t.slice(2)), !Nr.test(t)) throw new Error("Malformed concise eng/scientific notation");
+      if ("+!" === i ? (e.signDisplay = "always", t = t.slice(2)) : "+?" === i && (e.signDisplay = "exceptZero", t = t.slice(2)), !Vr.test(t)) throw new Error("Malformed concise eng/scientific notation");
       e.minimumIntegerDigits = t.length;
     }
     return e;
   }
-  function jr(t) {
-    var e = Ur(t);
+  function qr(t) {
+    var e = Yr(t);
     return e || {};
   }
-  function Vr(t) {
+  function Kr(t) {
     for (var e = {}, i = 0, n = t; i < n.length; i++) {
       var s = n[i];
       switch (s.stem) {
@@ -3578,14 +3614,14 @@
           e = r(r(r({}, e), {
             notation: "scientific"
           }), s.options.reduce(function (t, e) {
-            return r(r({}, t), jr(e));
+            return r(r({}, t), qr(e));
           }, {}));
           continue;
         case "engineering":
           e = r(r(r({}, e), {
             notation: "engineering"
           }), s.options.reduce(function (t, e) {
-            return r(r({}, t), jr(e));
+            return r(r({}, t), qr(e));
           }, {}));
           continue;
         case "notation-simple":
@@ -3629,7 +3665,7 @@
           continue;
         case "integer-width":
           if (s.options.length > 1) throw new RangeError("integer-width stems only accept a single optional option");
-          s.options[0].replace(Or, function (t, i, r, n, s, o) {
+          s.options[0].replace(jr, function (t, i, r, n, s, o) {
             if (i) e.minimumIntegerDigits = r.length;else {
               if (n && s) throw new Error("We currently do not support maximum integer digits");
               if (o) throw new Error("We currently do not support exact integer digits");
@@ -3638,26 +3674,26 @@
           });
           continue;
       }
-      if (Nr.test(s.stem)) e.minimumIntegerDigits = s.stem.length;else if (Br.test(s.stem)) {
+      if (Vr.test(s.stem)) e.minimumIntegerDigits = s.stem.length;else if (Ur.test(s.stem)) {
         if (s.options.length > 1) throw new RangeError("Fraction-precision stems only accept a single optional option");
-        s.stem.replace(Br, function (t, i, r, n, s, o) {
+        s.stem.replace(Ur, function (t, i, r, n, s, o) {
           return "*" === r ? e.minimumFractionDigits = i.length : n && "#" === n[0] ? e.maximumFractionDigits = n.length : s && o ? (e.minimumFractionDigits = s.length, e.maximumFractionDigits = s.length + o.length) : (e.minimumFractionDigits = i.length, e.maximumFractionDigits = i.length), "";
         });
         var o = s.options[0];
         "w" === o ? e = r(r({}, e), {
           trailingZeroDisplay: "stripIfInteger"
-        }) : o && (e = r(r({}, e), zr(o)));
-      } else if (Lr.test(s.stem)) e = r(r({}, e), zr(s.stem));else {
-        var a = Ur(s.stem);
+        }) : o && (e = r(r({}, e), Gr(o)));
+      } else if (Rr.test(s.stem)) e = r(r({}, e), Gr(s.stem));else {
+        var a = Yr(s.stem);
         a && (e = r(r({}, e), a));
-        var l = Rr(s.stem);
+        var l = Wr(s.stem);
         l && (e = r(r({}, e), l));
       }
     }
     return e;
   }
-  var Gr,
-    Yr = {
+  var Zr,
+    Xr = {
       "001": ["H", "h"],
       AC: ["H", "h", "hb", "hB"],
       AD: ["H", "hB"],
@@ -3932,7 +3968,7 @@
       "te-IN": ["hB", "h", "H"],
       "zu-ZA": ["H", "hB", "hb", "h"]
     };
-  function Wr(t) {
+  function Qr(t) {
     var e = t.hourCycle;
     if (void 0 === e && t.hourCycles && t.hourCycles.length && (e = t.hourCycles[0]), e) switch (e) {
       case "h24":
@@ -3948,38 +3984,38 @@
     }
     var i,
       r = t.language;
-    return "root" !== r && (i = t.maximize().region), (Yr[i || ""] || Yr[r || ""] || Yr["".concat(r, "-001")] || Yr["001"])[0];
+    return "root" !== r && (i = t.maximize().region), (Xr[i || ""] || Xr[r || ""] || Xr["".concat(r, "-001")] || Xr["001"])[0];
   }
-  var qr = new RegExp("^".concat(Mr.source, "*")),
-    Kr = new RegExp("".concat(Mr.source, "*$"));
-  function Xr(t, e) {
+  var Jr = new RegExp("^".concat(Lr.source, "*")),
+    tn = new RegExp("".concat(Lr.source, "*$"));
+  function en(t, e) {
     return {
       start: t,
       end: e
     };
   }
-  var Zr = !!String.prototype.startsWith && "_a".startsWith("a", 1),
-    Qr = !!String.fromCodePoint,
-    Jr = !!Object.fromEntries,
-    tn = !!String.prototype.codePointAt,
-    en = !!String.prototype.trimStart,
-    rn = !!String.prototype.trimEnd,
-    nn = !!Number.isSafeInteger ? Number.isSafeInteger : function (t) {
+  var rn = !!String.prototype.startsWith && "_a".startsWith("a", 1),
+    nn = !!String.fromCodePoint,
+    sn = !!Object.fromEntries,
+    on = !!String.prototype.codePointAt,
+    an = !!String.prototype.trimStart,
+    ln = !!String.prototype.trimEnd,
+    cn = !!Number.isSafeInteger ? Number.isSafeInteger : function (t) {
       return "number" == typeof t && isFinite(t) && Math.floor(t) === t && Math.abs(t) <= 9007199254740991;
     },
-    sn = !0;
+    hn = !0;
   try {
-    sn = "a" === (null === (Gr = pn("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu").exec("a")) || void 0 === Gr ? void 0 : Gr[0]);
+    hn = "a" === (null === (Zr = yn("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu").exec("a")) || void 0 === Zr ? void 0 : Zr[0]);
   } catch (V) {
-    sn = !1;
+    hn = !1;
   }
-  var on,
-    an = Zr ? function (t, e, i) {
+  var dn,
+    un = rn ? function (t, e, i) {
       return t.startsWith(e, i);
     } : function (t, e, i) {
       return t.slice(i, i + e.length) === e;
     },
-    ln = Qr ? String.fromCodePoint : function () {
+    pn = nn ? String.fromCodePoint : function () {
       for (var t = [], e = 0; e < arguments.length; e++) t[e] = arguments[e];
       for (var i, r = "", n = t.length, s = 0; n > s;) {
         if ((i = t[s++]) > 1114111) throw RangeError(i + " is not a valid code point");
@@ -3987,7 +4023,7 @@
       }
       return r;
     },
-    cn = Jr ? Object.fromEntries : function (t) {
+    gn = sn ? Object.fromEntries : function (t) {
       for (var e = {}, i = 0, r = t; i < r.length; i++) {
         var n = r[i],
           s = n[0],
@@ -3996,7 +4032,7 @@
       }
       return e;
     },
-    hn = tn ? function (t, e) {
+    mn = on ? function (t, e) {
       return t.codePointAt(e);
     } : function (t, e) {
       var i = t.length;
@@ -4006,34 +4042,34 @@
         return n < 55296 || n > 56319 || e + 1 === i || (r = t.charCodeAt(e + 1)) < 56320 || r > 57343 ? n : r - 56320 + (n - 55296 << 10) + 65536;
       }
     },
-    dn = en ? function (t) {
+    bn = an ? function (t) {
       return t.trimStart();
     } : function (t) {
-      return t.replace(qr, "");
+      return t.replace(Jr, "");
     },
-    un = rn ? function (t) {
+    _n = ln ? function (t) {
       return t.trimEnd();
     } : function (t) {
-      return t.replace(Kr, "");
+      return t.replace(tn, "");
     };
-  function pn(t, e) {
+  function yn(t, e) {
     return new RegExp(t, e);
   }
-  if (sn) {
-    var gn = pn("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu");
-    on = function (t, e) {
+  if (hn) {
+    var vn = yn("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu");
+    dn = function (t, e) {
       var i;
-      return gn.lastIndex = e, null !== (i = gn.exec(t)[1]) && void 0 !== i ? i : "";
+      return vn.lastIndex = e, null !== (i = vn.exec(t)[1]) && void 0 !== i ? i : "";
     };
-  } else on = function (t, e) {
+  } else dn = function (t, e) {
     for (var i = [];;) {
-      var r = hn(t, e);
-      if (void 0 === r || yn(r) || vn(r)) break;
+      var r = mn(t, e);
+      if (void 0 === r || En(r) || Sn(r)) break;
       i.push(r), e += r >= 65536 ? 2 : 1;
     }
-    return ln.apply(void 0, i);
+    return pn.apply(void 0, i);
   };
-  var mn = function () {
+  var fn = function () {
     function t(t, e) {
       void 0 === e && (e = {}), this.message = t, this.position = {
         offset: 0,
@@ -4055,9 +4091,9 @@
           if (35 !== n || "plural" !== e && "selectordinal" !== e) {
             if (60 === n && !this.ignoreTag && 47 === this.peek()) {
               if (i) break;
-              return this.error(ir.UNMATCHED_CLOSING_TAG, Xr(this.clonePosition(), this.clonePosition()));
+              return this.error(ir.UNMATCHED_CLOSING_TAG, en(this.clonePosition(), this.clonePosition()));
             }
-            if (60 === n && !this.ignoreTag && bn(this.peek() || 0)) {
+            if (60 === n && !this.ignoreTag && wn(this.peek() || 0)) {
               if ((s = this.parseTag(t, e)).err) return s;
               r.push(s.val);
             } else {
@@ -4069,7 +4105,7 @@
             var o = this.clonePosition();
             this.bump(), r.push({
               type: rr.pound,
-              location: Xr(o, this.clonePosition())
+              location: en(o, this.clonePosition())
             });
           }
         }
@@ -4086,7 +4122,7 @@
         val: {
           type: rr.literal,
           value: "<".concat(r, "/>"),
-          location: Xr(i, this.clonePosition())
+          location: en(i, this.clonePosition())
         },
         err: null
       };
@@ -4096,24 +4132,24 @@
         var s = n.val,
           o = this.clonePosition();
         if (this.bumpIf("</")) {
-          if (this.isEOF() || !bn(this.char())) return this.error(ir.INVALID_TAG, Xr(o, this.clonePosition()));
+          if (this.isEOF() || !wn(this.char())) return this.error(ir.INVALID_TAG, en(o, this.clonePosition()));
           var a = this.clonePosition();
-          return r !== this.parseTagName() ? this.error(ir.UNMATCHED_CLOSING_TAG, Xr(a, this.clonePosition())) : (this.bumpSpace(), this.bumpIf(">") ? {
+          return r !== this.parseTagName() ? this.error(ir.UNMATCHED_CLOSING_TAG, en(a, this.clonePosition())) : (this.bumpSpace(), this.bumpIf(">") ? {
             val: {
               type: rr.tag,
               value: r,
               children: s,
-              location: Xr(i, this.clonePosition())
+              location: en(i, this.clonePosition())
             },
             err: null
-          } : this.error(ir.INVALID_TAG, Xr(o, this.clonePosition())));
+          } : this.error(ir.INVALID_TAG, en(o, this.clonePosition())));
         }
-        return this.error(ir.UNCLOSED_TAG, Xr(i, this.clonePosition()));
+        return this.error(ir.UNCLOSED_TAG, en(i, this.clonePosition()));
       }
-      return this.error(ir.INVALID_TAG, Xr(i, this.clonePosition()));
+      return this.error(ir.INVALID_TAG, en(i, this.clonePosition()));
     }, t.prototype.parseTagName = function () {
       var t = this.offset();
-      for (this.bump(); !this.isEOF() && _n(this.char());) this.bump();
+      for (this.bump(); !this.isEOF() && xn(this.char());) this.bump();
       return this.message.slice(t, this.offset());
     }, t.prototype.parseLiteral = function (t, e) {
       for (var i = this.clonePosition(), r = "";;) {
@@ -4127,7 +4163,7 @@
           }
         }
       }
-      var a = Xr(i, this.clonePosition());
+      var a = en(i, this.clonePosition());
       return {
         val: {
           type: rr.literal,
@@ -4137,7 +4173,7 @@
         err: null
       };
     }, t.prototype.tryParseLeftAngleBracket = function () {
-      return this.isEOF() || 60 !== this.char() || !this.ignoreTag && (bn(t = this.peek() || 0) || 47 === t) ? null : (this.bump(), "<");
+      return this.isEOF() || 60 !== this.char() || !this.ignoreTag && (wn(t = this.peek() || 0) || 47 === t) ? null : (this.bump(), "<");
       var t;
     }, t.prototype.tryParseQuote = function (t) {
       if (this.isEOF() || 39 !== this.char()) return null;
@@ -4168,41 +4204,41 @@
         } else e.push(i);
         this.bump();
       }
-      return ln.apply(void 0, e);
+      return pn.apply(void 0, e);
     }, t.prototype.tryParseUnquoted = function (t, e) {
       if (this.isEOF()) return null;
       var i = this.char();
-      return 60 === i || 123 === i || 35 === i && ("plural" === e || "selectordinal" === e) || 125 === i && t > 0 ? null : (this.bump(), ln(i));
+      return 60 === i || 123 === i || 35 === i && ("plural" === e || "selectordinal" === e) || 125 === i && t > 0 ? null : (this.bump(), pn(i));
     }, t.prototype.parseArgument = function (t, e) {
       var i = this.clonePosition();
-      if (this.bump(), this.bumpSpace(), this.isEOF()) return this.error(ir.EXPECT_ARGUMENT_CLOSING_BRACE, Xr(i, this.clonePosition()));
-      if (125 === this.char()) return this.bump(), this.error(ir.EMPTY_ARGUMENT, Xr(i, this.clonePosition()));
+      if (this.bump(), this.bumpSpace(), this.isEOF()) return this.error(ir.EXPECT_ARGUMENT_CLOSING_BRACE, en(i, this.clonePosition()));
+      if (125 === this.char()) return this.bump(), this.error(ir.EMPTY_ARGUMENT, en(i, this.clonePosition()));
       var r = this.parseIdentifierIfPossible().value;
-      if (!r) return this.error(ir.MALFORMED_ARGUMENT, Xr(i, this.clonePosition()));
-      if (this.bumpSpace(), this.isEOF()) return this.error(ir.EXPECT_ARGUMENT_CLOSING_BRACE, Xr(i, this.clonePosition()));
+      if (!r) return this.error(ir.MALFORMED_ARGUMENT, en(i, this.clonePosition()));
+      if (this.bumpSpace(), this.isEOF()) return this.error(ir.EXPECT_ARGUMENT_CLOSING_BRACE, en(i, this.clonePosition()));
       switch (this.char()) {
         case 125:
           return this.bump(), {
             val: {
               type: rr.argument,
               value: r,
-              location: Xr(i, this.clonePosition())
+              location: en(i, this.clonePosition())
             },
             err: null
           };
         case 44:
-          return this.bump(), this.bumpSpace(), this.isEOF() ? this.error(ir.EXPECT_ARGUMENT_CLOSING_BRACE, Xr(i, this.clonePosition())) : this.parseArgumentOptions(t, e, r, i);
+          return this.bump(), this.bumpSpace(), this.isEOF() ? this.error(ir.EXPECT_ARGUMENT_CLOSING_BRACE, en(i, this.clonePosition())) : this.parseArgumentOptions(t, e, r, i);
         default:
-          return this.error(ir.MALFORMED_ARGUMENT, Xr(i, this.clonePosition()));
+          return this.error(ir.MALFORMED_ARGUMENT, en(i, this.clonePosition()));
       }
     }, t.prototype.parseIdentifierIfPossible = function () {
       var t = this.clonePosition(),
         e = this.offset(),
-        i = on(this.message, e),
+        i = dn(this.message, e),
         r = e + i.length;
       return this.bumpTo(r), {
         value: i,
-        location: Xr(t, this.clonePosition())
+        location: en(t, this.clonePosition())
       };
     }, t.prototype.parseArgumentOptions = function (t, e, i, n) {
       var s,
@@ -4211,7 +4247,7 @@
         l = this.clonePosition();
       switch (a) {
         case "":
-          return this.error(ir.EXPECT_ARGUMENT_TYPE, Xr(o, l));
+          return this.error(ir.EXPECT_ARGUMENT_TYPE, en(o, l));
         case "number":
         case "date":
         case "time":
@@ -4221,16 +4257,16 @@
             this.bumpSpace();
             var h = this.clonePosition();
             if ((y = this.parseSimpleArgStyleIfPossible()).err) return y;
-            if (0 === (g = un(y.val)).length) return this.error(ir.EXPECT_ARGUMENT_STYLE, Xr(this.clonePosition(), this.clonePosition()));
+            if (0 === (g = _n(y.val)).length) return this.error(ir.EXPECT_ARGUMENT_STYLE, en(this.clonePosition(), this.clonePosition()));
             c = {
               style: g,
-              styleLocation: Xr(h, this.clonePosition())
+              styleLocation: en(h, this.clonePosition())
             };
           }
           if ((v = this.tryParseArgumentClose(n)).err) return v;
-          var d = Xr(n, this.clonePosition());
-          if (c && an(null == c ? void 0 : c.style, "::", 0)) {
-            var u = dn(c.style.slice(2));
+          var d = en(n, this.clonePosition());
+          if (c && un(null == c ? void 0 : c.style, "::", 0)) {
+            var u = bn(c.style.slice(2));
             if ("number" === a) return (y = this.parseNumberSkeletonFromString(u, c.styleLocation)).err ? y : {
               val: {
                 type: rr.number,
@@ -4249,7 +4285,7 @@
                   for (var s = 0; r + 1 < t.length && t.charAt(r + 1) === n;) s++, r++;
                   var o = 1 + (1 & s),
                     a = s < 2 ? 1 : 3 + (s >> 1),
-                    l = Wr(e);
+                    l = Qr(e);
                   for ("H" != l && "k" != l || (a = 0); a-- > 0;) i += "a";
                   for (; o-- > 0;) i = l + i;
                 } else i += "J" === n ? "H" : n;
@@ -4260,7 +4296,7 @@
               type: nr.dateTime,
               pattern: p,
               location: c.styleLocation,
-              parsedOptions: this.shouldParseSkeletons ? Dr(p) : {}
+              parsedOptions: this.shouldParseSkeletons ? Nr(p) : {}
             };
             return {
               val: {
@@ -4285,12 +4321,12 @@
         case "selectordinal":
         case "select":
           var m = this.clonePosition();
-          if (this.bumpSpace(), !this.bumpIf(",")) return this.error(ir.EXPECT_SELECT_ARGUMENT_OPTIONS, Xr(m, r({}, m)));
+          if (this.bumpSpace(), !this.bumpIf(",")) return this.error(ir.EXPECT_SELECT_ARGUMENT_OPTIONS, en(m, r({}, m)));
           this.bumpSpace();
           var b = this.parseIdentifierIfPossible(),
             _ = 0;
           if ("select" !== a && "offset" === b.value) {
-            if (!this.bumpIf(":")) return this.error(ir.EXPECT_PLURAL_ARGUMENT_OFFSET_VALUE, Xr(this.clonePosition(), this.clonePosition()));
+            if (!this.bumpIf(":")) return this.error(ir.EXPECT_PLURAL_ARGUMENT_OFFSET_VALUE, en(this.clonePosition(), this.clonePosition()));
             var y;
             if (this.bumpSpace(), (y = this.tryParseDecimalInteger(ir.EXPECT_PLURAL_ARGUMENT_OFFSET_VALUE, ir.INVALID_PLURAL_ARGUMENT_OFFSET_VALUE)).err) return y;
             this.bumpSpace(), b = this.parseIdentifierIfPossible(), _ = y.val;
@@ -4299,12 +4335,12 @@
             f = this.tryParsePluralOrSelectOptions(t, a, e, b);
           if (f.err) return f;
           if ((v = this.tryParseArgumentClose(n)).err) return v;
-          var w = Xr(n, this.clonePosition());
+          var w = en(n, this.clonePosition());
           return "select" === a ? {
             val: {
               type: rr.select,
               value: i,
-              options: cn(f.val),
+              options: gn(f.val),
               location: w
             },
             err: null
@@ -4312,7 +4348,7 @@
             val: {
               type: rr.plural,
               value: i,
-              options: cn(f.val),
+              options: gn(f.val),
               offset: _,
               pluralType: "plural" === a ? "cardinal" : "ordinal",
               location: w
@@ -4320,10 +4356,10 @@
             err: null
           };
         default:
-          return this.error(ir.INVALID_ARGUMENT_TYPE, Xr(o, l));
+          return this.error(ir.INVALID_ARGUMENT_TYPE, en(o, l));
       }
     }, t.prototype.tryParseArgumentClose = function (t) {
-      return this.isEOF() || 125 !== this.char() ? this.error(ir.EXPECT_ARGUMENT_CLOSING_BRACE, Xr(t, this.clonePosition())) : (this.bump(), {
+      return this.isEOF() || 125 !== this.char() ? this.error(ir.EXPECT_ARGUMENT_CLOSING_BRACE, en(t, this.clonePosition())) : (this.bump(), {
         val: !0,
         err: null
       });
@@ -4333,7 +4369,7 @@
           case 39:
             this.bump();
             var i = this.clonePosition();
-            if (!this.bumpUntil("'")) return this.error(ir.UNCLOSED_QUOTE_IN_ARGUMENT_STYLE, Xr(i, this.clonePosition()));
+            if (!this.bumpUntil("'")) return this.error(ir.UNCLOSED_QUOTE_IN_ARGUMENT_STYLE, en(i, this.clonePosition()));
             this.bump();
             break;
           case 123:
@@ -4359,7 +4395,7 @@
       try {
         i = function (t) {
           if (0 === t.length) throw new Error("Number skeleton cannot be empty");
-          for (var e = t.split(Fr).filter(function (t) {
+          for (var e = t.split(zr).filter(function (t) {
               return t.length > 0;
             }), i = [], r = 0, n = e; r < n.length; r++) {
             var s = n[r].split("/");
@@ -4380,7 +4416,7 @@
           type: nr.number,
           tokens: i,
           location: e,
-          parsedOptions: this.shouldParseSkeletons ? Vr(i) : {}
+          parsedOptions: this.shouldParseSkeletons ? Kr(i) : {}
         },
         err: null
       };
@@ -4391,22 +4427,22 @@
           if ("select" === e || !this.bumpIf("=")) break;
           var d = this.tryParseDecimalInteger(ir.EXPECT_PLURAL_ARGUMENT_SELECTOR, ir.INVALID_PLURAL_ARGUMENT_SELECTOR);
           if (d.err) return d;
-          c = Xr(h, this.clonePosition()), l = this.message.slice(h.offset, this.offset());
+          c = en(h, this.clonePosition()), l = this.message.slice(h.offset, this.offset());
         }
         if (a.has(l)) return this.error("select" === e ? ir.DUPLICATE_SELECT_ARGUMENT_SELECTOR : ir.DUPLICATE_PLURAL_ARGUMENT_SELECTOR, c);
         "other" === l && (s = !0), this.bumpSpace();
         var u = this.clonePosition();
-        if (!this.bumpIf("{")) return this.error("select" === e ? ir.EXPECT_SELECT_ARGUMENT_SELECTOR_FRAGMENT : ir.EXPECT_PLURAL_ARGUMENT_SELECTOR_FRAGMENT, Xr(this.clonePosition(), this.clonePosition()));
+        if (!this.bumpIf("{")) return this.error("select" === e ? ir.EXPECT_SELECT_ARGUMENT_SELECTOR_FRAGMENT : ir.EXPECT_PLURAL_ARGUMENT_SELECTOR_FRAGMENT, en(this.clonePosition(), this.clonePosition()));
         var p = this.parseMessage(t + 1, e, i);
         if (p.err) return p;
         var g = this.tryParseArgumentClose(u);
         if (g.err) return g;
         o.push([l, {
           value: p.val,
-          location: Xr(u, this.clonePosition())
+          location: en(u, this.clonePosition())
         }]), a.add(l), this.bumpSpace(), l = (n = this.parseIdentifierIfPossible()).value, c = n.location;
       }
-      return 0 === o.length ? this.error("select" === e ? ir.EXPECT_SELECT_ARGUMENT_SELECTOR : ir.EXPECT_PLURAL_ARGUMENT_SELECTOR, Xr(this.clonePosition(), this.clonePosition())) : this.requiresOtherClause && !s ? this.error(ir.MISSING_OTHER_CLAUSE, Xr(this.clonePosition(), this.clonePosition())) : {
+      return 0 === o.length ? this.error("select" === e ? ir.EXPECT_SELECT_ARGUMENT_SELECTOR : ir.EXPECT_PLURAL_ARGUMENT_SELECTOR, en(this.clonePosition(), this.clonePosition())) : this.requiresOtherClause && !s ? this.error(ir.MISSING_OTHER_CLAUSE, en(this.clonePosition(), this.clonePosition())) : {
         val: o,
         err: null
       };
@@ -4419,8 +4455,8 @@
         if (!(o >= 48 && o <= 57)) break;
         n = !0, s = 10 * s + (o - 48), this.bump();
       }
-      var a = Xr(r, this.clonePosition());
-      return n ? nn(s *= i) ? {
+      var a = en(r, this.clonePosition());
+      return n ? cn(s *= i) ? {
         val: s,
         err: null
       } : this.error(e, a) : this.error(t, a);
@@ -4437,7 +4473,7 @@
     }, t.prototype.char = function () {
       var t = this.position.offset;
       if (t >= this.message.length) throw Error("out of bound");
-      var e = hn(this.message, t);
+      var e = mn(this.message, t);
       if (void 0 === e) throw Error("Offset ".concat(t, " is at invalid UTF-16 code unit boundary"));
       return e;
     }, t.prototype.error = function (t, e) {
@@ -4455,7 +4491,7 @@
         10 === t ? (this.position.line += 1, this.position.column = 1, this.position.offset += 1) : (this.position.column += 1, this.position.offset += t < 65536 ? 1 : 2);
       }
     }, t.prototype.bumpIf = function (t) {
-      if (an(this.message, t, this.offset())) {
+      if (un(this.message, t, this.offset())) {
         for (var e = 0; e < t.length; e++) this.bump();
         return !0;
       }
@@ -4473,7 +4509,7 @@
         if (this.bump(), this.isEOF()) break;
       }
     }, t.prototype.bumpSpace = function () {
-      for (; !this.isEOF() && yn(this.char());) this.bump();
+      for (; !this.isEOF() && En(this.char());) this.bump();
     }, t.prototype.peek = function () {
       if (this.isEOF()) return null;
       var t = this.char(),
@@ -4482,91 +4518,91 @@
       return null != i ? i : null;
     }, t;
   }();
-  function bn(t) {
+  function wn(t) {
     return t >= 97 && t <= 122 || t >= 65 && t <= 90;
   }
-  function _n(t) {
+  function xn(t) {
     return 45 === t || 46 === t || t >= 48 && t <= 57 || 95 === t || t >= 97 && t <= 122 || t >= 65 && t <= 90 || 183 == t || t >= 192 && t <= 214 || t >= 216 && t <= 246 || t >= 248 && t <= 893 || t >= 895 && t <= 8191 || t >= 8204 && t <= 8205 || t >= 8255 && t <= 8256 || t >= 8304 && t <= 8591 || t >= 11264 && t <= 12271 || t >= 12289 && t <= 55295 || t >= 63744 && t <= 64975 || t >= 65008 && t <= 65533 || t >= 65536 && t <= 983039;
   }
-  function yn(t) {
+  function En(t) {
     return t >= 9 && t <= 13 || 32 === t || 133 === t || t >= 8206 && t <= 8207 || 8232 === t || 8233 === t;
   }
-  function vn(t) {
+  function Sn(t) {
     return t >= 33 && t <= 35 || 36 === t || t >= 37 && t <= 39 || 40 === t || 41 === t || 42 === t || 43 === t || 44 === t || 45 === t || t >= 46 && t <= 47 || t >= 58 && t <= 59 || t >= 60 && t <= 62 || t >= 63 && t <= 64 || 91 === t || 92 === t || 93 === t || 94 === t || 96 === t || 123 === t || 124 === t || 125 === t || 126 === t || 161 === t || t >= 162 && t <= 165 || 166 === t || 167 === t || 169 === t || 171 === t || 172 === t || 174 === t || 176 === t || 177 === t || 182 === t || 187 === t || 191 === t || 215 === t || 247 === t || t >= 8208 && t <= 8213 || t >= 8214 && t <= 8215 || 8216 === t || 8217 === t || 8218 === t || t >= 8219 && t <= 8220 || 8221 === t || 8222 === t || 8223 === t || t >= 8224 && t <= 8231 || t >= 8240 && t <= 8248 || 8249 === t || 8250 === t || t >= 8251 && t <= 8254 || t >= 8257 && t <= 8259 || 8260 === t || 8261 === t || 8262 === t || t >= 8263 && t <= 8273 || 8274 === t || 8275 === t || t >= 8277 && t <= 8286 || t >= 8592 && t <= 8596 || t >= 8597 && t <= 8601 || t >= 8602 && t <= 8603 || t >= 8604 && t <= 8607 || 8608 === t || t >= 8609 && t <= 8610 || 8611 === t || t >= 8612 && t <= 8613 || 8614 === t || t >= 8615 && t <= 8621 || 8622 === t || t >= 8623 && t <= 8653 || t >= 8654 && t <= 8655 || t >= 8656 && t <= 8657 || 8658 === t || 8659 === t || 8660 === t || t >= 8661 && t <= 8691 || t >= 8692 && t <= 8959 || t >= 8960 && t <= 8967 || 8968 === t || 8969 === t || 8970 === t || 8971 === t || t >= 8972 && t <= 8991 || t >= 8992 && t <= 8993 || t >= 8994 && t <= 9e3 || 9001 === t || 9002 === t || t >= 9003 && t <= 9083 || 9084 === t || t >= 9085 && t <= 9114 || t >= 9115 && t <= 9139 || t >= 9140 && t <= 9179 || t >= 9180 && t <= 9185 || t >= 9186 && t <= 9254 || t >= 9255 && t <= 9279 || t >= 9280 && t <= 9290 || t >= 9291 && t <= 9311 || t >= 9472 && t <= 9654 || 9655 === t || t >= 9656 && t <= 9664 || 9665 === t || t >= 9666 && t <= 9719 || t >= 9720 && t <= 9727 || t >= 9728 && t <= 9838 || 9839 === t || t >= 9840 && t <= 10087 || 10088 === t || 10089 === t || 10090 === t || 10091 === t || 10092 === t || 10093 === t || 10094 === t || 10095 === t || 10096 === t || 10097 === t || 10098 === t || 10099 === t || 10100 === t || 10101 === t || t >= 10132 && t <= 10175 || t >= 10176 && t <= 10180 || 10181 === t || 10182 === t || t >= 10183 && t <= 10213 || 10214 === t || 10215 === t || 10216 === t || 10217 === t || 10218 === t || 10219 === t || 10220 === t || 10221 === t || 10222 === t || 10223 === t || t >= 10224 && t <= 10239 || t >= 10240 && t <= 10495 || t >= 10496 && t <= 10626 || 10627 === t || 10628 === t || 10629 === t || 10630 === t || 10631 === t || 10632 === t || 10633 === t || 10634 === t || 10635 === t || 10636 === t || 10637 === t || 10638 === t || 10639 === t || 10640 === t || 10641 === t || 10642 === t || 10643 === t || 10644 === t || 10645 === t || 10646 === t || 10647 === t || 10648 === t || t >= 10649 && t <= 10711 || 10712 === t || 10713 === t || 10714 === t || 10715 === t || t >= 10716 && t <= 10747 || 10748 === t || 10749 === t || t >= 10750 && t <= 11007 || t >= 11008 && t <= 11055 || t >= 11056 && t <= 11076 || t >= 11077 && t <= 11078 || t >= 11079 && t <= 11084 || t >= 11085 && t <= 11123 || t >= 11124 && t <= 11125 || t >= 11126 && t <= 11157 || 11158 === t || t >= 11159 && t <= 11263 || t >= 11776 && t <= 11777 || 11778 === t || 11779 === t || 11780 === t || 11781 === t || t >= 11782 && t <= 11784 || 11785 === t || 11786 === t || 11787 === t || 11788 === t || 11789 === t || t >= 11790 && t <= 11798 || 11799 === t || t >= 11800 && t <= 11801 || 11802 === t || 11803 === t || 11804 === t || 11805 === t || t >= 11806 && t <= 11807 || 11808 === t || 11809 === t || 11810 === t || 11811 === t || 11812 === t || 11813 === t || 11814 === t || 11815 === t || 11816 === t || 11817 === t || t >= 11818 && t <= 11822 || 11823 === t || t >= 11824 && t <= 11833 || t >= 11834 && t <= 11835 || t >= 11836 && t <= 11839 || 11840 === t || 11841 === t || 11842 === t || t >= 11843 && t <= 11855 || t >= 11856 && t <= 11857 || 11858 === t || t >= 11859 && t <= 11903 || t >= 12289 && t <= 12291 || 12296 === t || 12297 === t || 12298 === t || 12299 === t || 12300 === t || 12301 === t || 12302 === t || 12303 === t || 12304 === t || 12305 === t || t >= 12306 && t <= 12307 || 12308 === t || 12309 === t || 12310 === t || 12311 === t || 12312 === t || 12313 === t || 12314 === t || 12315 === t || 12316 === t || 12317 === t || t >= 12318 && t <= 12319 || 12320 === t || 12336 === t || 64830 === t || 64831 === t || t >= 65093 && t <= 65094;
   }
-  function fn(t) {
+  function $n(t) {
     t.forEach(function (t) {
-      if (delete t.location, Cr(t) || Ar(t)) for (var e in t.options) delete t.options[e].location, fn(t.options[e].value);else Er(t) && kr(t.style) || (Sr(t) || $r(t)) && Hr(t.style) ? delete t.style.location : Tr(t) && fn(t.children);
+      if (delete t.location, Hr(t) || Mr(t)) for (var e in t.options) delete t.options[e].location, $n(t.options[e].value);else Pr(t) && Fr(t.style) || (Tr(t) || kr(t)) && Br(t.style) ? delete t.style.location : Dr(t) && $n(t.children);
     });
   }
-  function wn(t, e) {
+  function Cn(t, e) {
     void 0 === e && (e = {}), e = r({
       shouldParseSkeletons: !0,
       requiresOtherClause: !0
     }, e);
-    var i = new mn(t, e).parse();
+    var i = new fn(t, e).parse();
     if (i.err) {
       var n = SyntaxError(ir[i.err.kind]);
       throw n.location = i.err.location, n.originalMessage = i.err.message, n;
     }
-    return (null == e ? void 0 : e.captureLocation) || fn(i.val), i.val;
+    return (null == e ? void 0 : e.captureLocation) || $n(i.val), i.val;
   }
-  function xn(t, e) {
-    var i = e && e.cache ? e.cache : kn,
-      r = e && e.serializer ? e.serializer : An;
-    return (e && e.strategy ? e.strategy : Cn)(t, {
+  function An(t, e) {
+    var i = e && e.cache ? e.cache : Fn,
+      r = e && e.serializer ? e.serializer : Mn;
+    return (e && e.strategy ? e.strategy : Hn)(t, {
       cache: i,
       serializer: r
     });
   }
-  function En(t, e, i, r) {
+  function Pn(t, e, i, r) {
     var n,
       s = null == (n = r) || "number" == typeof n || "boolean" == typeof n ? r : i(r),
       o = e.get(s);
     return void 0 === o && (o = t.call(this, r), e.set(s, o)), o;
   }
-  function Sn(t, e, i) {
+  function Tn(t, e, i) {
     var r = Array.prototype.slice.call(arguments, 3),
       n = i(r),
       s = e.get(n);
     return void 0 === s && (s = t.apply(this, r), e.set(n, s)), s;
   }
-  function $n(t, e, i, r, n) {
+  function kn(t, e, i, r, n) {
     return i.bind(e, t, r, n);
   }
-  function Cn(t, e) {
-    return $n(t, this, 1 === t.length ? En : Sn, e.cache.create(), e.serializer);
+  function Hn(t, e) {
+    return kn(t, this, 1 === t.length ? Pn : Tn, e.cache.create(), e.serializer);
   }
-  var An = function () {
+  var Mn = function () {
     return JSON.stringify(arguments);
   };
-  function Pn() {
+  function In() {
     this.cache = Object.create(null);
   }
-  Pn.prototype.get = function (t) {
+  In.prototype.get = function (t) {
     return this.cache[t];
-  }, Pn.prototype.set = function (t, e) {
+  }, In.prototype.set = function (t, e) {
     this.cache[t] = e;
   };
-  var Tn,
-    kn = {
+  var Dn,
+    Fn = {
       create: function () {
-        return new Pn();
+        return new In();
       }
     },
-    Hn = {
+    Bn = {
       variadic: function (t, e) {
-        return $n(t, this, Sn, e.cache.create(), e.serializer);
+        return kn(t, this, Tn, e.cache.create(), e.serializer);
       },
       monadic: function (t, e) {
-        return $n(t, this, En, e.cache.create(), e.serializer);
+        return kn(t, this, Pn, e.cache.create(), e.serializer);
       }
     };
   !function (t) {
     t.MISSING_VALUE = "MISSING_VALUE", t.INVALID_VALUE = "INVALID_VALUE", t.MISSING_INTL_API = "MISSING_INTL_API";
-  }(Tn || (Tn = {}));
-  var Mn,
-    In = function (t) {
+  }(Dn || (Dn = {}));
+  var Ln,
+    On = function (t) {
       function e(e, i, r) {
         var n = t.call(this, e) || this;
         return n.code = i, n.originalMessage = r, n;
@@ -4575,94 +4611,94 @@
         return "[formatjs Error: ".concat(this.code, "] ").concat(this.message);
       }, e;
     }(Error),
-    Dn = function (t) {
+    Nn = function (t) {
       function e(e, i, r, n) {
-        return t.call(this, 'Invalid values for "'.concat(e, '": "').concat(i, '". Options are "').concat(Object.keys(r).join('", "'), '"'), Tn.INVALID_VALUE, n) || this;
+        return t.call(this, 'Invalid values for "'.concat(e, '": "').concat(i, '". Options are "').concat(Object.keys(r).join('", "'), '"'), Dn.INVALID_VALUE, n) || this;
       }
       return i(e, t), e;
-    }(In),
-    Fn = function (t) {
+    }(On),
+    zn = function (t) {
       function e(e, i, r) {
-        return t.call(this, 'Value for "'.concat(e, '" must be of type ').concat(i), Tn.INVALID_VALUE, r) || this;
+        return t.call(this, 'Value for "'.concat(e, '" must be of type ').concat(i), Dn.INVALID_VALUE, r) || this;
       }
       return i(e, t), e;
-    }(In),
-    Bn = function (t) {
+    }(On),
+    Un = function (t) {
       function e(e, i) {
-        return t.call(this, 'The intl string context variable "'.concat(e, '" was not provided to the string "').concat(i, '"'), Tn.MISSING_VALUE, i) || this;
+        return t.call(this, 'The intl string context variable "'.concat(e, '" was not provided to the string "').concat(i, '"'), Dn.MISSING_VALUE, i) || this;
       }
       return i(e, t), e;
-    }(In);
-  function Ln(t) {
+    }(On);
+  function Rn(t) {
     return "function" == typeof t;
   }
-  function On(t, e, i, r, n, s, o) {
-    if (1 === t.length && wr(t[0])) return [{
-      type: Mn.literal,
+  function jn(t, e, i, r, n, s, o) {
+    if (1 === t.length && Cr(t[0])) return [{
+      type: Ln.literal,
       value: t[0].value
     }];
     for (var a = [], l = 0, c = t; l < c.length; l++) {
       var h = c[l];
-      if (wr(h)) a.push({
-        type: Mn.literal,
+      if (Cr(h)) a.push({
+        type: Ln.literal,
         value: h.value
-      });else if (Pr(h)) "number" == typeof s && a.push({
-        type: Mn.literal,
+      });else if (Ir(h)) "number" == typeof s && a.push({
+        type: Ln.literal,
         value: i.getNumberFormat(e).format(s)
       });else {
         var d = h.value;
-        if (!n || !(d in n)) throw new Bn(d, o);
+        if (!n || !(d in n)) throw new Un(d, o);
         var u = n[d];
-        if (xr(h)) u && "string" != typeof u && "number" != typeof u || (u = "string" == typeof u || "number" == typeof u ? String(u) : ""), a.push({
-          type: "string" == typeof u ? Mn.literal : Mn.object,
+        if (Ar(h)) u && "string" != typeof u && "number" != typeof u || (u = "string" == typeof u || "number" == typeof u ? String(u) : ""), a.push({
+          type: "string" == typeof u ? Ln.literal : Ln.object,
           value: u
-        });else if (Sr(h)) {
-          var p = "string" == typeof h.style ? r.date[h.style] : Hr(h.style) ? h.style.parsedOptions : void 0;
+        });else if (Tr(h)) {
+          var p = "string" == typeof h.style ? r.date[h.style] : Br(h.style) ? h.style.parsedOptions : void 0;
           a.push({
-            type: Mn.literal,
+            type: Ln.literal,
             value: i.getDateTimeFormat(e, p).format(u)
           });
-        } else if ($r(h)) {
-          p = "string" == typeof h.style ? r.time[h.style] : Hr(h.style) ? h.style.parsedOptions : r.time.medium;
+        } else if (kr(h)) {
+          p = "string" == typeof h.style ? r.time[h.style] : Br(h.style) ? h.style.parsedOptions : r.time.medium;
           a.push({
-            type: Mn.literal,
+            type: Ln.literal,
             value: i.getDateTimeFormat(e, p).format(u)
           });
-        } else if (Er(h)) {
-          (p = "string" == typeof h.style ? r.number[h.style] : kr(h.style) ? h.style.parsedOptions : void 0) && p.scale && (u *= p.scale || 1), a.push({
-            type: Mn.literal,
+        } else if (Pr(h)) {
+          (p = "string" == typeof h.style ? r.number[h.style] : Fr(h.style) ? h.style.parsedOptions : void 0) && p.scale && (u *= p.scale || 1), a.push({
+            type: Ln.literal,
             value: i.getNumberFormat(e, p).format(u)
           });
         } else {
-          if (Tr(h)) {
+          if (Dr(h)) {
             var g = h.children,
               m = h.value,
               b = n[m];
-            if (!Ln(b)) throw new Fn(m, "function", o);
-            var _ = b(On(g, e, i, r, n, s).map(function (t) {
+            if (!Rn(b)) throw new zn(m, "function", o);
+            var _ = b(jn(g, e, i, r, n, s).map(function (t) {
               return t.value;
             }));
             Array.isArray(_) || (_ = [_]), a.push.apply(a, _.map(function (t) {
               return {
-                type: "string" == typeof t ? Mn.literal : Mn.object,
+                type: "string" == typeof t ? Ln.literal : Ln.object,
                 value: t
               };
             }));
           }
-          if (Cr(h)) {
-            if (!(y = h.options[u] || h.options.other)) throw new Dn(h.value, u, Object.keys(h.options), o);
-            a.push.apply(a, On(y.value, e, i, r, n));
-          } else if (Ar(h)) {
+          if (Hr(h)) {
+            if (!(y = h.options[u] || h.options.other)) throw new Nn(h.value, u, Object.keys(h.options), o);
+            a.push.apply(a, jn(y.value, e, i, r, n));
+          } else if (Mr(h)) {
             var y;
             if (!(y = h.options["=".concat(u)])) {
-              if (!Intl.PluralRules) throw new In('Intl.PluralRules is not available in this environment.\nTry polyfilling it using "@formatjs/intl-pluralrules"\n', Tn.MISSING_INTL_API, o);
+              if (!Intl.PluralRules) throw new On('Intl.PluralRules is not available in this environment.\nTry polyfilling it using "@formatjs/intl-pluralrules"\n', Dn.MISSING_INTL_API, o);
               var v = i.getPluralRules(e, {
                 type: h.pluralType
               }).select(u - (h.offset || 0));
               y = h.options[v] || h.options.other;
             }
-            if (!y) throw new Dn(h.value, u, Object.keys(h.options), o);
-            a.push.apply(a, On(y.value, e, i, r, n, u - (h.offset || 0)));
+            if (!y) throw new Nn(h.value, u, Object.keys(h.options), o);
+            a.push.apply(a, jn(y.value, e, i, r, n, u - (h.offset || 0)));
           } else ;
         }
       }
@@ -4670,11 +4706,11 @@
     return function (t) {
       return t.length < 2 ? t : t.reduce(function (t, e) {
         var i = t[t.length - 1];
-        return i && i.type === Mn.literal && e.type === Mn.literal ? i.value += e.value : t.push(e), t;
+        return i && i.type === Ln.literal && e.type === Ln.literal ? i.value += e.value : t.push(e), t;
       }, []);
     }(a);
   }
-  function Nn(t, e) {
+  function Vn(t, e) {
     return e ? Object.keys(t).reduce(function (i, n) {
       var s, o;
       return i[n] = (s = t[n], (o = e[n]) ? r(r(r({}, s || {}), o || {}), Object.keys(s).reduce(function (t, e) {
@@ -4682,7 +4718,7 @@
       }, {})) : s), i;
     }, r({}, t)) : t;
   }
-  function zn(t) {
+  function Gn(t) {
     return {
       create: function () {
         return {
@@ -4698,8 +4734,8 @@
   }
   !function (t) {
     t[t.literal = 0] = "literal", t[t.object = 1] = "object";
-  }(Mn || (Mn = {}));
-  var Un = function () {
+  }(Ln || (Ln = {}));
+  var Yn = function () {
       function t(e, i, n, o) {
         var a,
           l = this;
@@ -4711,11 +4747,11 @@
           var e = l.formatToParts(t);
           if (1 === e.length) return e[0].value;
           var i = e.reduce(function (t, e) {
-            return t.length && e.type === Mn.literal && "string" == typeof t[t.length - 1] ? t[t.length - 1] += e.value : t.push(e.value), t;
+            return t.length && e.type === Ln.literal && "string" == typeof t[t.length - 1] ? t[t.length - 1] += e.value : t.push(e.value), t;
           }, []);
           return i.length <= 1 ? i[0] || "" : i;
         }, this.formatToParts = function (t) {
-          return On(l.ast, l.locales, l.formatters, l.formats, t, void 0, l.message);
+          return jn(l.ast, l.locales, l.formatters, l.formats, t, void 0, l.message);
         }, this.resolvedOptions = function () {
           var t;
           return {
@@ -4741,31 +4777,31 @@
           }));
         } else this.ast = e;
         if (!Array.isArray(this.ast)) throw new TypeError("A message must be provided as a String or AST.");
-        this.formats = Nn(t.formats, n), this.formatters = o && o.formatters || (void 0 === (a = this.formatterCache) && (a = {
+        this.formats = Vn(t.formats, n), this.formatters = o && o.formatters || (void 0 === (a = this.formatterCache) && (a = {
           number: {},
           dateTime: {},
           pluralRules: {}
         }), {
-          getNumberFormat: xn(function () {
+          getNumberFormat: An(function () {
             for (var t, e = [], i = 0; i < arguments.length; i++) e[i] = arguments[i];
             return new ((t = Intl.NumberFormat).bind.apply(t, s([void 0], e, !1)))();
           }, {
-            cache: zn(a.number),
-            strategy: Hn.variadic
+            cache: Gn(a.number),
+            strategy: Bn.variadic
           }),
-          getDateTimeFormat: xn(function () {
+          getDateTimeFormat: An(function () {
             for (var t, e = [], i = 0; i < arguments.length; i++) e[i] = arguments[i];
             return new ((t = Intl.DateTimeFormat).bind.apply(t, s([void 0], e, !1)))();
           }, {
-            cache: zn(a.dateTime),
-            strategy: Hn.variadic
+            cache: Gn(a.dateTime),
+            strategy: Bn.variadic
           }),
-          getPluralRules: xn(function () {
+          getPluralRules: An(function () {
             for (var t, e = [], i = 0; i < arguments.length; i++) e[i] = arguments[i];
             return new ((t = Intl.PluralRules).bind.apply(t, s([void 0], e, !1)))();
           }, {
-            cache: zn(a.pluralRules),
-            strategy: Hn.variadic
+            cache: Gn(a.pluralRules),
+            strategy: Bn.variadic
           })
         });
       }
@@ -4780,7 +4816,7 @@
           var e = Intl.NumberFormat.supportedLocalesOf(t);
           return e.length > 0 ? new Intl.Locale(e[0]) : new Intl.Locale("string" == typeof t ? t : t[0]);
         }
-      }, t.__parse = wn, t.formats = {
+      }, t.__parse = Cn, t.formats = {
         number: {
           integer: {
             maximumFractionDigits: 0
@@ -4840,33 +4876,34 @@
         }
       }, t;
     }(),
-    Rn = Un,
-    jn = {
-      en: ur,
-      de: fr
+    Wn = Yn,
+    qn = {
+      en: pr,
+      de: xr,
+      it: $r
     };
-  function Vn(t, e, ...i) {
+  function Kn(t, e, ...i) {
     const r = e.replace(/['"]+/g, ""),
       n = r.split("-")[0];
     var s;
     try {
-      s = t.split(".").reduce((t, e) => t[e], jn[r] || jn[n]);
+      s = t.split(".").reduce((t, e) => t[e], qn[r] || qn[n]);
     } catch (e) {
-      s = t.split(".").reduce((t, e) => t[e], jn.en);
+      s = t.split(".").reduce((t, e) => t[e], qn.en);
     }
-    if (void 0 === s && (s = t.split(".").reduce((t, e) => t[e], jn.en)), !i.length) return s;
+    if (void 0 === s && (s = t.split(".").reduce((t, e) => t[e], qn.en)), !i.length) return s;
     const o = {};
     for (let t = 0; t < i.length; t += 2) {
       let e = i[t];
       e = e.replace(/^{([^}]+)?}$/, "$1"), o[e] = i[t + 1];
     }
     try {
-      return new Rn(s, e).format(o);
+      return new Wn(s, e).format(o);
     } catch (t) {
       return "Translation " + t;
     }
   }
-  function Gn(t, e, i, r) {
+  function Zn(t, e, i, r) {
     const n = new RTCPeerConnection({
       iceServers: t.ice_servers
     });
@@ -4973,7 +5010,7 @@
       g("Timed out waiting for " + c, void 0, "timeout");
     }, 2e4), p;
   }
-  let Yn = class extends pt {
+  let Xn = class extends pt {
     constructor() {
       super(...arguments), this.showControls = !1, this.camImgString = "none", this.cloudCameraStatus = "idle", this._startRequest = 0, this._zoom = 1, this._handleToggleClick = () => {
         this.toggleVideo && this.toggleVideo();
@@ -5011,7 +5048,7 @@
         style=${Bi(t)}
         @click=${this._handleToggleClick}
       >
-        ${this.showVideo ? this._renderInner() : Z}
+        ${this.showVideo ? this._renderInner() : X}
       </div>
     `;
     }
@@ -5024,20 +5061,20 @@
         }, t);
       return K`
       <div class="ac-camera-wrapper">
-        ${this.cameraEntity ? Z : K`
+        ${this.cameraEntity ? X : K`
               <div
                 class="ac-camera-video ac-camera-media"
                 style=${Bi(t)}
               ></div>
               ${"connected" !== this.cloudCameraStatus ? K`<div class="ac-camera-status">
                     ${"error" === this.cloudCameraStatus ? this.cloudCameraError || this._localize("camera.errors.unavailable") : this._localize("camera.status.connecting")}
-                  </div>` : Z}
+                  </div>` : X}
             `}
         ${this.cameraEntity ? K`<div
               class="ac-camera-media ac-camera-image-zoom"
               style=${Bi(e)}
-            ></div>` : Z}
-        ${this.showControls ? this._renderControls() : Z}
+            ></div>` : X}
+        ${this.showControls ? this._renderControls() : X}
       </div>
     `;
     }
@@ -5097,7 +5134,7 @@
             printer_id: Number(this.printerId)
           });
           if (e !== this._startRequest || !this.showVideo) return;
-          if ("kinesis" === i.transport) return void (this._stopKinesisViewer = Gn(i, this._videoElement, () => {
+          if ("kinesis" === i.transport) return void (this._stopKinesisViewer = Zn(i, this._videoElement, () => {
             e === this._startRequest && (this.cloudCameraStatus = "connected");
           }, i => {
             if (e === this._startRequest && this.showVideo) {
@@ -5182,7 +5219,7 @@
       return "string" == typeof e && e ? e.includes("secure_context_required") || e.includes("importKey") || e.includes("crypto") ? this._localize("camera.errors.secure_context_required") : e : this._localize("camera.errors.unavailable");
     }
     _localize(t) {
-      return Vn(t, this.language || this.hass.language || "en");
+      return Kn(t, this.language || this.hass.language || "en");
     }
     static get styles() {
       return u`
@@ -5303,34 +5340,34 @@
        * Copyright 2021 Google LLC
        * SPDX-License-Identifier: BSD-3-Clause
        */
-  function* Wn(t, e) {
+  function* Qn(t, e) {
     if (void 0 !== t) {
       let i = 0;
       for (const r of t) yield e(r, i++);
     }
   }
-  n([ft(".ac-camera-video")], Yn.prototype, "_videoElement", void 0), n([ft(".ac-camera-wrapper")], Yn.prototype, "_cameraWrapper", void 0), n([_t()], Yn.prototype, "hass", void 0), n([_t()], Yn.prototype, "language", void 0), n([_t({
+  n([ft(".ac-camera-video")], Xn.prototype, "_videoElement", void 0), n([ft(".ac-camera-wrapper")], Xn.prototype, "_cameraWrapper", void 0), n([_t()], Xn.prototype, "hass", void 0), n([_t()], Xn.prototype, "language", void 0), n([_t({
     attribute: "show-video"
-  })], Yn.prototype, "showVideo", void 0), n([_t({
+  })], Xn.prototype, "showVideo", void 0), n([_t({
     attribute: "toggle-video"
-  })], Yn.prototype, "toggleVideo", void 0), n([_t({
+  })], Xn.prototype, "toggleVideo", void 0), n([_t({
     attribute: "camera-entity"
-  })], Yn.prototype, "cameraEntity", void 0), n([_t({
+  })], Xn.prototype, "cameraEntity", void 0), n([_t({
     attribute: "config-entry-id"
-  })], Yn.prototype, "configEntryId", void 0), n([_t({
+  })], Xn.prototype, "configEntryId", void 0), n([_t({
     attribute: "printer-id"
-  })], Yn.prototype, "printerId", void 0), n([_t({
+  })], Xn.prototype, "printerId", void 0), n([_t({
     attribute: "show-controls",
     type: Boolean
-  })], Yn.prototype, "showControls", void 0), n([yt()], Yn.prototype, "camImgString", void 0), n([yt()], Yn.prototype, "cloudCameraStatus", void 0), n([yt()], Yn.prototype, "cloudCameraError", void 0), Yn = n([vi("anycubic-printercard-camera_view")], Yn);
-  const qn = "secondary_",
-    Kn = "ace_run_out_refill",
-    Xn = qn + Kn,
-    Zn = "ace_spools",
-    Qn = qn + Zn;
-  let Jn = class extends pt {
+  })], Xn.prototype, "showControls", void 0), n([yt()], Xn.prototype, "camImgString", void 0), n([yt()], Xn.prototype, "cloudCameraStatus", void 0), n([yt()], Xn.prototype, "cloudCameraError", void 0), Xn = n([vi("anycubic-printercard-camera_view")], Xn);
+  const Jn = "secondary_",
+    ts = "ace_run_out_refill",
+    es = Jn + ts,
+    is = "ace_spools",
+    rs = Jn + is;
+  let ns = class extends pt {
     constructor() {
-      super(...arguments), this.box_id = 0, this.showControls = !0, this.allowSpoolEdit = !0, this._runoutRefillId = Kn, this._spoolsEntityId = Zn, this.spoolList = [], this.selectedIndex = -1, this.selectedMaterialType = "", this.selectedColor = [0, 0, 0], this._openDryingModal = () => {
+      super(...arguments), this.box_id = 0, this.showControls = !0, this.allowSpoolEdit = !0, this._runoutRefillId = ts, this._spoolsEntityId = is, this.spoolList = [], this.selectedIndex = -1, this.selectedMaterialType = "", this.selectedColor = [0, 0, 0], this._openDryingModal = () => {
         ke(this, "ac-mcbdry-modal", {
           modalOpen: !0,
           box_id: this.box_id
@@ -5357,13 +5394,13 @@
     }
     willUpdate(t) {
       var e, i, r, n, s;
-      if (super.willUpdate(t), t.has("language") && (this._buttonRefill = Vn("card.buttons.runout_refill", this.language), this._buttonDry = Vn("card.buttons.dry", this.language), this._labelAceFeed = Vn("card.spools.ace_feed", this.language)), t.has("box_id") || t.has("spoolsEntityId")) {
+      if (super.willUpdate(t), t.has("language") && (this._buttonRefill = Kn("card.buttons.runout_refill", this.language), this._buttonDry = Kn("card.buttons.dry", this.language), this._labelAceFeed = Kn("card.spools.ace_feed", this.language)), t.has("box_id") || t.has("spoolsEntityId")) {
         const t = 1 === this.box_id;
-        this._runoutRefillId = t ? Xn : Kn, this._spoolsEntityId = null !== (e = this.spoolsEntityId) && void 0 !== e ? e : t ? Qn : Zn;
+        this._runoutRefillId = t ? es : ts, this._spoolsEntityId = null !== (e = this.spoolsEntityId) && void 0 !== e ? e : t ? rs : is;
       }
       (t.has("hass") || t.has("printerEntities") || t.has("printerEntityIdPart") || t.has("box_id") || t.has("spoolsEntityId")) && (this.spoolList = oi(this.hass, this.printerEntities, this.printerEntityIdPart, this._spoolsEntityId, "not loaded", {
         spool_info: []
-      }).attributes.spool_info, this._runoutRefillState = (i = this.hass, r = this.printerEntities, n = this.printerEntityIdPart, s = this._runoutRefillId, Xe(i, ei(r, n, "switch", s))));
+      }).attributes.spool_info, this._runoutRefillState = (i = this.hass, r = this.printerEntities, n = this.printerEntityIdPart, s = this._runoutRefillId, Ze(i, ei(r, n, "switch", s))));
     }
     render() {
       const t = {
@@ -5402,8 +5439,8 @@
     }
     _renderAceMeasurements() {
       var t;
-      if (!this.showControls || !1 === ai(this.hass, this.printerEntities, this.printerEntityIdPart, "printer_online", !0, !1)) return Z;
-      const e = 1 === this.box_id ? qn : "",
+      if (!this.showControls || !1 === ai(this.hass, this.printerEntities, this.printerEntityIdPart, "printer_online", !0, !1)) return X;
+      const e = 1 === this.box_id ? Jn : "",
         i = t => oi(this.hass, this.printerEntities, this.printerEntityIdPart, e + t),
         r = i("ace_current_temperature"),
         n = i("ace_humidity"),
@@ -5411,7 +5448,7 @@
         o = Number(n.state.trim() || NaN),
         a = Number.isFinite(s),
         l = o >= 0 && o <= 100;
-      if (!a && !l) return Z;
+      if (!a && !l) return X;
       const c = {
         maximumFractionDigits: 1
       };
@@ -5419,33 +5456,33 @@
       <div class="ac-ace-measurements">
         ${a ? K`
               <span>
-                ${Vn("card.spools.ace_temperature", this.language)}:
+                ${Kn("card.spools.ace_temperature", this.language)}:
                 <strong>
                   ${new Intl.NumberFormat(this.language, c).format(s)}
                   ${null !== (t = r.attributes.unit_of_measurement) && void 0 !== t ? t : ""}
                 </strong>
               </span>
-            ` : Z}
+            ` : X}
         ${l ? K`
               <span>
-                ${Vn("card.spools.ace_humidity", this.language)}:
+                ${Kn("card.spools.ace_humidity", this.language)}:
                 <strong>
                   ${new Intl.NumberFormat(this.language, Object.assign(Object.assign({}, c), {
         style: "percent"
       })).format(o / 100)}
                 </strong>
               </span>
-            ` : Z}
+            ` : X}
       </div>
     `;
     }
     _renderSpools() {
-      const t = Vn("card.spools.fill_level", this.language),
+      const t = Kn("card.spools.fill_level", this.language),
         e = new Intl.NumberFormat(this.language, {
           style: "percent",
           maximumFractionDigits: 1
         });
-      return Wn(this.spoolList, (i, r) => {
+      return Qn(this.spoolList, (i, r) => {
         var n, s, o, a;
         const l = null !== (s = null !== (n = i.display_slot) && void 0 !== n ? n : i.slot) && void 0 !== s ? s : r + 1,
           c = !0 === i.reserved_by_ace,
@@ -5481,7 +5518,7 @@
                     class="ac-spool-fill"
                     title=${`${t} · ${p}`}
                     >${p}</span
-                  >` : Z}
+                  >` : X}
             </div>
           </div>
         `;
@@ -5653,20 +5690,20 @@
     `;
     }
   };
-  n([_t()], Jn.prototype, "hass", void 0), n([_t()], Jn.prototype, "language", void 0), n([_t({
+  n([_t()], ns.prototype, "hass", void 0), n([_t()], ns.prototype, "language", void 0), n([_t({
     attribute: "printer-entities"
-  })], Jn.prototype, "printerEntities", void 0), n([_t({
+  })], ns.prototype, "printerEntities", void 0), n([_t({
     attribute: "printer-entity-id-part"
-  })], Jn.prototype, "printerEntityIdPart", void 0), n([_t()], Jn.prototype, "box_id", void 0), n([_t({
+  })], ns.prototype, "printerEntityIdPart", void 0), n([_t()], ns.prototype, "box_id", void 0), n([_t({
     attribute: "spools-entity-id"
-  })], Jn.prototype, "spoolsEntityId", void 0), n([_t({
+  })], ns.prototype, "spoolsEntityId", void 0), n([_t({
     attribute: "show-controls",
     type: Boolean
-  })], Jn.prototype, "showControls", void 0), n([_t({
+  })], ns.prototype, "showControls", void 0), n([_t({
     attribute: "allow-spool-edit",
     type: Boolean
-  })], Jn.prototype, "allowSpoolEdit", void 0), n([yt()], Jn.prototype, "_runoutRefillId", void 0), n([yt()], Jn.prototype, "_spoolsEntityId", void 0), n([yt()], Jn.prototype, "spoolList", void 0), n([yt()], Jn.prototype, "selectedIndex", void 0), n([yt()], Jn.prototype, "selectedMaterialType", void 0), n([yt()], Jn.prototype, "selectedColor", void 0), n([yt()], Jn.prototype, "_runoutRefillState", void 0), n([yt()], Jn.prototype, "_buttonRefill", void 0), n([yt()], Jn.prototype, "_buttonDry", void 0), n([yt()], Jn.prototype, "_labelAceFeed", void 0), Jn = n([vi("anycubic-printercard-multicolorbox_view")], Jn);
-  class ts {
+  })], ns.prototype, "allowSpoolEdit", void 0), n([yt()], ns.prototype, "_runoutRefillId", void 0), n([yt()], ns.prototype, "_spoolsEntityId", void 0), n([yt()], ns.prototype, "spoolList", void 0), n([yt()], ns.prototype, "selectedIndex", void 0), n([yt()], ns.prototype, "selectedMaterialType", void 0), n([yt()], ns.prototype, "selectedColor", void 0), n([yt()], ns.prototype, "_runoutRefillState", void 0), n([yt()], ns.prototype, "_buttonRefill", void 0), n([yt()], ns.prototype, "_buttonDry", void 0), n([yt()], ns.prototype, "_labelAceFeed", void 0), ns = n([vi("anycubic-printercard-multicolorbox_view")], ns);
+  class ss {
     constructor(t) {
       this.scale_factor = t;
     }
@@ -5680,7 +5717,7 @@
       return this.scale_factor;
     }
   }
-  const es = {
+  const os = {
     top: {
       width: 340,
       height: 20
@@ -5713,7 +5750,7 @@
       }
     }
   };
-  class is {
+  class as {
     constructor(t, {
       target: e,
       config: i,
@@ -5746,7 +5783,7 @@
       this.u.disconnect();
     }
   }
-  const rs = {
+  const ls = {
       keyframeOptions: {
         duration: 2e3,
         direction: "alternate",
@@ -5754,16 +5791,16 @@
       },
       properties: ["left"]
     },
-    ns = {
+    cs = {
       keyframeOptions: {
         duration: 100,
         composite: "add"
       },
       properties: ["top"]
     };
-  let ss = class extends pt {
+  let hs = class extends pt {
     constructor() {
-      super(...arguments), this._progressNum = 0, this.animKeyframeGantry = 0, this._isPrinting = !1, this._gantryAnimOptions = () => Object.assign(Object.assign({}, rs), {
+      super(...arguments), this._progressNum = 0, this.animKeyframeGantry = 0, this._isPrinting = !1, this._gantryAnimOptions = () => Object.assign(Object.assign({}, ls), {
         onComplete: this._moveGantry,
         disabled: !(this.dimensions && this._isPrinting)
       }), this._onResizeEvent = () => {
@@ -5777,7 +5814,7 @@
       };
     }
     connectedCallback() {
-      super.connectedCallback(), this.resizeObserver = new is(this, {
+      super.connectedCallback(), this.resizeObserver = new as(this, {
         callback: this._onResizeEvent
       }), this.dimensions && this._isPrinting && this._moveGantry();
     }
@@ -5822,22 +5859,22 @@
                           class="ac-apr-imgprev"
                           style=${Bi(t)}
                         ></div>
-                      ` : Z}
+                      ` : X}
                 </div>
               </div>
               <div class="ac-apr-buildplate"></div>
               <div
                 class="ac-apr-xaxis"
-                ${er(Object.assign({}, ns))}
+                ${er(Object.assign({}, cs))}
               ></div>
               <div
                 class="ac-apr-gantry"
-                ${er(Object.assign({}, ns))}
+                ${er(Object.assign({}, cs))}
                 ${er(this._gantryAnimOptions)}
               >
                 <div class="ac-apr-nozzle"></div>
               </div>
-            </div>` : Z}
+            </div>` : X}
       </div>
     `;
     }
@@ -5845,7 +5882,7 @@
       this.dimensions = function (t, e, i) {
         const r = e.height / (t.top.height + t.bottom.height + t.left.height),
           n = e.width / (t.top.width + t.left.width + t.right.width),
-          s = new ts(Math.min(r, n) * i),
+          s = new ss(Math.min(r, n) * i),
           o = s.val(t.top.width),
           a = s.val(t.top.height + t.bottom.height + t.left.height),
           l = s.val(t.top.width - (t.left.width + t.right.width)),
@@ -6029,16 +6066,16 @@
     `;
     }
   };
-  n([ft(".ac-printercard-animatedprinter")], ss.prototype, "_rootElement", void 0), n([ft(".ac-apr-scalable")], ss.prototype, "_elAcAPr_scalable", void 0), n([ft(".ac-apr-frame")], ss.prototype, "_elAcAPr_frame", void 0), n([ft(".ac-apr-hole")], ss.prototype, "_elAcAPr_hole", void 0), n([ft(".ac-apr-buildarea")], ss.prototype, "_elAcAPr_buildarea", void 0), n([ft(".ac-apr-animprint")], ss.prototype, "_elAcAPr_animprint", void 0), n([ft(".ac-apr-buildplate")], ss.prototype, "_elAcAPr_buildplate", void 0), n([ft(".ac-apr-xaxis")], ss.prototype, "_elAcAPr_xaxis", void 0), n([ft(".ac-apr-gantry")], ss.prototype, "_elAcAPr_gantry", void 0), n([ft(".ac-apr-nozzle")], ss.prototype, "_elAcAPr_nozzle", void 0), n([_t()], ss.prototype, "hass", void 0), n([_t({
+  n([ft(".ac-printercard-animatedprinter")], hs.prototype, "_rootElement", void 0), n([ft(".ac-apr-scalable")], hs.prototype, "_elAcAPr_scalable", void 0), n([ft(".ac-apr-frame")], hs.prototype, "_elAcAPr_frame", void 0), n([ft(".ac-apr-hole")], hs.prototype, "_elAcAPr_hole", void 0), n([ft(".ac-apr-buildarea")], hs.prototype, "_elAcAPr_buildarea", void 0), n([ft(".ac-apr-animprint")], hs.prototype, "_elAcAPr_animprint", void 0), n([ft(".ac-apr-buildplate")], hs.prototype, "_elAcAPr_buildplate", void 0), n([ft(".ac-apr-xaxis")], hs.prototype, "_elAcAPr_xaxis", void 0), n([ft(".ac-apr-gantry")], hs.prototype, "_elAcAPr_gantry", void 0), n([ft(".ac-apr-nozzle")], hs.prototype, "_elAcAPr_nozzle", void 0), n([_t()], hs.prototype, "hass", void 0), n([_t({
     attribute: "scale-factor"
-  })], ss.prototype, "scaleFactor", void 0), n([_t({
+  })], hs.prototype, "scaleFactor", void 0), n([_t({
     attribute: "printer-config"
-  })], ss.prototype, "printerConfig", void 0), n([_t({
+  })], hs.prototype, "printerConfig", void 0), n([_t({
     attribute: "printer-entities"
-  })], ss.prototype, "printerEntities", void 0), n([_t({
+  })], hs.prototype, "printerEntities", void 0), n([_t({
     attribute: "printer-entity-id-part"
-  })], ss.prototype, "printerEntityIdPart", void 0), n([yt()], ss.prototype, "dimensions", void 0), n([yt()], ss.prototype, "resizeObserver", void 0), n([yt()], ss.prototype, "_progressNum", void 0), n([yt()], ss.prototype, "animKeyframeGantry", void 0), n([yt()], ss.prototype, "_isPrinting", void 0), n([yt()], ss.prototype, "imagePreviewUrl", void 0), n([yt()], ss.prototype, "imagePreviewBgUrl", void 0), ss = n([vi("anycubic-printercard-animated_printer")], ss);
-  let os = class extends pt {
+  })], hs.prototype, "printerEntityIdPart", void 0), n([yt()], hs.prototype, "dimensions", void 0), n([yt()], hs.prototype, "resizeObserver", void 0), n([yt()], hs.prototype, "_progressNum", void 0), n([yt()], hs.prototype, "animKeyframeGantry", void 0), n([yt()], hs.prototype, "_isPrinting", void 0), n([yt()], hs.prototype, "imagePreviewUrl", void 0), n([yt()], hs.prototype, "imagePreviewBgUrl", void 0), hs = n([vi("anycubic-printercard-animated_printer")], hs);
+  let ds = class extends pt {
     constructor() {
       super(...arguments), this._viewClick = () => {
         this.toggleVideo && this.toggleVideo();
@@ -6052,7 +6089,7 @@
           .scaleFactor=${this.scaleFactor}
           .printerEntities=${this.printerEntities}
           .printerEntityIdPart=${this.printerEntityIdPart}
-          .printerConfig=${es}
+          .printerConfig=${os}
         ></anycubic-printercard-animated_printer>
       </div>
     `;
@@ -6071,27 +6108,27 @@
     `;
     }
   };
-  n([_t()], os.prototype, "hass", void 0), n([_t({
+  n([_t()], ds.prototype, "hass", void 0), n([_t({
     attribute: "toggle-video",
     type: Function
-  })], os.prototype, "toggleVideo", void 0), n([_t({
+  })], ds.prototype, "toggleVideo", void 0), n([_t({
     attribute: "printer-entities"
-  })], os.prototype, "printerEntities", void 0), n([_t({
+  })], ds.prototype, "printerEntities", void 0), n([_t({
     attribute: "printer-entity-id-part"
-  })], os.prototype, "printerEntityIdPart", void 0), n([_t({
+  })], ds.prototype, "printerEntityIdPart", void 0), n([_t({
     attribute: "scale-factor"
-  })], os.prototype, "scaleFactor", void 0), os = n([vi("anycubic-printercard-printer_view")], os);
+  })], ds.prototype, "scaleFactor", void 0), ds = n([vi("anycubic-printercard-printer_view")], ds);
   /**
        * @license
        * Copyright 2017 Google LLC
        * SPDX-License-Identifier: BSD-3-Clause
        */
-  const as = (t, e, i) => {
+  const us = (t, e, i) => {
       const r = new Map();
       for (let n = e; n <= i; n++) r.set(t[n], n);
       return r;
     },
-    ls = Ei(class extends Si {
+    ps = Ei(class extends Si {
       constructor(t) {
         if (super(t), t.type !== xi) throw Error("repeat() can only be used in text expressions");
       }
@@ -6125,7 +6162,7 @@
           u = n.length - 1,
           p = 0,
           g = s.length - 1;
-        for (; d <= u && p <= g;) if (null === n[d]) d++;else if (null === n[u]) u--;else if (a[d] === o[p]) l[p] = Ti(n[d], s[p]), d++, p++;else if (a[u] === o[g]) l[g] = Ti(n[u], s[g]), u--, g--;else if (a[d] === o[g]) l[g] = Ti(n[d], s[g]), Pi(t, l[g + 1], n[d]), d++, g--;else if (a[u] === o[p]) l[p] = Ti(n[u], s[p]), Pi(t, n[d], n[u]), u--, p++;else if (void 0 === c && (c = as(o, p, g), h = as(a, d, u)), c.has(a[d])) {
+        for (; d <= u && p <= g;) if (null === n[d]) d++;else if (null === n[u]) u--;else if (a[d] === o[p]) l[p] = Ti(n[d], s[p]), d++, p++;else if (a[u] === o[g]) l[g] = Ti(n[u], s[g]), u--, g--;else if (a[d] === o[g]) l[g] = Ti(n[d], s[g]), Pi(t, l[g + 1], n[d]), d++, g--;else if (a[u] === o[p]) l[p] = Ti(n[u], s[p]), Pi(t, n[d], n[u]), u--, p++;else if (void 0 === c && (c = us(o, p, g), h = us(a, d, u)), c.has(a[d])) {
           if (c.has(a[u])) {
             const e = h.get(o[p]),
               i = void 0 !== e ? n[e] : null;
@@ -6144,10 +6181,10 @@
           const t = n[d++];
           null !== t && Mi(t);
         }
-        return this.ut = o, Hi(t, l), X;
+        return this.ut = o, Hi(t, l), Z;
       }
     });
-  let cs = class extends pt {
+  let gs = class extends pt {
     render() {
       const t = {
         width: String(this.progress) + "%"
@@ -6233,12 +6270,12 @@
   };
   n([_t({
     type: String
-  })], cs.prototype, "name", void 0), n([_t({
+  })], gs.prototype, "name", void 0), n([_t({
     type: Number
-  })], cs.prototype, "value", void 0), n([_t({
+  })], gs.prototype, "value", void 0), n([_t({
     type: Number
-  })], cs.prototype, "progress", void 0), cs = n([vi("anycubic-printercard-progress-line")], cs);
-  let hs = class extends pt {
+  })], gs.prototype, "progress", void 0), gs = n([vi("anycubic-printercard-progress-line")], gs);
+  let ms = class extends pt {
     constructor() {
       super(...arguments), this.unit = "";
     }
@@ -6286,12 +6323,12 @@
   };
   n([_t({
     type: String
-  })], hs.prototype, "name", void 0), n([_t({
+  })], ms.prototype, "name", void 0), n([_t({
     type: String
-  })], hs.prototype, "value", void 0), n([_t({
+  })], ms.prototype, "value", void 0), n([_t({
     type: String
-  })], hs.prototype, "unit", void 0), hs = n([vi("anycubic-printercard-stat-line")], hs);
-  let ds = class extends pt {
+  })], ms.prototype, "unit", void 0), ms = n([vi("anycubic-printercard-stat-line")], ms);
+  let bs = class extends pt {
     render() {
       return K`<anycubic-printercard-stat-line
       .name=${this.name}
@@ -6309,15 +6346,15 @@
   };
   n([_t({
     type: String
-  })], ds.prototype, "name", void 0), n([_t({
+  })], bs.prototype, "name", void 0), n([_t({
     attribute: "temperature-entity"
-  })], ds.prototype, "temperatureEntity", void 0), n([_t({
+  })], bs.prototype, "temperatureEntity", void 0), n([_t({
     type: Boolean
-  })], ds.prototype, "round", void 0), n([_t({
+  })], bs.prototype, "round", void 0), n([_t({
     attribute: "temperature-unit",
     type: String
-  })], ds.prototype, "temperatureUnit", void 0), ds = n([vi("anycubic-printercard-stat-temperature")], ds);
-  let us = class extends pt {
+  })], bs.prototype, "temperatureUnit", void 0), bs = n([vi("anycubic-printercard-stat-temperature")], bs);
+  let _s = class extends pt {
     constructor() {
       super(...arguments), this.running = !0, this.currentTime = 0, this.lastIntervalId = -1;
     }
@@ -6372,23 +6409,23 @@
   };
   n([_t({
     attribute: "time-entity"
-  })], us.prototype, "timeEntity", void 0), n([_t({
+  })], _s.prototype, "timeEntity", void 0), n([_t({
     attribute: "time-type"
-  })], us.prototype, "timeType", void 0), n([_t({
+  })], _s.prototype, "timeType", void 0), n([_t({
     type: String
-  })], us.prototype, "name", void 0), n([_t({
+  })], _s.prototype, "name", void 0), n([_t({
     type: Number
-  })], us.prototype, "direction", void 0), n([_t({
+  })], _s.prototype, "direction", void 0), n([_t({
     type: Boolean
-  })], us.prototype, "round", void 0), n([_t({
+  })], _s.prototype, "round", void 0), n([_t({
     type: Boolean
-  })], us.prototype, "use_24hr", void 0), n([_t({
+  })], _s.prototype, "use_24hr", void 0), n([_t({
     attribute: "is-seconds",
     type: Boolean
-  })], us.prototype, "isSeconds", void 0), n([_t({
+  })], _s.prototype, "isSeconds", void 0), n([_t({
     type: Boolean
-  })], us.prototype, "running", void 0), n([yt()], us.prototype, "currentTime", void 0), n([yt()], us.prototype, "lastIntervalId", void 0), us = n([vi("anycubic-printercard-stat-time")], us);
-  let ps = class extends pt {
+  })], _s.prototype, "running", void 0), n([yt()], _s.prototype, "currentTime", void 0), n([yt()], _s.prototype, "lastIntervalId", void 0), _s = n([vi("anycubic-printercard-stat-time")], _s);
+  let ys = class extends pt {
     constructor() {
       super(...arguments), this.round = !0, this.temperatureUnit = Me.C, this.progressPercent = 0, this._valDryProgress = 0, this._timersRunning = !1;
     }
@@ -6409,7 +6446,7 @@
           o = Number(oi(this.hass, this.printerEntities, this.printerEntityIdPart, "drying_remaining_time", 0).state);
         this._valDryRemain = isNaN(o) ? "" : `${o} Mins`, this._valDryProgress = !isNaN(s) && s > 0 ? o / s * 100 : 0, this._valOnTime = oi(this.hass, this.printerEntities, this.printerEntityIdPart, "job_on_time", 0).state, this._valOffTime = oi(this.hass, this.printerEntities, this.printerEntityIdPart, "job_off_time", 0).state, this._valBottomTime = oi(this.hass, this.printerEntities, this.printerEntityIdPart, "job_bottom_time", 0).state, this._valModelHeight = oi(this.hass, this.printerEntities, this.printerEntityIdPart, "job_model_height", 0).state, this._valBottomLayers = oi(this.hass, this.printerEntities, this.printerEntityIdPart, "job_bottom_layers", 0).state, this._valZUpHeight = oi(this.hass, this.printerEntities, this.printerEntityIdPart, "job_z_up_height", 0).state, this._valZUpSpeed = oi(this.hass, this.printerEntities, this.printerEntityIdPart, "job_z_up_speed", 0).state, this._valZDownSpeed = oi(this.hass, this.printerEntities, this.printerEntityIdPart, "job_z_down_speed", 0).state;
       }
-      (t.has("language") || t.has("monitoredStats")) && (this._statTranslations = this.monitoredStats.reduce((t, e) => (t[e] = Vn(`card.monitored_stats.${e}`, this.language), t), {}));
+      (t.has("language") || t.has("monitoredStats")) && (this._statTranslations = this.monitoredStats.reduce((t, e) => (t[e] = Kn(`card.monitored_stats.${e}`, this.language), t), {}));
     }
     render() {
       return K`
@@ -6426,7 +6463,7 @@
     `;
     }
     _renderStats() {
-      return ls(this.monitoredStats, t => t, (t, e) => {
+      return ps(this.monitoredStats, t => t, (t, e) => {
         switch (t) {
           case Le.Status:
             return K`
@@ -6676,26 +6713,26 @@
     `;
     }
   };
-  n([_t()], ps.prototype, "hass", void 0), n([_t()], ps.prototype, "language", void 0), n([_t({
+  n([_t()], ys.prototype, "hass", void 0), n([_t()], ys.prototype, "language", void 0), n([_t({
     attribute: "monitored-stats"
-  })], ps.prototype, "monitoredStats", void 0), n([_t({
+  })], ys.prototype, "monitoredStats", void 0), n([_t({
     attribute: "show-percent",
     type: Boolean
-  })], ps.prototype, "showPercent", void 0), n([_t({
+  })], ys.prototype, "showPercent", void 0), n([_t({
     type: Boolean
-  })], ps.prototype, "round", void 0), n([_t({
+  })], ys.prototype, "round", void 0), n([_t({
     type: Boolean
-  })], ps.prototype, "use_24hr", void 0), n([_t({
+  })], ys.prototype, "use_24hr", void 0), n([_t({
     attribute: "temperature-unit",
     type: String
-  })], ps.prototype, "temperatureUnit", void 0), n([_t({
+  })], ys.prototype, "temperatureUnit", void 0), n([_t({
     attribute: "printer-entities"
-  })], ps.prototype, "printerEntities", void 0), n([_t({
+  })], ys.prototype, "printerEntities", void 0), n([_t({
     attribute: "printer-entity-id-part"
-  })], ps.prototype, "printerEntityIdPart", void 0), n([_t({
+  })], ys.prototype, "printerEntityIdPart", void 0), n([_t({
     attribute: "progress-percent"
-  })], ps.prototype, "progressPercent", void 0), n([yt()], ps.prototype, "_statTranslations", void 0), n([yt()], ps.prototype, "_entETA", void 0), n([yt()], ps.prototype, "_entElapsed", void 0), n([yt()], ps.prototype, "_entRemaining", void 0), n([yt()], ps.prototype, "_entBedCurrent", void 0), n([yt()], ps.prototype, "_entHotendCurrent", void 0), n([yt()], ps.prototype, "_entBedTarget", void 0), n([yt()], ps.prototype, "_entHotendTarget", void 0), n([yt()], ps.prototype, "_valStatus", void 0), n([yt()], ps.prototype, "_valOnline", void 0), n([yt()], ps.prototype, "_valAvailability", void 0), n([yt()], ps.prototype, "_valJobName", void 0), n([yt()], ps.prototype, "_valCurrentLayer", void 0), n([yt()], ps.prototype, "_valSpeedMode", void 0), n([yt()], ps.prototype, "_valFanSpeed", void 0), n([yt()], ps.prototype, "_valDryStatus", void 0), n([yt()], ps.prototype, "_valDryRemain", void 0), n([yt()], ps.prototype, "_valDryProgress", void 0), n([yt()], ps.prototype, "_valOnTime", void 0), n([yt()], ps.prototype, "_valOffTime", void 0), n([yt()], ps.prototype, "_valBottomTime", void 0), n([yt()], ps.prototype, "_valModelHeight", void 0), n([yt()], ps.prototype, "_valBottomLayers", void 0), n([yt()], ps.prototype, "_valZUpHeight", void 0), n([yt()], ps.prototype, "_valZUpSpeed", void 0), n([yt()], ps.prototype, "_valZDownSpeed", void 0), n([yt()], ps.prototype, "_timersRunning", void 0), ps = n([vi("anycubic-printercard-stats-component")], ps);
-  const gs = u`
+  })], ys.prototype, "progressPercent", void 0), n([yt()], ys.prototype, "_statTranslations", void 0), n([yt()], ys.prototype, "_entETA", void 0), n([yt()], ys.prototype, "_entElapsed", void 0), n([yt()], ys.prototype, "_entRemaining", void 0), n([yt()], ys.prototype, "_entBedCurrent", void 0), n([yt()], ys.prototype, "_entHotendCurrent", void 0), n([yt()], ys.prototype, "_entBedTarget", void 0), n([yt()], ys.prototype, "_entHotendTarget", void 0), n([yt()], ys.prototype, "_valStatus", void 0), n([yt()], ys.prototype, "_valOnline", void 0), n([yt()], ys.prototype, "_valAvailability", void 0), n([yt()], ys.prototype, "_valJobName", void 0), n([yt()], ys.prototype, "_valCurrentLayer", void 0), n([yt()], ys.prototype, "_valSpeedMode", void 0), n([yt()], ys.prototype, "_valFanSpeed", void 0), n([yt()], ys.prototype, "_valDryStatus", void 0), n([yt()], ys.prototype, "_valDryRemain", void 0), n([yt()], ys.prototype, "_valDryProgress", void 0), n([yt()], ys.prototype, "_valOnTime", void 0), n([yt()], ys.prototype, "_valOffTime", void 0), n([yt()], ys.prototype, "_valBottomTime", void 0), n([yt()], ys.prototype, "_valModelHeight", void 0), n([yt()], ys.prototype, "_valBottomLayers", void 0), n([yt()], ys.prototype, "_valZUpHeight", void 0), n([yt()], ys.prototype, "_valZUpSpeed", void 0), n([yt()], ys.prototype, "_valZDownSpeed", void 0), n([yt()], ys.prototype, "_timersRunning", void 0), ys = n([vi("anycubic-printercard-stats-component")], ys);
+  const vs = u`
   :host {
     display: none;
     position: fixed;
@@ -6749,7 +6786,7 @@
     }
   }
 `;
-  let ms = class extends pt {
+  let fs = class extends pt {
     constructor() {
       super(...arguments), this._isActive = !1, this._setActive = () => {
         this._isActive = !0;
@@ -6801,8 +6838,8 @@
     `;
     }
   };
-  n([_t()], ms.prototype, "item", void 0), n([yt()], ms.prototype, "_isActive", void 0), ms = n([vi("anycubic-ui-select-dropdown-item")], ms);
-  let bs = class extends pt {
+  n([_t()], fs.prototype, "item", void 0), n([yt()], fs.prototype, "_isActive", void 0), fs = n([vi("anycubic-ui-select-dropdown-item")], fs);
+  let ws = class extends pt {
     constructor() {
       super(...arguments), this._active = !1, this._hidden = !1, this._showOptions = () => {
         this._hidden = !1;
@@ -6846,10 +6883,10 @@
           <div class="ac-ui-select-options" style=${Bi(e)}>
             ${this._renderOptions()}
           </div>
-        ` : Z;
+        ` : X;
     }
     _renderOptions() {
-      return Wn(Object.keys(this.availableOptions), (t, e) => K`
+      return Qn(Object.keys(this.availableOptions), (t, e) => K`
           <anycubic-ui-select-dropdown-item
             .item=${this.availableOptions[t]}
             .item_key=${t}
@@ -6913,10 +6950,10 @@
   };
   n([_t({
     attribute: "available-options"
-  })], bs.prototype, "availableOptions", void 0), n([_t()], bs.prototype, "placeholder", void 0), n([_t({
+  })], ws.prototype, "availableOptions", void 0), n([_t()], ws.prototype, "placeholder", void 0), n([_t({
     attribute: "initial-item"
-  })], bs.prototype, "initialItem", void 0), n([yt()], bs.prototype, "_selectedItem", void 0), n([yt()], bs.prototype, "_active", void 0), n([yt()], bs.prototype, "_hidden", void 0), bs = n([vi("anycubic-ui-select-dropdown")], bs);
-  const _s = {
+  })], ws.prototype, "initialItem", void 0), n([yt()], ws.prototype, "_selectedItem", void 0), n([yt()], ws.prototype, "_active", void 0), n([yt()], ws.prototype, "_hidden", void 0), ws = n([vi("anycubic-ui-select-dropdown")], ws);
+  const xs = {
       keyframeOptions: {
         duration: 250,
         direction: "alternate",
@@ -6924,20 +6961,20 @@
       },
       properties: ["height", "opacity", "scale"]
     },
-    ys = "drying_start_preset_1",
-    vs = "drying_start_preset_2",
-    fs = "drying_start_preset_3",
-    ws = "drying_start_preset_4",
-    xs = "drying_stop",
-    Es = "secondary_",
-    Ss = Es + ys,
-    $s = Es + vs,
-    Cs = Es + fs,
-    As = Es + ws,
-    Ps = Es + xs;
-  let Ts = class extends pt {
+    Es = "drying_start_preset_1",
+    Ss = "drying_start_preset_2",
+    $s = "drying_start_preset_3",
+    Cs = "drying_start_preset_4",
+    As = "drying_stop",
+    Ps = "secondary_",
+    Ts = Ps + Es,
+    ks = Ps + Ss,
+    Hs = Ps + $s,
+    Ms = Ps + Cs,
+    Is = Ps + As;
+  let Ds = class extends pt {
     constructor() {
-      super(...arguments), this.box_id = 0, this._dryingPresetId1 = ys, this._dryingPresetId2 = vs, this._dryingPresetId3 = fs, this._dryingPresetId4 = ws, this._dryingStopId = xs, this._hasDryingPreset1 = !1, this._hasDryingPreset2 = !1, this._hasDryingPreset3 = !1, this._hasDryingPreset4 = !1, this._hasDryingStop = !1, this._dryingPresetTemp1 = "", this._dryingPresetDur1 = "", this._dryingPresetTemp2 = "", this._dryingPresetDur2 = "", this._dryingPresetTemp3 = "", this._dryingPresetDur3 = "", this._dryingPresetTemp4 = "", this._dryingPresetDur4 = "", this._isOpen = !1, this._handleDryingPreset1 = () => {
+      super(...arguments), this.box_id = 0, this._dryingPresetId1 = Es, this._dryingPresetId2 = Ss, this._dryingPresetId3 = $s, this._dryingPresetId4 = Cs, this._dryingStopId = As, this._hasDryingPreset1 = !1, this._hasDryingPreset2 = !1, this._hasDryingPreset3 = !1, this._hasDryingPreset4 = !1, this._hasDryingStop = !1, this._dryingPresetTemp1 = "", this._dryingPresetDur1 = "", this._dryingPresetTemp2 = "", this._dryingPresetDur2 = "", this._dryingPresetTemp3 = "", this._dryingPresetDur3 = "", this._dryingPresetTemp4 = "", this._dryingPresetDur4 = "", this._isOpen = !1, this._handleDryingPreset1 = () => {
         this._pressHassButton(this._dryingPresetId1), this._closeModal();
       }, this._handleDryingPreset2 = () => {
         this._pressHassButton(this._dryingPresetId2), this._closeModal();
@@ -6970,7 +7007,7 @@
       null === (t = this.parentElement) || void 0 === t || t.removeEventListener("ac-mcbdry-modal", this._handleModalEvent), super.disconnectedCallback();
     }
     willUpdate(t) {
-      if (super.willUpdate(t), t.has("language") && (this._heading = Vn("card.drying_settings.heading", this.language), this._buttonTextPreset = Vn("card.drying_settings.button_preset", this.language), this._buttonTextMinutes = Vn("card.drying_settings.button_minutes", this.language), this._buttonStopDrying = Vn("card.drying_settings.button_stop_drying", this.language)), t.has("box_id") && (1 === this.box_id ? (this._dryingPresetId1 = Ss, this._dryingPresetId2 = $s, this._dryingPresetId3 = Cs, this._dryingPresetId4 = As, this._dryingStopId = Ps) : (this._dryingPresetId1 = ys, this._dryingPresetId2 = vs, this._dryingPresetId3 = fs, this._dryingPresetId4 = ws, this._dryingStopId = xs)), t.has("hass") || t.has("selectedPrinterDevice") || t.has("printerEntities") || t.has("printerEntityIdPart") || t.has("box_id")) {
+      if (super.willUpdate(t), t.has("language") && (this._heading = Kn("card.drying_settings.heading", this.language), this._buttonTextPreset = Kn("card.drying_settings.button_preset", this.language), this._buttonTextMinutes = Kn("card.drying_settings.button_minutes", this.language), this._buttonStopDrying = Kn("card.drying_settings.button_stop_drying", this.language)), t.has("box_id") && (1 === this.box_id ? (this._dryingPresetId1 = Ts, this._dryingPresetId2 = ks, this._dryingPresetId3 = Hs, this._dryingPresetId4 = Ms, this._dryingStopId = Is) : (this._dryingPresetId1 = Es, this._dryingPresetId2 = Ss, this._dryingPresetId3 = $s, this._dryingPresetId4 = Cs, this._dryingStopId = As)), t.has("hass") || t.has("selectedPrinterDevice") || t.has("printerEntities") || t.has("printerEntityIdPart") || t.has("box_id")) {
         const t = ri(this.hass, this.printerEntities, this.printerEntityIdPart, this._dryingPresetId1);
         this._hasDryingPreset1 = ni(t), this._dryingPresetTemp1 = String(t.attributes.temperature), this._dryingPresetDur1 = String(t.attributes.duration);
         const e = ri(this.hass, this.printerEntities, this.printerEntityIdPart, this._dryingPresetId2);
@@ -6995,7 +7032,7 @@
         opacity: 1,
         scale: 1
       })}
-        ${er(Object.assign({}, _s))}
+        ${er(Object.assign({}, xs))}
       >
         <span class="ac-modal-close" @click=${this._closeModal}>&times;</span>
         <div class="ac-modal-card" @click=${this._cardClick}>
@@ -7008,13 +7045,13 @@
       return K`
       <div>
         <div class="ac-drying-header">${this._heading}</div>
-        ${this._hasDryingPreset1 || this._hasDryingPreset2 || this._hasDryingPreset3 || this._hasDryingPreset4 ? Z : K`
+        ${this._hasDryingPreset1 || this._hasDryingPreset2 || this._hasDryingPreset3 || this._hasDryingPreset4 ? X : K`
               <p class="ac-drying-hint">
-                ${Vn("card.drying_settings.no_presets", this.language)}
+                ${Kn("card.drying_settings.no_presets", this.language)}
                 <a
                   href="/config/integrations/integration/anycubic_ha_integration"
                 >
-                  ${Vn("card.drying_settings.open_options", this.language)}
+                  ${Kn("card.drying_settings.open_options", this.language)}
                 </a>
               </p>
             `}
@@ -7027,7 +7064,7 @@
                     ${this._dryingPresetTemp1}°C
                   </ha-control-button>
                 </div>
-              ` : Z}
+              ` : X}
           ${this._hasDryingPreset2 ? K`
                 <div class="ac-drying-buttoncont">
                   <ha-control-button @click=${this._handleDryingPreset2}>
@@ -7036,7 +7073,7 @@
                     ${this._dryingPresetTemp2}°C
                   </ha-control-button>
                 </div>
-              ` : Z}
+              ` : X}
           ${this._hasDryingPreset3 ? K`
                 <div class="ac-drying-buttoncont">
                   <ha-control-button @click=${this._handleDryingPreset3}>
@@ -7045,7 +7082,7 @@
                     ${this._dryingPresetTemp3}°C
                   </ha-control-button>
                 </div>
-              ` : Z}
+              ` : X}
           ${this._hasDryingPreset4 ? K`
                 <div class="ac-drying-buttoncont">
                   <ha-control-button @click=${this._handleDryingPreset4}>
@@ -7054,7 +7091,7 @@
                     ${this._dryingPresetTemp4}°C
                   </ha-control-button>
                 </div>
-              ` : Z}
+              ` : X}
           ${this._hasDryingStop ? K`
                 <div class="ac-flex-break"></div>
                 <div class="ac-drying-buttoncont">
@@ -7062,7 +7099,7 @@
                     ${this._buttonStopDrying}
                   </ha-control-button>
                 </div>
-              ` : Z}
+              ` : X}
         </div>
       </div>
     `;
@@ -7075,7 +7112,7 @@
     }
     static get styles() {
       return u`
-      ${gs}
+      ${vs}
 
       .ac-drying-header {
         font-size: 24px;
@@ -7120,19 +7157,19 @@
     `;
     }
   };
-  n([_t()], Ts.prototype, "hass", void 0), n([_t()], Ts.prototype, "language", void 0), n([_t({
+  n([_t()], Ds.prototype, "hass", void 0), n([_t()], Ds.prototype, "language", void 0), n([_t({
     attribute: "selected-printer-device"
-  })], Ts.prototype, "selectedPrinterDevice", void 0), n([_t({
+  })], Ds.prototype, "selectedPrinterDevice", void 0), n([_t({
     attribute: "printer-entities"
-  })], Ts.prototype, "printerEntities", void 0), n([_t({
+  })], Ds.prototype, "printerEntities", void 0), n([_t({
     attribute: "printer-entity-id-part"
-  })], Ts.prototype, "printerEntityIdPart", void 0), n([yt()], Ts.prototype, "box_id", void 0), n([yt()], Ts.prototype, "_dryingPresetId1", void 0), n([yt()], Ts.prototype, "_dryingPresetId2", void 0), n([yt()], Ts.prototype, "_dryingPresetId3", void 0), n([yt()], Ts.prototype, "_dryingPresetId4", void 0), n([yt()], Ts.prototype, "_dryingStopId", void 0), n([yt()], Ts.prototype, "_hasDryingPreset1", void 0), n([yt()], Ts.prototype, "_hasDryingPreset2", void 0), n([yt()], Ts.prototype, "_hasDryingPreset3", void 0), n([yt()], Ts.prototype, "_hasDryingPreset4", void 0), n([yt()], Ts.prototype, "_hasDryingStop", void 0), n([yt()], Ts.prototype, "_dryingPresetTemp1", void 0), n([yt()], Ts.prototype, "_dryingPresetDur1", void 0), n([yt()], Ts.prototype, "_dryingPresetTemp2", void 0), n([yt()], Ts.prototype, "_dryingPresetDur2", void 0), n([yt()], Ts.prototype, "_dryingPresetTemp3", void 0), n([yt()], Ts.prototype, "_dryingPresetDur3", void 0), n([yt()], Ts.prototype, "_dryingPresetTemp4", void 0), n([yt()], Ts.prototype, "_dryingPresetDur4", void 0), n([yt()], Ts.prototype, "_isOpen", void 0), n([yt()], Ts.prototype, "_heading", void 0), n([yt()], Ts.prototype, "_buttonTextPreset", void 0), n([yt()], Ts.prototype, "_buttonTextMinutes", void 0), n([yt()], Ts.prototype, "_buttonStopDrying", void 0), Ts = n([vi("anycubic-printercard-multicolorbox_modal_drying")], Ts);
-  const ks = t => Is(255, Math.round(Number(t))),
-    Hs = t => ks(255 * t),
-    Ms = t => Is(1, t / 255),
-    Is = (t, e) => Math.max(0, Math.min(t, e)),
-    Ds = t => void 0 === t ? 1 : ("string" == typeof t && t.indexOf("%") > 0 && (t = Number(t.split("%")[0]) / 100), t = Number(Number(t).toFixed(3)), isNaN(t) ? 1 : Is(1, t)),
-    Fs = {
+  })], Ds.prototype, "printerEntityIdPart", void 0), n([yt()], Ds.prototype, "box_id", void 0), n([yt()], Ds.prototype, "_dryingPresetId1", void 0), n([yt()], Ds.prototype, "_dryingPresetId2", void 0), n([yt()], Ds.prototype, "_dryingPresetId3", void 0), n([yt()], Ds.prototype, "_dryingPresetId4", void 0), n([yt()], Ds.prototype, "_dryingStopId", void 0), n([yt()], Ds.prototype, "_hasDryingPreset1", void 0), n([yt()], Ds.prototype, "_hasDryingPreset2", void 0), n([yt()], Ds.prototype, "_hasDryingPreset3", void 0), n([yt()], Ds.prototype, "_hasDryingPreset4", void 0), n([yt()], Ds.prototype, "_hasDryingStop", void 0), n([yt()], Ds.prototype, "_dryingPresetTemp1", void 0), n([yt()], Ds.prototype, "_dryingPresetDur1", void 0), n([yt()], Ds.prototype, "_dryingPresetTemp2", void 0), n([yt()], Ds.prototype, "_dryingPresetDur2", void 0), n([yt()], Ds.prototype, "_dryingPresetTemp3", void 0), n([yt()], Ds.prototype, "_dryingPresetDur3", void 0), n([yt()], Ds.prototype, "_dryingPresetTemp4", void 0), n([yt()], Ds.prototype, "_dryingPresetDur4", void 0), n([yt()], Ds.prototype, "_isOpen", void 0), n([yt()], Ds.prototype, "_heading", void 0), n([yt()], Ds.prototype, "_buttonTextPreset", void 0), n([yt()], Ds.prototype, "_buttonTextMinutes", void 0), n([yt()], Ds.prototype, "_buttonStopDrying", void 0), Ds = n([vi("anycubic-printercard-multicolorbox_modal_drying")], Ds);
+  const Fs = t => Os(255, Math.round(Number(t))),
+    Bs = t => Fs(255 * t),
+    Ls = t => Os(1, t / 255),
+    Os = (t, e) => Math.max(0, Math.min(t, e)),
+    Ns = t => void 0 === t ? 1 : ("string" == typeof t && t.indexOf("%") > 0 && (t = Number(t.split("%")[0]) / 100), t = Number(Number(t).toFixed(3)), isNaN(t) ? 1 : Os(1, t)),
+    zs = {
       aliceblue: "#F0F8FF",
       antiquewhite: "#FAEBD7",
       aqua: "#00FFFF",
@@ -7282,30 +7319,30 @@
       yellow: "#FFFF00",
       yellowgreen: "#9ACD32"
     };
-  class Bs {
+  class Us {
     constructor(t, e, i, r) {
-      return Bs.isBaseConstructor(t) ? (this.r = ks(t.r), this.g = ks(t.g), this.b = ks(t.b), void 0 !== t.a && (this.a = Ds(t.a)), this) : Bs.parse(t, e, i, r);
+      return Us.isBaseConstructor(t) ? (this.r = Fs(t.r), this.g = Fs(t.g), this.b = Fs(t.b), void 0 !== t.a && (this.a = Ns(t.a)), this) : Us.parse(t, e, i, r);
     }
     static parse(t, e, i, r) {
-      if (Bs.isBaseConstructor(t)) return new Bs(t);
+      if (Us.isBaseConstructor(t)) return new Us(t);
       if (void 0 !== e && void 0 !== i) {
-        let n = ks(t);
-        return e = ks(e), i = ks(i), void 0 !== r && (r = Ds(r)), new Bs({
+        let n = Fs(t);
+        return e = Fs(e), i = Fs(i), void 0 !== r && (r = Ns(r)), new Us({
           r: n,
           g: e,
           b: i,
           a: r
         });
       }
-      if (Array.isArray(t)) return Bs.fromArray(t);
+      if (Array.isArray(t)) return Us.fromArray(t);
       if ("string" == typeof t) {
         let i;
-        if (void 0 !== e && Number(e) <= 1 && Number(e) >= 0 && (i = Number(e)), t.startsWith("#")) return Bs.fromHex(t, i);
-        if (Fs[t.toLowerCase()]) return Bs.fromNamed(t, i);
-        if (t.startsWith("rgb")) return Bs.fromRgbString(t);
+        if (void 0 !== e && Number(e) <= 1 && Number(e) >= 0 && (i = Number(e)), t.startsWith("#")) return Us.fromHex(t, i);
+        if (zs[t.toLowerCase()]) return Us.fromNamed(t, i);
+        if (t.startsWith("rgb")) return Us.fromRgbString(t);
         if ("transparent" === t) {
           let t, e, i, r;
-          return t = e = i = r = 0, new Bs({
+          return t = e = i = r = 0, new Us({
             r: t,
             g: e,
             b: i,
@@ -7315,42 +7352,42 @@
         return null;
       }
       if ("object" == typeof t) {
-        if (void 0 !== t.a && (this.a = Ds(t.a)), void 0 !== t.h) {
+        if (void 0 !== t.a && (this.a = Ns(t.a)), void 0 !== t.h) {
           let e = {};
-          if (void 0 !== t.v) e = Bs.fromHsv(t);else {
-            if (void 0 === t.l) return Bs.fromArray([0, 0, 0]);
-            e = Bs.fromHsl(t);
+          if (void 0 !== t.v) e = Us.fromHsv(t);else {
+            if (void 0 === t.l) return Us.fromArray([0, 0, 0]);
+            e = Us.fromHsl(t);
           }
-          return e.a = void 0 !== t.a ? Ds(t.a) : void 0, new Bs(e);
+          return e.a = void 0 !== t.a ? Ns(t.a) : void 0, new Us(e);
         }
-        return void 0 !== t.c ? Bs.fromCMYK(t) : this;
+        return void 0 !== t.c ? Us.fromCMYK(t) : this;
       }
-      return Bs.fromArray([0, 0, 0]);
+      return Us.fromArray([0, 0, 0]);
     }
     static isBaseConstructor(t) {
       return "object" == typeof t && void 0 !== t.r && void 0 !== t.g && void 0 !== t.b;
     }
     static fromNamed(t, e) {
-      return Bs.fromHex(Fs[t.toLowerCase()], e);
+      return Us.fromHex(zs[t.toLowerCase()], e);
     }
     static fromArray(t) {
       t = t.filter(t => "" !== t && isFinite(t));
       const e = {
-        r: ks(t[0]),
-        g: ks(t[1]),
-        b: ks(t[2])
+        r: Fs(t[0]),
+        g: Fs(t[1]),
+        b: Fs(t[2])
       };
-      return void 0 !== t[3] && (e.a = Ds(t[3])), new Bs(e);
+      return void 0 !== t[3] && (e.a = Ns(t[3])), new Us(e);
     }
     static fromHex(t, e) {
       3 !== (t = t.replace("#", "")).length && 4 !== t.length || (t = t.split("").map(t => t + t).join(""));
       let i = t.match(/[A-Za-z0-9]{2}/g).map(t => parseInt(t, 16));
-      return 4 === i.length ? i[3] /= 255 : void 0 !== e && (i[3] = e), Bs.fromArray(i);
+      return 4 === i.length ? i[3] /= 255 : void 0 !== e && (i[3] = e), Us.fromArray(i);
     }
     static fromRgbString(t) {
-      if (t.includes(",")) return Bs.fromArray(t.split("(")[1].split(")")[0].split(","));
+      if (t.includes(",")) return Us.fromArray(t.split("(")[1].split(")")[0].split(","));
       const e = t.replace("/", " ").split("(")[1].replace(")", "").split(" ").filter(t => "" !== t && isFinite(Number(t)));
-      return Bs.fromArray(e);
+      return Us.fromArray(e);
     }
     static fromHsv({
       h: t,
@@ -7364,10 +7401,10 @@
         o = i * (1 - n * e),
         a = i * (1 - (1 - n) * e),
         l = [[i, a, s], [o, i, s], [s, i, a], [s, o, i], [a, s, i], [i, s, o]][r].map(t => Math.round(256 * t));
-      return new Bs({
-        r: ks(l[0]),
-        g: ks(l[1]),
-        b: ks(l[2])
+      return new Us({
+        r: Fs(l[0]),
+        g: Fs(l[1]),
+        b: Fs(l[2])
       });
     }
     static fromHsl({
@@ -7382,10 +7419,10 @@
       let o = 0,
         a = 0,
         l = 0;
-      return 0 <= t && t < 60 ? (o = r, a = n, l = 0) : 60 <= t && t < 120 ? (o = n, a = r, l = 0) : 120 <= t && t < 180 ? (o = 0, a = r, l = n) : 180 <= t && t < 240 ? (o = 0, a = n, l = r) : 240 <= t && t < 300 ? (o = n, a = 0, l = r) : 300 <= t && t < 360 && (o = r, a = 0, l = n), new Bs({
-        r: Hs(s + o),
-        g: Hs(s + a),
-        b: Hs(s + l)
+      return 0 <= t && t < 60 ? (o = r, a = n, l = 0) : 60 <= t && t < 120 ? (o = n, a = r, l = 0) : 120 <= t && t < 180 ? (o = 0, a = r, l = n) : 180 <= t && t < 240 ? (o = 0, a = n, l = r) : 240 <= t && t < 300 ? (o = n, a = 0, l = r) : 300 <= t && t < 360 && (o = r, a = 0, l = n), new Us({
+        r: Bs(s + o),
+        g: Bs(s + a),
+        b: Bs(s + l)
       });
     }
     static fromCMYK({
@@ -7395,8 +7432,8 @@
       k: r,
       a: n
     }) {
-      const s = t => Hs(1 - Math.min(1, t / 100 * (1 - r) + r));
-      return new Bs({
+      const s = t => Bs(1 - Math.min(1, t / 100 * (1 - r) + r));
+      return new Us({
         r: s(t),
         b: s(e),
         g: s(i),
@@ -7442,12 +7479,12 @@
     }
     get rgbaHex() {
       let t = this.rgba;
-      return t[3] = Hs(t[3]), `#${t.map(t => t.toString(16).padStart(2, "0")).join("")}`.toUpperCase();
+      return t[3] = Bs(t[3]), `#${t.map(t => t.toString(16).padStart(2, "0")).join("")}`.toUpperCase();
     }
     get hsv() {
-      const t = Ms(this.r),
-        e = Ms(this.g),
-        i = Ms(this.b),
+      const t = Ls(this.r),
+        e = Ls(this.g),
+        i = Ls(this.b),
         r = Math.min(t, e, i),
         n = Math.max(t, e, i);
       let s;
@@ -7463,9 +7500,9 @@
       };
     }
     get hsl() {
-      const t = Ms(this.r),
-        e = Ms(this.g),
-        i = Ms(this.b),
+      const t = Ls(this.r),
+        e = Ls(this.g),
+        i = Ls(this.b),
         r = Math.max(t, e, i),
         n = Math.min(t, e, i);
       let s, o;
@@ -7554,9 +7591,9 @@
     }
     mix(t, e = .5) {
       const i = this.rgba;
-      i[3] = Hs(i[3]);
-      const r = new Bs(t).rgba;
-      r[3] = Hs(r[3]), e = Ds(e);
+      i[3] = Bs(i[3]);
+      const r = new Us(t).rgba;
+      r[3] = Bs(r[3]), e = Ns(e);
       const n = i.map((t, i) => {
         const n = r[i],
           s = n < t,
@@ -7564,13 +7601,13 @@
           a = Math.round(o * e);
         return s ? t - a : a + t;
       });
-      return n[3] = Ms(n[3]), Bs.fromArray(n);
+      return n[3] = Ls(n[3]), Us.fromArray(n);
     }
     adjustSatLum(t, e, i) {
       const r = this.hsl;
       let n = r[t],
         s = (i ? n : 100 - n) * e;
-      return r[t] = Is(100, i ? n - s : n + s), r.a = this.a, new Bs(r);
+      return r[t] = Os(100, i ? n - s : n + s), r.a = this.a, new Us(r);
     }
     lighten(t, e = !1) {
       return this.adjustSatLum("l", t, e);
@@ -7592,7 +7629,7 @@
     }
     hue(t) {
       const e = this.hsl;
-      return e.h = Math.round(e.h + t) % 360, e.a = this.a, new Bs(e);
+      return e.h = Math.round(e.h + t) % 360, e.a = this.a, new Us(e);
     }
     fadeIn(t, e) {
       let i = this.alpha;
@@ -7602,7 +7639,7 @@
         b: s
       } = this;
       let o = (1 - i) * t;
-      return i = e ? i - o : i + o, Bs({
+      return i = e ? i - o : i + o, Us({
         r,
         g: n,
         b: s,
@@ -7614,10 +7651,10 @@
     }
     negate() {
       let t = this.rgb.map(t => 255 - t);
-      return void 0 !== this.a && t.push(this.alpha), Bs.fromArray(t);
+      return void 0 !== this.a && t.push(this.alpha), Us.fromArray(t);
     }
   }
-  const Ls = (t, e, i = "color-update") => {
+  const Rs = (t, e, i = "color-update") => {
       const r = i.includes("color") ? {
           color: e
         } : e,
@@ -7628,7 +7665,7 @@
         });
       t.dispatchEvent(n);
     },
-    Os = (t = 3, e) => {
+    js = (t = 3, e) => {
       let i = 0,
         r = 100,
         n = 50,
@@ -7638,7 +7675,7 @@
       const a = [];
       let l, c;
       const h = (t, e) => `${t.css} ${(100 * e).toFixed(1)}%`;
-      for (; i < 360;) l = Bs.parse(o ? {
+      for (; i < 360;) l = Us.parse(o ? {
         h: i,
         s: r,
         v: s
@@ -7647,7 +7684,7 @@
         s: r,
         l: n
       }), c = i / 360, a.push(h(l, c)), i += t;
-      return i = 359, l = Bs.parse(o ? {
+      return i = 359, l = Us.parse(o ? {
         h: i,
         s: r,
         v: s
@@ -7657,7 +7694,7 @@
         l: n
       }), c = 1, a.push(h(l, c)), a.join(", ");
     },
-    Ns = K`<svg
+    Vs = K`<svg
   stroke="currentColor"
   fill="none"
   stroke-width="0"
@@ -7673,7 +7710,7 @@
     fill="currentColor"
   ></path>
 </svg>`;
-  class zs extends pt {
+  class Gs extends pt {
     static properties = {
       hue: {
         type: Number
@@ -7719,7 +7756,7 @@
   `;
     constructor() {
       super(), this.gradient = {
-        backgroundImage: `linear-gradient(90deg, ${Os(24)})`
+        backgroundImage: `linear-gradient(90deg, ${js(24)})`
       }, this.width = 400, this.sliderStyle = {
         display: "none"
       };
@@ -7727,11 +7764,11 @@
     firstUpdated() {
       const t = this.renderRoot.querySelector("lit-movable");
       t.onmovestart = () => {
-        Ls(this.renderRoot, {
+        Rs(this.renderRoot, {
           sliding: !0
         }, "sliding-hue");
       }, t.onmoveend = () => {
-        Ls(this.renderRoot, {
+        Rs(this.renderRoot, {
           sliding: !1
         }, "sliding-hue");
       }, t.onmove = ({
@@ -7753,7 +7790,7 @@
       return t => {
         this.color.hsx && (t = this.color.hsx.h), void 0 === t && (t = this.color.hsl.h);
         return {
-          backgroundColor: Bs.parse({
+          backgroundColor: Us.parse({
             h: t,
             s: 100,
             l: 50
@@ -7797,8 +7834,8 @@
     </div>`;
     }
   }
-  customElements.get("hue-bar") || customElements.define("hue-bar", zs);
-  const Us = u`
+  customElements.get("hue-bar") || customElements.define("hue-bar", Gs);
+  const Ys = u`
   height: 100%;
   width: 100%;
   position: absolute;
@@ -7828,7 +7865,7 @@
     12px 12px,
     12px 12px;
 `,
-    Rs = u`
+    Ws = u`
   display: inline-block;
   width: 69px;
   padding: 0.325rem 0.5rem;
@@ -7845,14 +7882,14 @@
     border-color 0.15s ease-in-out,
     box-shadow 0.15s ease-in-out;
 `,
-    js = u`
+    qs = u`
   color: var(--input-active-color);
   background-color: var(--input-active-bg);
   border-color: var(--input-active-border-color);
   outline: 0;
   box-shadow: var(--input-active-box-shadow);
 `,
-    Vs = u`
+    Ks = u`
   :host {
     --font-fam: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
       "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
@@ -7894,10 +7931,10 @@
     height: 210px;
   }
   :host .form-control {
-    ${Rs}
+    ${Ws}
   }
   :host .form-control:focus {
-    ${js}
+    ${qs}
   }
   :host label {
     width: 12px;
@@ -8055,11 +8092,11 @@
     width: 100%;
   }
   :host .swatch span.checky {
-    ${Us}
+    ${Ys}
     z-index: 0;
   }
 `,
-    Gs = u`
+    Zs = u`
   :host > div {
     margin-bottom: 8px;
     display: block;
@@ -8074,11 +8111,11 @@
   }
 
   :host .form-control {
-    ${Rs}
+    ${Ws}
   }
 
   :host .form-control:focus {
-    ${js}
+    ${qs}
   }
 
   :host .preview-bar {
@@ -8149,7 +8186,7 @@
     top: -1px;
   }
   :host .transparent-checks {
-    ${Us}
+    ${Ys}
     border-bottom-left-radius: 3px;
     border-bottom-right-radius: 3px;
   }
@@ -8158,7 +8195,7 @@
     border-bottom-right-radius: 0px;
   }
 `,
-    Ys = {
+    Xs = {
       r: "R (red) channel",
       g: "G (green) channel",
       b: "B (blue) channel",
@@ -8168,7 +8205,7 @@
       l: "L (luminosity) channel",
       a: "A (alpha / opacity) channel"
     };
-  class Ws extends pt {
+  class Qs extends pt {
     static properties = {
       group: {
         type: String
@@ -8208,7 +8245,7 @@
         attribute: !1
       }
     };
-    static styles = Gs;
+    static styles = Zs;
     clickPreview(t) {
       const e = Math.max(0, Math.min(t.offsetX, 128));
       let i = Math.round(e / 128 * this.max);
@@ -8216,8 +8253,8 @@
     }
     valueChange = (t, e = null) => {
       e = e ?? Number(this.renderRoot.querySelector("input").value), "a" === this.channel && (e /= 100), this.c[this.channel] = e;
-      const i = Bs.parse(this.c);
-      "rgb" !== this.group && (i.hsx = this.c), this.c = "rgb" === this.group ? this.color.rgbObj : this.isHsl ? this.color.hsl : this.color.hsv, Ls(this.renderRoot, i);
+      const i = Us.parse(this.c);
+      "rgb" !== this.group && (i.hsx = this.c), this.c = "rgb" === this.group ? this.color.rgbObj : this.isHsl ? this.color.hsl : this.color.hsv, Rs(this.renderRoot, i);
     };
     setActive(t) {
       this.active = t, t && this.renderRoot.querySelector("input").select();
@@ -8237,19 +8274,19 @@
         o = 255;
       if ("rgb" !== e || "a" === i) {
         if ("h" === i) return o = this.max = 359, void (this.previewGradient = {
-          "--preview": `linear-gradient(90deg, ${Os(24, t)})`,
+          "--preview": `linear-gradient(90deg, ${js(24, t)})`,
           "--pct": t.h / o * 100 + "%"
         });
         o = r ? 1 : 100;
       }
       if (this.max = o, n = {
         ...t
-      }, s = n, n[this.channel] = 0, n = Bs.parse(n), s[this.channel] = o, s = Bs.parse(s), "l" === this.channel) {
+      }, s = n, n[this.channel] = 0, n = Us.parse(n), s[this.channel] = o, s = Us.parse(s), "l" === this.channel) {
         const e = {
           ...t
         };
         e.l = 50, this.previewGradient = {
-          "--preview": `linear-gradient(90deg, ${n.hex}, ${Bs.parse(e).hex}, ${s.hex})`,
+          "--preview": `linear-gradient(90deg, ${n.hex}, ${Us.parse(e).hex}, ${s.hex})`,
           "--pct": t[this.channel] / o * 100 + "%"
         };
       } else this.previewGradient = {
@@ -8269,7 +8306,7 @@
       <label for="channel_${this.ch}">${this.channel.toUpperCase()}</label>
       <input
         id="channel_${this.ch}"
-        aria-label="${Ys[this.channel]}"
+        aria-label="${Xs[this.channel]}"
         class="form-control"
         .value="${Math.round(this.v)}"
         type="number"
@@ -8290,8 +8327,8 @@
     </div>`;
     }
   }
-  customElements.get("color-input-channel") || customElements.define("color-input-channel", Ws);
-  class qs extends pt {
+  customElements.get("color-input-channel") || customElements.define("color-input-channel", Qs);
+  class Js extends pt {
     static properties = {
       color: {
         type: Object
@@ -8358,7 +8395,7 @@
       }, this.size = 160;
     }
     setColor(t) {
-      Ls(this.renderRoot, t);
+      Rs(this.renderRoot, t);
     }
     setCircleCss(t, e) {
       const i = `${t}`,
@@ -8393,7 +8430,7 @@
           s: c,
           [o ? "l" : "v"]: l
         },
-        d = o ? Bs.fromHsl(h) : Bs.fromHsv(h);
+        d = o ? Us.fromHsl(h) : Us.fromHsv(h);
       this.setCircleCss(i, r), d.a = a.alpha, d.hsx = h, d.fromHSLCanvas = !0, this.setColor(d);
     }
     debouncePaintDetail(t) {
@@ -8421,7 +8458,7 @@
           w: c
         },
         d = s / 100,
-        u = n ? (t, e, i) => `hsl(${t}, ${e}%, ${100 - i}%)` : (t, e, i) => Bs.fromHsv({
+        u = n ? (t, e, i) => `hsl(${t}, ${e}%, ${100 - i}%)` : (t, e, i) => Us.fromHsv({
           h: t,
           s: e,
           v: 100 - i
@@ -8477,30 +8514,30 @@
     </div>`;
     }
   }
-  customElements.get("hsl-canvas") || customElements.define("hsl-canvas", qs);
-  const Ks = t => isFinite(t) ? Number(t) : Number(t.replace(/[^0-9.\-]/g, "")),
-    Xs = t => (t = Number(t), (isNaN(t) || [void 0, null].includes(t)) && (t = 0), t);
-  class Zs {
+  customElements.get("hsl-canvas") || customElements.define("hsl-canvas", Js);
+  const to = t => isFinite(t) ? Number(t) : Number(t.replace(/[^0-9.\-]/g, "")),
+    eo = t => (t = Number(t), (isNaN(t) || [void 0, null].includes(t)) && (t = 0), t);
+  class io {
     constructor(t, e) {
-      this.x = Xs(t), this.y = Xs(e);
+      this.x = eo(t), this.y = eo(e);
     }
     static fromPointerEvent(t) {
       const {
         pageX: e,
         pageY: i
       } = t;
-      return new Zs(e, i);
+      return new io(e, i);
     }
     static fromElementStyle(t) {
-      const e = Ks(t.style.left ?? 0),
-        i = Ks(t.style.top ?? 0);
-      return new Zs(e, i);
+      const e = to(t.style.left ?? 0),
+        i = to(t.style.top ?? 0);
+      return new io(e, i);
     }
     static fromObject({
       x: t,
       y: e
     }) {
-      return new Zs(t, e);
+      return new io(t, e);
     }
     get top() {
       return this.y;
@@ -8515,7 +8552,7 @@
       this.x = t;
     }
   }
-  class Qs {
+  class ro {
     constructor(t = -1 / 0, e = 1 / 0) {
       this.min = t, this.max = e, this.attr = "";
     }
@@ -8526,18 +8563,18 @@
       return this.min === -1 / 0 && this.max === 1 / 0;
     }
     static fromString(t = null, e = 0) {
-      if (!t) return new Qs();
-      if ("null" === t) return new Qs(0, 0);
+      if (!t) return new ro();
+      if ("null" === t) return new ro(0, 0);
       const [i, r] = t.split(",").map(t => Number(t.trim()) + e),
-        n = new Qs(i, r);
+        n = new ro(i, r);
       return n.attr = t, n;
     }
   }
-  class Js extends pt {
+  class no extends pt {
     _target;
     _targetSelector = null;
-    _boundsX = new Qs();
-    _boundsY = new Qs();
+    _boundsX = new ro();
+    _boundsY = new ro();
     isMoving = !1;
     moveState = {};
     _vertical = null;
@@ -8601,13 +8638,13 @@
       return this._boundsX;
     }
     set boundsX(t) {
-      this._boundsX = Qs.fromString(t, Ks(this.target?.style.left ?? 0)), this.bounds.left = this._boundsX;
+      this._boundsX = ro.fromString(t, to(this.target?.style.left ?? 0)), this.bounds.left = this._boundsX;
     }
     get boundsY() {
       return this._boundsY;
     }
     set boundsY(t) {
-      this._boundsY = Qs.fromString(t, Ks(this.target?.style.top ?? 0)), this.bounds.top = this._boundsY;
+      this._boundsY = ro.fromString(t, to(this.target?.style.top ?? 0)), this.bounds.top = this._boundsY;
     }
     static properties = {
       posLeft: {
@@ -8699,13 +8736,13 @@
           target: i,
           bounds: r
         } = this;
-      e.mouseCoord = Zs.fromPointerEvent(t), e.startCoord = Zs.fromElementStyle(i), e.moveDist = new Zs(0, 0), e.totalDist = new Zs(0, 0), e.clickOffset = (t => {
-        const e = Zs.fromPointerEvent(t),
+      e.mouseCoord = io.fromPointerEvent(t), e.startCoord = io.fromElementStyle(i), e.moveDist = new io(0, 0), e.totalDist = new io(0, 0), e.clickOffset = (t => {
+        const e = io.fromPointerEvent(t),
           i = t.target.getBoundingClientRect(),
           r = e.x - (i.left + document.body.scrollLeft),
           n = e.y - (i.top + document.body.scrollTop);
-        return new Zs(r, n);
-      })(t), e.coords = Zs.fromObject(e.startCoord), e.maxX = isFinite(r.left.min) && isFinite(r.left.max) ? r.left.min + r.left.max : 1 / 0, e.maxY = isFinite(r.top.min) && isFinite(r.top.max) ? r.top.min + r.top.max : 1 / 0, this.isMoving = !0, this.reposition(!0), this.eventBroker("movestart", t);
+        return new io(r, n);
+      })(t), e.coords = io.fromObject(e.startCoord), e.maxX = isFinite(r.left.min) && isFinite(r.left.max) ? r.left.min + r.left.max : 1 / 0, e.maxY = isFinite(r.top.min) && isFinite(r.top.max) ? r.top.min + r.top.max : 1 / 0, this.isMoving = !0, this.reposition(!0), this.eventBroker("movestart", t);
     }
     eventBroker(t, e) {
       this.moveState.posTop = this.posTop, this.moveState.posLeft = this.posLeft;
@@ -8734,7 +8771,7 @@
     }
     motionHandler(t) {
       t.stopPropagation();
-      const e = Zs.fromPointerEvent(t),
+      const e = io.fromPointerEvent(t),
         i = this.moveState,
         {
           grid: r,
@@ -8743,13 +8780,13 @@
           boundsX: o,
           boundsY: a
         } = this;
-      if (i.moveDist = Zs.fromObject({
+      if (i.moveDist = io.fromObject({
         x: e.x - i.mouseCoord.x,
         y: e.y - i.mouseCoord.y
-      }), i.mouseCoord = e, i.totalDist = Zs.fromObject({
+      }), i.mouseCoord = e, i.totalDist = io.fromObject({
         x: i.totalDist.x + i.moveDist.x,
         y: i.totalDist.y + i.moveDist.y
-      }), i.coords = Zs.fromObject({
+      }), i.coords = io.fromObject({
         x: Math.round(i.totalDist.x / r) * r + i.startCoord.x,
         y: Math.round(i.totalDist.y / r) * r + i.startCoord.y
       }), s && t.shiftKey && o.unconstrained && a.unconstrained) {
@@ -8772,8 +8809,8 @@
       return K`<slot></slot>`;
     }
   }
-  window.customElements.get("lit-movable") || window.customElements.define("lit-movable", Js);
-  class to extends pt {
+  window.customElements.get("lit-movable") || window.customElements.define("lit-movable", no);
+  class so extends pt {
     static properties = {
       color: {
         type: Object,
@@ -8804,19 +8841,19 @@
         type: Boolean
       }
     };
-    static styles = Vs;
+    static styles = Ks;
     _color;
     constructor() {
-      super(), this._color = Bs.parse(Fs.slateblue), this.isHsl = !0, this.buttonDisabled = !1;
+      super(), this._color = Us.parse(zs.slateblue), this.isHsl = !0, this.buttonDisabled = !1;
     }
     firstUpdated(t) {
-      this.debounceMode = !1, t.has("value") && (this.color = Bs.parse(this.value));
+      this.debounceMode = !1, t.has("value") && (this.color = Us.parse(this.value));
     }
     get color() {
       return this._color;
     }
     set color(t) {
-      (t = t.hsx ? t : t.rgba ? Bs.parse(...t.rgba) : Bs.parse(t)) && (this.hex = t.hex, this._color = t, Ls(this.renderRoot, t, "colorchanged"));
+      (t = t.hsx ? t : t.rgba ? Us.parse(...t.rgba) : Us.parse(t)) && (this.hex = t.hex, this._color = t, Rs(this.renderRoot, t, "colorchanged"));
     }
     updateColor({
       detail: {
@@ -8827,7 +8864,7 @@
     }
     setColor(t) {
       const e = this.renderRoot.querySelector("input#hex").value,
-        i = Bs.parse(e);
+        i = Us.parse(e);
       i ? this.color = i : console.log(`ignored unparsable input: ${e}`);
     }
     setHue({
@@ -8851,7 +8888,7 @@
       this.isHsl = t;
     }
     okColor() {
-      Ls(this.renderRoot, this.color, "colorpicked");
+      Rs(this.renderRoot, this.color, "colorpicked");
     }
     showCopyDialog() {
       if (this.copied = null, this.dlg = this.dlg ?? this.renderRoot.querySelector("dialog"), this.dlg.open) return this.dlg.classList.remove("open"), this.dlg.close();
@@ -8933,7 +8970,7 @@
                         class="button"
                         tabindex="0"
                       >
-                        ${Ns}
+                        ${Vs}
                       </button>
                     </a>
                     <a
@@ -8951,7 +8988,7 @@
                         class="button"
                         tabindex="0"
                       >
-                        ${Ns}
+                        ${Vs}
                       </button>
                     </a>
                     <a
@@ -8969,7 +9006,7 @@
                         class="button"
                         tabindex="0"
                       >
-                        ${Ns}
+                        ${Vs}
                       </button>
                     </a>
                   `}
@@ -8987,7 +9024,7 @@
               @click="${this.showCopyDialog}"
               class="button copy"
             >
-              ${Ns}
+              ${Vs}
               <span>&#11205;</span>
             </a>
           </div>
@@ -9041,8 +9078,8 @@
     </div>`;
     }
   }
-  window.customElements.get("color-picker") || window.customElements.define("color-picker", to);
-  const eo = {
+  window.customElements.get("color-picker") || window.customElements.define("color-picker", so);
+  const oo = {
     keyframeOptions: {
       duration: 250,
       direction: "alternate",
@@ -9050,7 +9087,7 @@
     },
     properties: ["height", "opacity", "scale"]
   };
-  let io = class extends pt {
+  let ao = class extends pt {
     constructor() {
       super(...arguments), this.box_id = 0, this.spoolList = [], this.spool_index = -1, this.display_slot = -1, this._isOpen = !1, this._changingSlot = !1, this._colourPresetChange = t => {
         this.color = t.currentTarget.preset, this._elColorPicker && (this._elColorPicker.color = this.color);
@@ -9088,7 +9125,7 @@
       null === (t = this.parentElement) || void 0 === t || t.removeEventListener("ac-mcb-modal", this._handleModalEvent), super.disconnectedCallback();
     }
     willUpdate(t) {
-      super.willUpdate(t), t.has("language") && (this._heading = Vn("card.spool_settings.heading", this.language), this._labelSelectMaterial = Vn("card.spool_settings.label_select_material", this.language), this._labelSelectColour = Vn("card.spool_settings.label_select_colour", this.language), this._buttonSave = Vn("common.actions.save", this.language));
+      super.willUpdate(t), t.has("language") && (this._heading = Kn("card.spool_settings.heading", this.language), this._labelSelectMaterial = Kn("card.spool_settings.label_select_material", this.language), this._labelSelectColour = Kn("card.spool_settings.label_select_colour", this.language), this._buttonSave = Kn("common.actions.save", this.language));
     }
     update(t) {
       super.update(t), this._isOpen ? this.style.display = "block" : this.style.display = "none";
@@ -9102,11 +9139,11 @@
         opacity: 1,
         scale: 1
       })}
-        ${er(Object.assign({}, eo))}
+        ${er(Object.assign({}, oo))}
       >
         <span class="ac-modal-close" @click=${this._closeModal}>&times;</span>
         <div class="ac-modal-card" @click=${this._cardClick}>
-          ${this.color ? this._renderCard() : Z}
+          ${this.color ? this._renderCard() : X}
         </div>
       </div>
     `;
@@ -9142,14 +9179,14 @@
               </ha-control-button>
             </div>
           </div>
-        ` : Z;
+        ` : X;
     }
     _renderPresets() {
       return K`
       <div>
         <p class="ac-modal-label">Choose Preset Colour:</p>
         <div class="ac-mcb-presets">
-          ${this.slotColors ? Wn(this.slotColors, (t, e) => K`
+          ${this.slotColors ? Qn(this.slotColors, (t, e) => K`
                   <div
                     class="ac-mcb-preset-color"
                     style=${Bi({
@@ -9160,7 +9197,7 @@
                   >
                     &nbsp;
                   </div>
-                `) : Z}
+                `) : X}
         </div>
       </div>
     `;
@@ -9185,7 +9222,7 @@
     }
     static get styles() {
       return u`
-      ${gs}
+      ${vs}
 
       .ac-slot-title {
         font-size: 24px;
@@ -9232,12 +9269,12 @@
     `;
     }
   };
-  n([ft("color-picker")], io.prototype, "_elColorPicker", void 0), n([_t()], io.prototype, "hass", void 0), n([_t()], io.prototype, "language", void 0), n([_t({
+  n([ft("color-picker")], ao.prototype, "_elColorPicker", void 0), n([_t()], ao.prototype, "hass", void 0), n([_t()], ao.prototype, "language", void 0), n([_t({
     attribute: "selected-printer-device"
-  })], io.prototype, "selectedPrinterDevice", void 0), n([_t({
+  })], ao.prototype, "selectedPrinterDevice", void 0), n([_t({
     attribute: "slot-colors"
-  })], io.prototype, "slotColors", void 0), n([yt()], io.prototype, "box_id", void 0), n([yt()], io.prototype, "spoolList", void 0), n([yt()], io.prototype, "spool_index", void 0), n([yt()], io.prototype, "display_slot", void 0), n([yt()], io.prototype, "material_type", void 0), n([yt()], io.prototype, "color", void 0), n([yt()], io.prototype, "_isOpen", void 0), n([yt()], io.prototype, "_heading", void 0), n([yt()], io.prototype, "_labelSelectMaterial", void 0), n([yt()], io.prototype, "_labelSelectColour", void 0), n([yt()], io.prototype, "_buttonSave", void 0), n([yt()], io.prototype, "_changingSlot", void 0), io = n([vi("anycubic-printercard-multicolorbox_modal_spool")], io);
-  const ro = {
+  })], ao.prototype, "slotColors", void 0), n([yt()], ao.prototype, "box_id", void 0), n([yt()], ao.prototype, "spoolList", void 0), n([yt()], ao.prototype, "spool_index", void 0), n([yt()], ao.prototype, "display_slot", void 0), n([yt()], ao.prototype, "material_type", void 0), n([yt()], ao.prototype, "color", void 0), n([yt()], ao.prototype, "_isOpen", void 0), n([yt()], ao.prototype, "_heading", void 0), n([yt()], ao.prototype, "_labelSelectMaterial", void 0), n([yt()], ao.prototype, "_labelSelectColour", void 0), n([yt()], ao.prototype, "_buttonSave", void 0), n([yt()], ao.prototype, "_changingSlot", void 0), ao = n([vi("anycubic-printercard-multicolorbox_modal_spool")], ao);
+  const lo = {
     keyframeOptions: {
       duration: 250,
       direction: "alternate",
@@ -9245,10 +9282,10 @@
     },
     properties: ["height", "opacity", "scale"]
   };
-  let no = class extends pt {
+  let co = class extends pt {
     constructor() {
       super(...arguments), this.availableSpeedModes = {}, this.isFDM = !1, this.currentSpeedModeKey = 0, this.currentSpeedModeDescr = void 0, this._userEditSpeedMode = !1, this.currentFanSpeed = 0, this._userEditFanSpeed = !1, this.currentAuxFanSpeed = 0, this._userEditAuxFanSpeed = !1, this.currentBoxFanSpeed = 0, this._userEditBoxFanSpeed = !1, this.currentTargetTempNozzle = 0, this.minTargetTempNozzle = 0, this.maxTargetTempNozzle = 0, this._userEditTargetTempNozzle = !1, this.currentTargetTempHotbed = 0, this.minTargetTempHotbed = 0, this.maxTargetTempHotbed = 0, this._userEditTargetTempHotbed = !1, this._isOpen = !1, this._changingSettings = !1, this._setConfirmationMode = t => {
-        this._confirmationType = t.currentTarget.confirmation_type, this._confirmMessage = Vn("card.print_settings.confirm_message", this.language, "action", Vn("common.actions." + this._confirmationType, this.language));
+        this._confirmationType = t.currentTarget.confirmation_type, this._confirmMessage = Kn("card.print_settings.confirm_message", this.language, "action", Kn("common.actions." + this._confirmationType, this.language));
       }, this._handleConfirmApprove = () => {
         switch (this._confirmationType) {
           case Ne.PAUSE:
@@ -9326,7 +9363,7 @@
       null === (t = this.parentElement) || void 0 === t || t.removeEventListener("ac-printset-modal", this._handleModalEvent), super.disconnectedCallback();
     }
     willUpdate(t) {
-      if (super.willUpdate(t), t.has("language") && (this._labelNozzleTemperature = Vn("card.print_settings.label_nozzle_temp", this.language), this._labelHotbedTemperature = Vn("card.print_settings.label_hotbed_temp", this.language), this._labelFanSpeed = Vn("card.print_settings.label_fan_speed", this.language), this._labelAuxFanSpeed = Vn("card.print_settings.label_aux_fan_speed", this.language), this._labelBoxFanSpeed = Vn("card.print_settings.label_box_fan_speed", this.language), this._buttonYes = Vn("common.actions.yes", this.language), this._buttonNo = Vn("common.actions.no", this.language), this._buttonPrintPause = Vn("card.print_settings.print_pause", this.language), this._buttonPrintResume = Vn("card.print_settings.print_resume", this.language), this._buttonPrintCancel = Vn("card.print_settings.print_cancel", this.language), this._buttonSaveSpeedMode = Vn("card.print_settings.save_speed_mode", this.language), this._buttonSaveTargetNozzle = Vn("card.print_settings.save_target_nozzle", this.language), this._buttonSaveTargetHotbed = Vn("card.print_settings.save_target_hotbed", this.language), this._buttonSaveFanSpeed = Vn("card.print_settings.save_fan_speed", this.language), this._buttonSaveAuxFanSpeed = Vn("card.print_settings.save_aux_fan_speed", this.language), this._buttonSaveBoxFanSpeed = Vn("card.print_settings.save_box_fan_speed", this.language)), t.has("hass") || t.has("printerEntities") || t.has("printerEntityIdPart")) {
+      if (super.willUpdate(t), t.has("language") && (this._labelNozzleTemperature = Kn("card.print_settings.label_nozzle_temp", this.language), this._labelHotbedTemperature = Kn("card.print_settings.label_hotbed_temp", this.language), this._labelFanSpeed = Kn("card.print_settings.label_fan_speed", this.language), this._labelAuxFanSpeed = Kn("card.print_settings.label_aux_fan_speed", this.language), this._labelBoxFanSpeed = Kn("card.print_settings.label_box_fan_speed", this.language), this._buttonYes = Kn("common.actions.yes", this.language), this._buttonNo = Kn("common.actions.no", this.language), this._buttonPrintPause = Kn("card.print_settings.print_pause", this.language), this._buttonPrintResume = Kn("card.print_settings.print_resume", this.language), this._buttonPrintCancel = Kn("card.print_settings.print_cancel", this.language), this._buttonSaveSpeedMode = Kn("card.print_settings.save_speed_mode", this.language), this._buttonSaveTargetNozzle = Kn("card.print_settings.save_target_nozzle", this.language), this._buttonSaveTargetHotbed = Kn("card.print_settings.save_target_hotbed", this.language), this._buttonSaveFanSpeed = Kn("card.print_settings.save_fan_speed", this.language), this._buttonSaveAuxFanSpeed = Kn("card.print_settings.save_aux_fan_speed", this.language), this._buttonSaveBoxFanSpeed = Kn("card.print_settings.save_box_fan_speed", this.language)), t.has("hass") || t.has("printerEntities") || t.has("printerEntityIdPart")) {
         if (this.isFDM = (e = this.hass, i = this.printerEntities, r = this.printerEntityIdPart, "Filament" === oi(e, i, r, "current_status").attributes.material_type), this._userEditFanSpeed || (this.currentFanSpeed = Number(oi(this.hass, this.printerEntities, this.printerEntityIdPart, "fan_speed", 0).state)), !this._userEditTargetTempNozzle) {
           const t = oi(this.hass, this.printerEntities, this.printerEntityIdPart, "target_nozzle_temperature", 0, {
             limit_min: 0,
@@ -9363,7 +9400,7 @@
         opacity: 1,
         scale: 1
       })}
-        ${er(Object.assign({}, ro))}
+        ${er(Object.assign({}, lo))}
       >
         <span class="ac-modal-close" @click=${this._closeModal}>&times;</span>
         <div class="ac-modal-card" @click=${this._cardClick}>
@@ -9529,7 +9566,7 @@
                     ${this._buttonSaveBoxFanSpeed}
                   </ha-control-button>
                 </div>
-              ` : Z}
+              ` : X}
         </div>
       </div>
     `;
@@ -9632,7 +9669,7 @@
     }
     static get styles() {
       return u`
-      ${gs}
+      ${vs}
 
       .ac-settings-header {
         font-size: 24px;
@@ -9684,14 +9721,14 @@
     `;
     }
   };
-  n([_t()], no.prototype, "hass", void 0), n([_t()], no.prototype, "language", void 0), n([_t({
+  n([_t()], co.prototype, "hass", void 0), n([_t()], co.prototype, "language", void 0), n([_t({
     attribute: "selected-printer-device"
-  })], no.prototype, "selectedPrinterDevice", void 0), n([_t({
+  })], co.prototype, "selectedPrinterDevice", void 0), n([_t({
     attribute: "printer-entities"
-  })], no.prototype, "printerEntities", void 0), n([_t({
+  })], co.prototype, "printerEntities", void 0), n([_t({
     attribute: "printer-entity-id-part"
-  })], no.prototype, "printerEntityIdPart", void 0), n([yt()], no.prototype, "availableSpeedModes", void 0), n([yt()], no.prototype, "isFDM", void 0), n([yt()], no.prototype, "currentSpeedModeKey", void 0), n([yt()], no.prototype, "currentSpeedModeDescr", void 0), n([yt()], no.prototype, "_userEditSpeedMode", void 0), n([yt()], no.prototype, "currentFanSpeed", void 0), n([yt()], no.prototype, "_userEditFanSpeed", void 0), n([yt()], no.prototype, "currentAuxFanSpeed", void 0), n([yt()], no.prototype, "_userEditAuxFanSpeed", void 0), n([yt()], no.prototype, "currentBoxFanSpeed", void 0), n([yt()], no.prototype, "_userEditBoxFanSpeed", void 0), n([yt()], no.prototype, "currentTargetTempNozzle", void 0), n([yt()], no.prototype, "minTargetTempNozzle", void 0), n([yt()], no.prototype, "maxTargetTempNozzle", void 0), n([yt()], no.prototype, "_userEditTargetTempNozzle", void 0), n([yt()], no.prototype, "currentTargetTempHotbed", void 0), n([yt()], no.prototype, "minTargetTempHotbed", void 0), n([yt()], no.prototype, "maxTargetTempHotbed", void 0), n([yt()], no.prototype, "_userEditTargetTempHotbed", void 0), n([yt()], no.prototype, "_confirmationType", void 0), n([yt()], no.prototype, "_isOpen", void 0), n([yt()], no.prototype, "_confirmMessage", void 0), n([yt()], no.prototype, "_labelNozzleTemperature", void 0), n([yt()], no.prototype, "_labelHotbedTemperature", void 0), n([yt()], no.prototype, "_labelFanSpeed", void 0), n([yt()], no.prototype, "_labelAuxFanSpeed", void 0), n([yt()], no.prototype, "_labelBoxFanSpeed", void 0), n([yt()], no.prototype, "_buttonYes", void 0), n([yt()], no.prototype, "_buttonNo", void 0), n([yt()], no.prototype, "_buttonPrintPause", void 0), n([yt()], no.prototype, "_buttonPrintResume", void 0), n([yt()], no.prototype, "_buttonPrintCancel", void 0), n([yt()], no.prototype, "_buttonSaveSpeedMode", void 0), n([yt()], no.prototype, "_buttonSaveTargetNozzle", void 0), n([yt()], no.prototype, "_buttonSaveTargetHotbed", void 0), n([yt()], no.prototype, "_buttonSaveFanSpeed", void 0), n([yt()], no.prototype, "_buttonSaveAuxFanSpeed", void 0), n([yt()], no.prototype, "_buttonSaveBoxFanSpeed", void 0), n([yt()], no.prototype, "_changingSettings", void 0), no = n([vi("anycubic-printercard-printsettings_modal")], no);
-  const so = {
+  })], co.prototype, "printerEntityIdPart", void 0), n([yt()], co.prototype, "availableSpeedModes", void 0), n([yt()], co.prototype, "isFDM", void 0), n([yt()], co.prototype, "currentSpeedModeKey", void 0), n([yt()], co.prototype, "currentSpeedModeDescr", void 0), n([yt()], co.prototype, "_userEditSpeedMode", void 0), n([yt()], co.prototype, "currentFanSpeed", void 0), n([yt()], co.prototype, "_userEditFanSpeed", void 0), n([yt()], co.prototype, "currentAuxFanSpeed", void 0), n([yt()], co.prototype, "_userEditAuxFanSpeed", void 0), n([yt()], co.prototype, "currentBoxFanSpeed", void 0), n([yt()], co.prototype, "_userEditBoxFanSpeed", void 0), n([yt()], co.prototype, "currentTargetTempNozzle", void 0), n([yt()], co.prototype, "minTargetTempNozzle", void 0), n([yt()], co.prototype, "maxTargetTempNozzle", void 0), n([yt()], co.prototype, "_userEditTargetTempNozzle", void 0), n([yt()], co.prototype, "currentTargetTempHotbed", void 0), n([yt()], co.prototype, "minTargetTempHotbed", void 0), n([yt()], co.prototype, "maxTargetTempHotbed", void 0), n([yt()], co.prototype, "_userEditTargetTempHotbed", void 0), n([yt()], co.prototype, "_confirmationType", void 0), n([yt()], co.prototype, "_isOpen", void 0), n([yt()], co.prototype, "_confirmMessage", void 0), n([yt()], co.prototype, "_labelNozzleTemperature", void 0), n([yt()], co.prototype, "_labelHotbedTemperature", void 0), n([yt()], co.prototype, "_labelFanSpeed", void 0), n([yt()], co.prototype, "_labelAuxFanSpeed", void 0), n([yt()], co.prototype, "_labelBoxFanSpeed", void 0), n([yt()], co.prototype, "_buttonYes", void 0), n([yt()], co.prototype, "_buttonNo", void 0), n([yt()], co.prototype, "_buttonPrintPause", void 0), n([yt()], co.prototype, "_buttonPrintResume", void 0), n([yt()], co.prototype, "_buttonPrintCancel", void 0), n([yt()], co.prototype, "_buttonSaveSpeedMode", void 0), n([yt()], co.prototype, "_buttonSaveTargetNozzle", void 0), n([yt()], co.prototype, "_buttonSaveTargetHotbed", void 0), n([yt()], co.prototype, "_buttonSaveFanSpeed", void 0), n([yt()], co.prototype, "_buttonSaveAuxFanSpeed", void 0), n([yt()], co.prototype, "_buttonSaveBoxFanSpeed", void 0), n([yt()], co.prototype, "_changingSettings", void 0), co = n([vi("anycubic-printercard-printsettings_modal")], co);
+  const ho = {
       keyframeOptions: {
         duration: 250,
         direction: "normal",
@@ -9699,10 +9736,10 @@
       },
       properties: ["height", "opacity", "scale"]
     },
-    oo = gi(),
-    ao = ["textured_pei_plate", "smooth_transfer_plate", "low_temperature_plate"],
-    lo = ["brass", "hardened_steel"],
-    co = {
+    uo = gi(),
+    po = ["textured_pei_plate", "smooth_transfer_plate", "low_temperature_plate"],
+    go = ["brass", "hardened_steel"],
+    mo = {
       steel_04: ["hardened_steel", .4],
       steel_06: ["hardened_steel", .6],
       steel_08: ["hardened_steel", .8],
@@ -9712,9 +9749,9 @@
       brass_06: ["brass", .6],
       brass_08: ["brass", .8]
     };
-  let ho = class extends pt {
+  let bo = class extends pt {
     constructor() {
-      super(...arguments), this._hardwareDraft = "", this._hardwareSaving = !1, this._hardwareError = !1, this.monitoredStats = oo, this.round = !0, this.temperatureUnit = Me.C, this._showVideo = !1, this.cameraEntityState = void 0, this.isHidden = !1, this.isPrinting = !1, this.hiddenOverride = !1, this.hasColorbox = !1, this.hasSecondaryColorbox = !1, this.hasMaterialRack = !1, this.lightIsOn = !1, this.statusColor = "#ffc107", this.progressPercent = 0, this._togglingLight = !1, this._togglingPower = !1, this._hardwareText = t => Vn(`card.hardware.${t}`, this.language), this._openHardwareSelect = async t => {
+      super(...arguments), this._hardwareDraft = "", this._hardwareSaving = !1, this._hardwareError = !1, this.monitoredStats = uo, this.round = !0, this.temperatureUnit = Me.C, this._showVideo = !1, this.cameraEntityState = void 0, this.isHidden = !1, this.isPrinting = !1, this.hiddenOverride = !1, this.hasColorbox = !1, this.hasSecondaryColorbox = !1, this.hasMaterialRack = !1, this.lightIsOn = !1, this.statusColor = "#ffc107", this.progressPercent = 0, this._togglingLight = !1, this._togglingPower = !1, this._hardwareText = t => Kn(`card.hardware.${t}`, this.language), this._openHardwareSelect = async t => {
         const e = t.currentTarget.dataset.kind;
         if ("nozzle" !== e && "build_plate" !== e) return;
         const i = this._hardwareSelect(e);
@@ -9784,16 +9821,16 @@
     }
     willUpdate(t) {
       var e, i;
-      if (super.willUpdate(t), t.has("language") && (this._buttonPrintSettings = Vn("card.buttons.print_settings", this.language)), t.has("monitoredStats") && (this.monitoredStats = bi(this.monitoredStats, oo)), (t.has("hass") || t.has("selectedPrinterID")) && (this.printerEntities = Je(this.hass, this.selectedPrinterID), this.printerEntityIdPart = ii(this.printerEntities)), t.has("hass") || t.has("alwaysShow") || t.has("hiddenOverride") || t.has("selectedPrinterID")) {
-        this.progressPercent = this._percentComplete(), this.hasColorbox = "active" === oi(this.hass, this.printerEntities, this.printerEntityIdPart, "ace_spools", "inactive").state, this.hasMaterialRack = "active" === oi(this.hass, this.printerEntities, this.printerEntityIdPart, "material_rack_spools", "inactive").state, this.hasSecondaryColorbox = "active" === oi(this.hass, this.printerEntities, this.printerEntityIdPart, "secondary_multi_color_box_spools", "inactive").state, this.cameraEntityId && (this.cameraEntityState = Xe(this.hass, {
+      if (super.willUpdate(t), t.has("language") && (this._buttonPrintSettings = Kn("card.buttons.print_settings", this.language)), t.has("monitoredStats") && (this.monitoredStats = bi(this.monitoredStats, uo)), (t.has("hass") || t.has("selectedPrinterID")) && (this.printerEntities = Je(this.hass, this.selectedPrinterID), this.printerEntityIdPart = ii(this.printerEntities)), t.has("hass") || t.has("alwaysShow") || t.has("hiddenOverride") || t.has("selectedPrinterID")) {
+        this.progressPercent = this._percentComplete(), this.hasColorbox = "active" === oi(this.hass, this.printerEntities, this.printerEntityIdPart, "ace_spools", "inactive").state, this.hasMaterialRack = "active" === oi(this.hass, this.printerEntities, this.printerEntityIdPart, "material_rack_spools", "inactive").state, this.hasSecondaryColorbox = "active" === oi(this.hass, this.printerEntities, this.printerEntityIdPart, "secondary_multi_color_box_spools", "inactive").state, this.cameraEntityId && (this.cameraEntityState = Ze(this.hass, {
           entity_id: this.cameraEntityId
-        })), this.lightIsOn = Ze(this.hass, {
+        })), this.lightIsOn = Xe(this.hass, {
           entity_id: null !== (e = this.lightEntityId) && void 0 !== e ? e : ""
         }, !0, !1);
         const t = oi(this.hass, this.printerEntities, this.printerEntityIdPart, "job_state", "unknown").state.toLowerCase();
         this.isPrinting = li(t), this.isHidden = !this.alwaysShow && !this.hiddenOverride && !this.isPrinting, this.statusColor = function (t) {
           return "preheating" === t ? "#ffc107" : li(t) ? "#4caf50" : "unknown" === t ? "#f44336" : "operational" === t || "finished" === t ? "#00bcd4" : "#f44336";
-        }(t), this.lightIsOn = Ze(this.hass, {
+        }(t), this.lightIsOn = Xe(this.hass, {
           entity_id: null !== (i = this.lightEntityId) && void 0 !== i ? i : ""
         }, !0, !1);
       }
@@ -9850,11 +9887,11 @@
         r = {
           "background-color": this.statusColor
         },
-        n = null === (t = Xe(this.hass, this.powerEntityId ? {
+        n = null === (t = Ze(this.hass, this.powerEntityId ? {
           entity_id: this.powerEntityId
         } : void 0)) || void 0 === t ? void 0 : t.state,
         s = "on" === n || "off" === n || "unavailable" === n ? n : "unknown",
-        o = this.powerEntityId ? Vn(`card.power.${s}`, this.language) : "";
+        o = this.powerEntityId ? Kn(`card.power.${s}`, this.language) : "";
       return K`
       <div class="ac-printer-card-header ${$i(i)}">
         ${this.powerEntityId ? K`
@@ -9871,7 +9908,7 @@
                   aria-hidden="true"
                 ></ha-svg-icon>
               </button>
-            ` : Z}
+            ` : X}
 
         <button
           class="ac-printer-card-button-name"
@@ -9895,7 +9932,7 @@
                   .path=${this.lightIsOn ? "M12,6A6,6 0 0,1 18,12C18,14.22 16.79,16.16 15,17.2V19A1,1 0 0,1 14,20H10A1,1 0 0,1 9,19V17.2C7.21,16.16 6,14.22 6,12A6,6 0 0,1 12,6M14,21V22A1,1 0 0,1 13,23H11A1,1 0 0,1 10,22V21H14M20,11H23V13H20V11M1,11H4V13H1V11M13,1V4H11V1H13M4.92,3.5L7.05,5.64L5.63,7.05L3.5,4.93L4.92,3.5M16.95,5.63L19.07,3.5L20.5,4.93L18.37,7.05L16.95,5.63Z" : "M12,2C9.76,2 7.78,3.05 6.5,4.68L16.31,14.5C17.94,13.21 19,11.24 19,9A7,7 0 0,0 12,2M3.28,4L2,5.27L5.04,8.3C5,8.53 5,8.76 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H14.73L18.73,22L20,20.72L3.28,4M9,20V21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9Z"}
                 ></ha-svg-icon>
               </button>
-            ` : Z}
+            ` : X}
       </div>
     `;
     }
@@ -9918,7 +9955,7 @@
       <div
         class="ac-printer-card-infocontainer ${$i(t)}"
         style=${Bi(e)}
-        ${er(Object.assign({}, so))}
+        ${er(Object.assign({}, ho))}
       >
         <div
           class="ac-printer-card-info-animcontainer ${$i(t)}"
@@ -9933,7 +9970,7 @@
           ></anycubic-printercard-printer_view>
           ${this.vertical ? K`<p class="ac-printer-card-info-vertprog">
                 ${this.round ? Math.round(this.progressPercent) : this.progressPercent}%
-              </p>` : Z}
+              </p>` : X}
         </div>
         <div
           class="ac-printer-card-info-statscontainer ${$i(t)}"
@@ -9953,7 +9990,7 @@
           ></anycubic-printercard-stats-component>
         </div>
       </div>
-      ${this.isHidden ? Z : this._renderHardwareSettings()}
+      ${this.isHidden ? X : this._renderHardwareSettings()}
       ${this._renderPrintSettingsContainer()}
       ${this._renderMaterialRackContainer()}
       ${this._renderMultiColorBoxContainer()}
@@ -9972,17 +10009,17 @@
         l = Number.isFinite(a) && a > 0 ? `${new Intl.NumberFormat(this.language, {
           maximumFractionDigits: 2
         }).format(a)} ${null !== (t = o.attributes.unit_of_measurement) && void 0 !== t ? t : "mm"}` : "",
-        c = [r(s) ? i(lo.includes(s) ? s : "unmapped") : "", l].filter(Boolean).join(" · "),
-        h = r(n) ? i(ao.includes(n) ? n : "unmapped") : "";
+        c = [r(s) ? i(go.includes(s) ? s : "unmapped") : "", l].filter(Boolean).join(" · "),
+        h = r(n) ? i(po.includes(n) ? n : "unmapped") : "";
       return h || c ? K`
           <div class="ac-printer-card-hardware">
-            ${this._renderHardwareItem("build_plate", h, n, ao)}
-            ${this._renderHardwareItem("nozzle", c, s, lo)}
+            ${this._renderHardwareItem("build_plate", h, n, po)}
+            ${this._renderHardwareItem("nozzle", c, s, go)}
           </div>
-        ` : Z;
+        ` : X;
     }
     _renderHardwareItem(t, e, i, r) {
-      if (!e) return Z;
+      if (!e) return X;
       const n = `${this._hardwareText(t)} · ${e}`,
         s = K`<span class="ac-hardware-fallback">${e}</span>`;
       return this._hardwareSelect(t) ? K`<button
@@ -10000,12 +10037,12 @@
         </div>`;
     }
     _hardwareSelect(t) {
-      const e = Xe(this.hass, ei(this.printerEntities, this.printerEntityIdPart, "select", `${t}_selection`));
+      const e = Ze(this.hass, ei(this.printerEntities, this.printerEntityIdPart, "select", `${t}_selection`));
       return e && this._hardwareOptions(t, e).includes(e.state) ? e : void 0;
     }
     _hardwareOptions(t, e) {
       const i = null == e ? void 0 : e.attributes.options,
-        r = "nozzle" === t ? Object.keys(co) : ao;
+        r = "nozzle" === t ? Object.keys(mo) : po;
       return Array.isArray(i) ? r.filter(t => i.includes(t)) : [];
     }
     _renderHardwareDialog() {
@@ -10016,7 +10053,7 @@
         n = !!r && r.entity_id === (null == e ? void 0 : e.entityId),
         s = this._hardwareOptions(i, r),
         o = s.map(t => {
-          const [e, r] = "nozzle" === i ? co[t] : [t],
+          const [e, r] = "nozzle" === i ? mo[t] : [t],
             n = void 0 === r ? "" : `${new Intl.NumberFormat(this.language).format(r)} mm`;
           return K`
         <label>
@@ -10026,9 +10063,9 @@
             .value=${t}
             .checked=${this._hardwareDraft === t}
           />
-          ${this._renderHardwareImage(e, "nozzle" === i ? lo : ao)}
+          ${this._renderHardwareImage(e, "nozzle" === i ? go : po)}
           <span>
-            ${n ? K`<strong>${n}</strong>` : Z}
+            ${n ? K`<strong>${n}</strong>` : X}
             ${this._hardwareText(e)}
           </span>
         </label>
@@ -10062,14 +10099,14 @@
           </div>
           ${!n || this._hardwareError ? K`<p role="alert" class="ac-hardware-dialog-error">
                 ${this._hardwareText(n ? `${i}_error` : "unavailable")}
-              </p>` : Z}
+              </p>` : X}
           <div class="ac-hardware-dialog-actions">
             <button
               type="button"
               ?disabled=${this._hardwareSaving}
               @click=${this._closeHardwareDialog}
             >
-              ${Vn("common.actions.cancel", this.language)}
+              ${Kn("common.actions.cancel", this.language)}
             </button>
             <button
               type="submit"
@@ -10084,7 +10121,7 @@
     }
     _renderHardwareImage(t, e, i = "") {
       const r = "string" == typeof this.hardwareImagePath ? this.hardwareImagePath.replace(/\/$/, "") : "";
-      if (!e.includes(t)) return Z;
+      if (!e.includes(t)) return X;
       const n = `/anycubic-cloud-hardware/${t}.png`,
         s = (/^\/local(?:\/[a-z0-9_-]+)+$/i.test(r) ? `${r}/${t}.png` : "") || n;
       return K`${Ii(s, K`<img
@@ -10111,7 +10148,7 @@
           <div
             class="ac-printer-card-infocontainer ${$i(t)}"
             style=${Bi(e)}
-            ${er(Object.assign({}, so))}
+            ${er(Object.assign({}, ho))}
           >
             <div
               class="ac-printer-card-settingssection ${$i(t)}"
@@ -10125,7 +10162,7 @@
               </button>
             </div>
           </div>
-        ` : Z;
+        ` : X;
     }
     _renderMaterialRackContainer() {
       const t = {
@@ -10140,7 +10177,7 @@
           <div
             class="ac-printer-card-infocontainer ${$i(t)}"
             style=${Bi(e)}
-            ${er(Object.assign({}, so))}
+            ${er(Object.assign({}, ho))}
           >
             <div class="ac-printer-card-mcbsection ${$i(t)}">
               <anycubic-printercard-multicolorbox_view
@@ -10154,7 +10191,7 @@
               ></anycubic-printercard-multicolorbox_view>
             </div>
           </div>
-        ` : Z;
+        ` : X;
     }
     _renderMultiColorBoxContainer() {
       const t = {
@@ -10169,7 +10206,7 @@
           <div
             class="ac-printer-card-infocontainer ${$i(t)}"
             style=${Bi(e)}
-            ${er(Object.assign({}, so))}
+            ${er(Object.assign({}, ho))}
           >
             <div class="ac-printer-card-mcbsection ${$i(t)}">
               <anycubic-printercard-multicolorbox_view
@@ -10181,7 +10218,7 @@
               ></anycubic-printercard-multicolorbox_view>
             </div>
           </div>
-        ` : Z;
+        ` : X;
     }
     _renderSecondaryMultiColorBoxContainer() {
       const t = {
@@ -10196,7 +10233,7 @@
           <div
             class="ac-printer-card-infocontainer ${$i(t)}"
             style=${Bi(e)}
-            ${er(Object.assign({}, so))}
+            ${er(Object.assign({}, ho))}
           >
             <div class="ac-printer-card-mcbsection ${$i(t)}">
               <anycubic-printercard-multicolorbox_view
@@ -10208,7 +10245,7 @@
               ></anycubic-printercard-multicolorbox_view>
             </div>
           </div>
-        ` : Z;
+        ` : X;
     }
     _percentComplete() {
       return Number(oi(this.hass, this.printerEntities, this.printerEntityIdPart, "job_progress", -1).state);
@@ -10614,44 +10651,44 @@
     `;
     }
   };
-  n([ft(".ac-printer-card")], ho.prototype, "_printerCardContainer", void 0), n([ft(".ac-hardware-dialog")], ho.prototype, "_hardwareDialog", void 0), n([yt()], ho.prototype, "_hardwareDraft", void 0), n([yt()], ho.prototype, "_hardwareTarget", void 0), n([yt()], ho.prototype, "_hardwareSaving", void 0), n([yt()], ho.prototype, "_hardwareError", void 0), n([_t()], ho.prototype, "hass", void 0), n([_t()], ho.prototype, "language", void 0), n([_t({
+  n([ft(".ac-printer-card")], bo.prototype, "_printerCardContainer", void 0), n([ft(".ac-hardware-dialog")], bo.prototype, "_hardwareDialog", void 0), n([yt()], bo.prototype, "_hardwareDraft", void 0), n([yt()], bo.prototype, "_hardwareTarget", void 0), n([yt()], bo.prototype, "_hardwareSaving", void 0), n([yt()], bo.prototype, "_hardwareError", void 0), n([_t()], bo.prototype, "hass", void 0), n([_t()], bo.prototype, "language", void 0), n([_t({
     attribute: "monitored-stats"
-  })], ho.prototype, "monitoredStats", void 0), n([_t({
+  })], bo.prototype, "monitoredStats", void 0), n([_t({
     attribute: !1
-  })], ho.prototype, "hardwareImagePath", void 0), n([_t({
+  })], bo.prototype, "hardwareImagePath", void 0), n([_t({
     attribute: "selected-printer-id"
-  })], ho.prototype, "selectedPrinterID", void 0), n([_t({
+  })], bo.prototype, "selectedPrinterID", void 0), n([_t({
     attribute: "selected-printer-device"
-  })], ho.prototype, "selectedPrinterDevice", void 0), n([_t({
+  })], bo.prototype, "selectedPrinterDevice", void 0), n([_t({
     type: Boolean
-  })], ho.prototype, "round", void 0), n([_t({
+  })], bo.prototype, "round", void 0), n([_t({
     type: Boolean
-  })], ho.prototype, "use_24hr", void 0), n([_t({
+  })], bo.prototype, "use_24hr", void 0), n([_t({
     attribute: "show-settings-button",
     type: Boolean
-  })], ho.prototype, "showSettingsButton", void 0), n([_t({
+  })], bo.prototype, "showSettingsButton", void 0), n([_t({
     attribute: "always-show",
     type: Boolean
-  })], ho.prototype, "alwaysShow", void 0), n([_t({
+  })], bo.prototype, "alwaysShow", void 0), n([_t({
     attribute: "temperature-unit",
     type: String
-  })], ho.prototype, "temperatureUnit", void 0), n([_t({
+  })], bo.prototype, "temperatureUnit", void 0), n([_t({
     attribute: "light-entity-id",
     type: String
-  })], ho.prototype, "lightEntityId", void 0), n([_t({
+  })], bo.prototype, "lightEntityId", void 0), n([_t({
     attribute: "power-entity-id",
     type: String
-  })], ho.prototype, "powerEntityId", void 0), n([_t({
+  })], bo.prototype, "powerEntityId", void 0), n([_t({
     attribute: "camera-entity-id",
     type: String
-  })], ho.prototype, "cameraEntityId", void 0), n([_t({
+  })], bo.prototype, "cameraEntityId", void 0), n([_t({
     type: Boolean
-  })], ho.prototype, "vertical", void 0), n([_t({
+  })], bo.prototype, "vertical", void 0), n([_t({
     attribute: "scale-factor"
-  })], ho.prototype, "scaleFactor", void 0), n([_t({
+  })], bo.prototype, "scaleFactor", void 0), n([_t({
     attribute: "slot-colors"
-  })], ho.prototype, "slotColors", void 0), n([yt()], ho.prototype, "_showVideo", void 0), n([yt()], ho.prototype, "cameraEntityState", void 0), n([yt()], ho.prototype, "isHidden", void 0), n([yt()], ho.prototype, "isPrinting", void 0), n([yt()], ho.prototype, "hiddenOverride", void 0), n([yt()], ho.prototype, "hasColorbox", void 0), n([yt()], ho.prototype, "hasSecondaryColorbox", void 0), n([yt()], ho.prototype, "hasMaterialRack", void 0), n([yt()], ho.prototype, "lightIsOn", void 0), n([yt()], ho.prototype, "statusColor", void 0), n([yt()], ho.prototype, "printerEntities", void 0), n([yt()], ho.prototype, "printerEntityIdPart", void 0), n([yt()], ho.prototype, "progressPercent", void 0), n([yt()], ho.prototype, "_buttonPrintSettings", void 0), n([yt()], ho.prototype, "_togglingLight", void 0), n([yt()], ho.prototype, "_togglingPower", void 0), ho = n([vi("anycubic-printercard-card")], ho);
-  let uo = class extends pt {
+  })], bo.prototype, "slotColors", void 0), n([yt()], bo.prototype, "_showVideo", void 0), n([yt()], bo.prototype, "cameraEntityState", void 0), n([yt()], bo.prototype, "isHidden", void 0), n([yt()], bo.prototype, "isPrinting", void 0), n([yt()], bo.prototype, "hiddenOverride", void 0), n([yt()], bo.prototype, "hasColorbox", void 0), n([yt()], bo.prototype, "hasSecondaryColorbox", void 0), n([yt()], bo.prototype, "hasMaterialRack", void 0), n([yt()], bo.prototype, "lightIsOn", void 0), n([yt()], bo.prototype, "statusColor", void 0), n([yt()], bo.prototype, "printerEntities", void 0), n([yt()], bo.prototype, "printerEntityIdPart", void 0), n([yt()], bo.prototype, "progressPercent", void 0), n([yt()], bo.prototype, "_buttonPrintSettings", void 0), n([yt()], bo.prototype, "_togglingLight", void 0), n([yt()], bo.prototype, "_togglingPower", void 0), bo = n([vi("anycubic-printercard-card")], bo);
+  let _o = class extends pt {
     constructor() {
       super(...arguments), this._toggle_item = () => {
         this.toggle(this.item);
@@ -10671,7 +10708,7 @@
       };
       return K`
       <button class="ac-ui-msr-select" @click=${this._toggle_item}>
-        ${this._isActive ? K`<ha-svg-icon .path=${"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"}></ha-svg-icon>` : Z}
+        ${this._isActive ? K`<ha-svg-icon .path=${"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"}></ha-svg-icon>` : X}
       </button>
       <p class="ac-ui-msr-itemtext ${$i(t)}">
         ${this.item}
@@ -10746,12 +10783,12 @@
     `;
     }
   };
-  n([_t()], uo.prototype, "item", void 0), n([_t({
+  n([_t()], _o.prototype, "item", void 0), n([_t({
     attribute: "selected-items"
-  })], uo.prototype, "selectedItems", void 0), n([_t({
+  })], _o.prototype, "selectedItems", void 0), n([_t({
     attribute: "unused-items"
-  })], uo.prototype, "unusedItems", void 0), n([_t()], uo.prototype, "reorder", void 0), n([_t()], uo.prototype, "toggle", void 0), n([yt()], uo.prototype, "_isActive", void 0), uo = n([vi("anycubic-ui-multi-select-reorder-item")], uo);
-  let po = class extends pt {
+  })], _o.prototype, "unusedItems", void 0), n([_t()], _o.prototype, "reorder", void 0), n([_t()], _o.prototype, "toggle", void 0), n([yt()], _o.prototype, "_isActive", void 0), _o = n([vi("anycubic-ui-multi-select-reorder-item")], _o);
+  let yo = class extends pt {
     constructor() {
       super(...arguments), this._reorder = (t, e) => {
         const i = this._selectedItems.indexOf(t),
@@ -10782,7 +10819,7 @@
       };
       return this._allOptions ? K`
           <div style=${Bi(t)}>
-            ${Wn(this._allOptions, (t, e) => K`
+            ${Qn(this._allOptions, (t, e) => K`
                 <anycubic-ui-multi-select-reorder-item
                   .item=${t}
                   .selectedItems=${this._selectedItems}
@@ -10792,7 +10829,7 @@
                 ></anycubic-ui-multi-select-reorder-item>
               `)}
           </div>
-        ` : Z;
+        ` : X;
     }
     _setSelectedItems(t) {
       this._selectedItems = t, this.onChange(this._selectedItems);
@@ -10811,13 +10848,13 @@
   };
   n([_t({
     attribute: "available-options"
-  })], po.prototype, "availableOptions", void 0), n([_t({
+  })], yo.prototype, "availableOptions", void 0), n([_t({
     attribute: "initial-items"
-  })], po.prototype, "initialItems", void 0), n([_t({
+  })], yo.prototype, "initialItems", void 0), n([_t({
     attribute: "on-change"
-  })], po.prototype, "onChange", void 0), n([yt()], po.prototype, "_allOptions", void 0), n([yt()], po.prototype, "_selectedItems", void 0), n([yt()], po.prototype, "_unusedItems", void 0), po = n([vi("anycubic-ui-multi-select-reorder")], po);
-  const go = mi();
-  let mo = class extends pt {
+  })], yo.prototype, "onChange", void 0), n([yt()], yo.prototype, "_allOptions", void 0), n([yt()], yo.prototype, "_selectedItems", void 0), n([yt()], yo.prototype, "_unusedItems", void 0), yo = n([vi("anycubic-ui-multi-select-reorder")], yo);
+  const vo = mi();
+  let fo = class extends pt {
     constructor() {
       super(...arguments), this.configPage = "main", this.availableStats = {}, this.formSchemaMain = [], this.formSchemaColours = [], this.hasColorbox = !1, this.isLCD = !1, this._handlePageSelected = t => {
         const e = t.detail.item.getAttribute("page-name");
@@ -10858,7 +10895,7 @@
     }
     willUpdate(t) {
       var e, i, r;
-      super.willUpdate(t), t.has("language") && (this._tabMain = Vn("card.configure.tabs.main", this.language), this._tabStats = Vn("card.configure.tabs.stats", this.language), this._tabColours = Vn("card.configure.tabs.colours", this.language), this._labelPrinter_id = Vn("card.configure.labels.printer_id", this.language), this._labelVertical = Vn("card.configure.labels.vertical", this.language), this._labelRound = Vn("card.configure.labels.round", this.language), this._labelUse_24hr = Vn("card.configure.labels.use_24hr", this.language), this._labelShowSettingsButton = Vn("card.configure.labels.show_settings_button", this.language), this._labelAlwaysShow = Vn("card.configure.labels.always_show", this.language), this._labelTemperatureUnit = Vn("card.configure.labels.temperature_unit", this.language), this._labelLightEntityId = Vn("card.configure.labels.light_entity_id", this.language), this._labelPowerEntityId = Vn("card.configure.labels.power_entity_id", this.language), this._labelCameraEntityId = Vn("card.configure.labels.camera_entity_id", this.language), this._labelScaleFactor = Vn("card.configure.labels.scale_factor", this.language), this._labelSlotColors = Vn("card.configure.labels.slot_colors", this.language)), (t.has("hass") || t.has("cardConfig")) && (this.printerEntities = Je(this.hass, this.cardConfig.printer_id), this.printerEntityIdPart = ii(this.printerEntities), this.isLCD = (e = this.hass, i = this.printerEntities, r = this.printerEntityIdPart, "Resin" === oi(e, i, r, "current_status").attributes.material_type), this.hasColorbox = "active" === oi(this.hass, this.printerEntities, this.printerEntityIdPart, "ace_spools", "inactive").state, this.availableStats = Object.assign(Object.assign({}, Ie), He), this.isLCD ? this.availableStats = Object.assign(Object.assign({}, this.availableStats), Be) : this.availableStats = Object.assign(Object.assign({}, this.availableStats), De), this.hasColorbox && (this.availableStats = Object.assign(Object.assign({}, this.availableStats), Fe))), (t.has("printers") || t.has("language")) && (this.formSchemaMain = this._computeSchemaMain(), this.formSchemaColours = this._computeSchemaColours());
+      super.willUpdate(t), t.has("language") && (this._tabMain = Kn("card.configure.tabs.main", this.language), this._tabStats = Kn("card.configure.tabs.stats", this.language), this._tabColours = Kn("card.configure.tabs.colours", this.language), this._labelPrinter_id = Kn("card.configure.labels.printer_id", this.language), this._labelVertical = Kn("card.configure.labels.vertical", this.language), this._labelRound = Kn("card.configure.labels.round", this.language), this._labelUse_24hr = Kn("card.configure.labels.use_24hr", this.language), this._labelShowSettingsButton = Kn("card.configure.labels.show_settings_button", this.language), this._labelAlwaysShow = Kn("card.configure.labels.always_show", this.language), this._labelTemperatureUnit = Kn("card.configure.labels.temperature_unit", this.language), this._labelLightEntityId = Kn("card.configure.labels.light_entity_id", this.language), this._labelPowerEntityId = Kn("card.configure.labels.power_entity_id", this.language), this._labelCameraEntityId = Kn("card.configure.labels.camera_entity_id", this.language), this._labelScaleFactor = Kn("card.configure.labels.scale_factor", this.language), this._labelSlotColors = Kn("card.configure.labels.slot_colors", this.language)), (t.has("hass") || t.has("cardConfig")) && (this.printerEntities = Je(this.hass, this.cardConfig.printer_id), this.printerEntityIdPart = ii(this.printerEntities), this.isLCD = (e = this.hass, i = this.printerEntities, r = this.printerEntityIdPart, "Resin" === oi(e, i, r, "current_status").attributes.material_type), this.hasColorbox = "active" === oi(this.hass, this.printerEntities, this.printerEntityIdPart, "ace_spools", "inactive").state, this.availableStats = Object.assign(Object.assign({}, Ie), He), this.isLCD ? this.availableStats = Object.assign(Object.assign({}, this.availableStats), Be) : this.availableStats = Object.assign(Object.assign({}, this.availableStats), De), this.hasColorbox && (this.availableStats = Object.assign(Object.assign({}, this.availableStats), Fe))), (t.has("printers") || t.has("language")) && (this.formSchemaMain = this._computeSchemaMain(), this.formSchemaColours = this._computeSchemaColours());
     }
     render() {
       return K`
@@ -10879,7 +10916,7 @@
               @value-changed=${this._formValueChanged}
             ></ha-form>
           </div>
-        ` : Z;
+        ` : X;
     }
     _renderConfStats() {
       return "stats" === this.configPage ? K`
@@ -10891,7 +10928,7 @@
               .onChange=${this._selectedStatsChanged}
             ></anycubic-ui-multi-select-reorder>
           </div>
-        ` : Z;
+        ` : X;
     }
     _renderConfColours() {
       return "colours" === this.configPage ? K`
@@ -10904,7 +10941,7 @@
               @value-changed=${this._formValueChanged}
             ></ha-form>
           </div>
-        ` : Z;
+        ` : X;
     }
     _renderMenu() {
       return K`
@@ -10919,13 +10956,13 @@
           <paper-tab page-name="stats">${this._tabStats}</paper-tab>
           ${this.hasColorbox ? K`<paper-tab page-name="colours">
                 ${this._tabColours}
-              </paper-tab>` : Z}
+              </paper-tab>` : X}
         </ha-tabs>
       </div>
     `;
     }
     _configChanged(t) {
-      const e = Object.keys(t).filter(e => t[e] !== go[e]).reduce((e, i) => (e[i] = t[i], e), {});
+      const e = Object.keys(t).filter(e => t[e] !== vo[e]).reduce((e, i) => (e[i] = t[i], e), {});
       ke(this, "config-changed", {
         config: e
       });
@@ -11064,10 +11101,10 @@
     `;
     }
   };
-  n([_t()], mo.prototype, "hass", void 0), n([_t()], mo.prototype, "language", void 0), n([_t({
+  n([_t()], fo.prototype, "hass", void 0), n([_t()], fo.prototype, "language", void 0), n([_t({
     attribute: "card-config"
-  })], mo.prototype, "cardConfig", void 0), n([_t()], mo.prototype, "printers", void 0), n([yt()], mo.prototype, "configPage", void 0), n([yt()], mo.prototype, "availableStats", void 0), n([yt()], mo.prototype, "formSchemaMain", void 0), n([yt()], mo.prototype, "formSchemaColours", void 0), n([yt()], mo.prototype, "printerEntities", void 0), n([yt()], mo.prototype, "printerEntityIdPart", void 0), n([yt()], mo.prototype, "hasColorbox", void 0), n([yt()], mo.prototype, "isLCD", void 0), n([yt()], mo.prototype, "_tabMain", void 0), n([yt()], mo.prototype, "_tabStats", void 0), n([yt()], mo.prototype, "_tabColours", void 0), n([yt()], mo.prototype, "_labelPrinter_id", void 0), n([yt()], mo.prototype, "_labelVertical", void 0), n([yt()], mo.prototype, "_labelRound", void 0), n([yt()], mo.prototype, "_labelUse_24hr", void 0), n([yt()], mo.prototype, "_labelShowSettingsButton", void 0), n([yt()], mo.prototype, "_labelAlwaysShow", void 0), n([yt()], mo.prototype, "_labelTemperatureUnit", void 0), n([yt()], mo.prototype, "_labelLightEntityId", void 0), n([yt()], mo.prototype, "_labelPowerEntityId", void 0), n([yt()], mo.prototype, "_labelCameraEntityId", void 0), n([yt()], mo.prototype, "_labelScaleFactor", void 0), n([yt()], mo.prototype, "_labelSlotColors", void 0), mo = n([vi("anycubic-printercard-configure")], mo), window.console.info("%c ANYCUBIC-CARD %c v0.5.6 ", "color: orange; font-weight: bold; background: black", "color: white; font-weight: bold; background: dimgray");
-  const bo = mi();
+  })], fo.prototype, "cardConfig", void 0), n([_t()], fo.prototype, "printers", void 0), n([yt()], fo.prototype, "configPage", void 0), n([yt()], fo.prototype, "availableStats", void 0), n([yt()], fo.prototype, "formSchemaMain", void 0), n([yt()], fo.prototype, "formSchemaColours", void 0), n([yt()], fo.prototype, "printerEntities", void 0), n([yt()], fo.prototype, "printerEntityIdPart", void 0), n([yt()], fo.prototype, "hasColorbox", void 0), n([yt()], fo.prototype, "isLCD", void 0), n([yt()], fo.prototype, "_tabMain", void 0), n([yt()], fo.prototype, "_tabStats", void 0), n([yt()], fo.prototype, "_tabColours", void 0), n([yt()], fo.prototype, "_labelPrinter_id", void 0), n([yt()], fo.prototype, "_labelVertical", void 0), n([yt()], fo.prototype, "_labelRound", void 0), n([yt()], fo.prototype, "_labelUse_24hr", void 0), n([yt()], fo.prototype, "_labelShowSettingsButton", void 0), n([yt()], fo.prototype, "_labelAlwaysShow", void 0), n([yt()], fo.prototype, "_labelTemperatureUnit", void 0), n([yt()], fo.prototype, "_labelLightEntityId", void 0), n([yt()], fo.prototype, "_labelPowerEntityId", void 0), n([yt()], fo.prototype, "_labelCameraEntityId", void 0), n([yt()], fo.prototype, "_labelScaleFactor", void 0), n([yt()], fo.prototype, "_labelSlotColors", void 0), fo = n([vi("anycubic-printercard-configure")], fo), window.console.info("%c ANYCUBIC-CARD %c v0.5.6 ", "color: orange; font-weight: bold; background: black", "color: white; font-weight: bold; background: dimgray");
+  const wo = mi();
   t.AnycubicPrintercardEditor = class extends pt {
     constructor() {
       super(...arguments), this.config = {};
@@ -11076,7 +11113,7 @@
       this.printers = Qe(this.hass);
     }
     willUpdate(t) {
-      super.willUpdate(t), t.has("hass") && this.hass.language !== this.language && (this.language = this.hass.language), t.has("config") && (this.config.vertical = bi(this.config.vertical, bo.vertical), this.config.round = bi(this.config.round, bo.round), this.config.use_24hr = bi(this.config.use_24hr, bo.use_24hr), this.config.alwaysShow = bi(this.config.alwaysShow, bo.alwaysShow), this.config.showSettingsButton = bi(this.config.showSettingsButton, bo.showSettingsButton), this.config.temperatureUnit = bi(this.config.temperatureUnit, bo.temperatureUnit), this.config.monitoredStats = bi(this.config.monitoredStats, bo.monitoredStats), this.config.slotColors = bi(this.config.slotColors, bo.slotColors), this.config.scaleFactor = bi(this.config.scaleFactor, bo.scaleFactor));
+      super.willUpdate(t), t.has("hass") && this.hass.language !== this.language && (this.language = this.hass.language), t.has("config") && (this.config.vertical = bi(this.config.vertical, wo.vertical), this.config.round = bi(this.config.round, wo.round), this.config.use_24hr = bi(this.config.use_24hr, wo.use_24hr), this.config.alwaysShow = bi(this.config.alwaysShow, wo.alwaysShow), this.config.showSettingsButton = bi(this.config.showSettingsButton, wo.showSettingsButton), this.config.temperatureUnit = bi(this.config.temperatureUnit, wo.temperatureUnit), this.config.monitoredStats = bi(this.config.monitoredStats, wo.monitoredStats), this.config.slotColors = bi(this.config.slotColors, wo.slotColors), this.config.scaleFactor = bi(this.config.scaleFactor, wo.scaleFactor));
     }
     setConfig(t) {
       this.config = t;
@@ -11100,7 +11137,7 @@
     }
     willUpdate(t) {
       var e, i;
-      super.willUpdate(t), t.has("hass") && this.hass.language !== this.language && (this.language = this.hass.language), (t.has("config") || t.has("printers")) && (this.vertical = bi(this.config.vertical, bo.vertical), this.round = bi(this.config.round, bo.round), this.use_24hr = bi(this.config.use_24hr, bo.use_24hr), this.alwaysShow = bi(this.config.alwaysShow, bo.alwaysShow), this.showSettingsButton = bi(this.config.showSettingsButton, bo.showSettingsButton), this.temperatureUnit = bi(this.config.temperatureUnit, bo.temperatureUnit), this.lightEntityId = this.config.lightEntityId, this.powerEntityId = this.config.powerEntityId, this.cameraEntityId = this.config.cameraEntityId, this.scaleFactor = this.config.scaleFactor, this.slotColors = this.config.slotColors, this.monitoredStats = this.config.monitoredStats, this.config.printer_id && this.printers && (this.selectedPrinterID = this.config.printer_id, this.selectedPrinterDevice = (e = this.printers, i = this.config.printer_id, e && i ? e[i] : void 0)));
+      super.willUpdate(t), t.has("hass") && this.hass.language !== this.language && (this.language = this.hass.language), (t.has("config") || t.has("printers")) && (this.vertical = bi(this.config.vertical, wo.vertical), this.round = bi(this.config.round, wo.round), this.use_24hr = bi(this.config.use_24hr, wo.use_24hr), this.alwaysShow = bi(this.config.alwaysShow, wo.alwaysShow), this.showSettingsButton = bi(this.config.showSettingsButton, wo.showSettingsButton), this.temperatureUnit = bi(this.config.temperatureUnit, wo.temperatureUnit), this.lightEntityId = this.config.lightEntityId, this.powerEntityId = this.config.powerEntityId, this.cameraEntityId = this.config.cameraEntityId, this.scaleFactor = this.config.scaleFactor, this.slotColors = this.config.slotColors, this.monitoredStats = this.config.monitoredStats, this.config.printer_id && this.printers && (this.selectedPrinterID = this.config.printer_id, this.selectedPrinterDevice = (e = this.printers, i = this.config.printer_id, e && i ? e[i] : void 0)));
     }
     setConfig(t) {
       this.config = t;
@@ -11140,8 +11177,8 @@
       };
     }
   }, n([_t()], t.AnycubicCard.prototype, "hass", void 0), n([_t()], t.AnycubicCard.prototype, "config", void 0), n([yt()], t.AnycubicCard.prototype, "printers", void 0), n([yt()], t.AnycubicCard.prototype, "language", void 0), n([yt()], t.AnycubicCard.prototype, "selectedPrinterID", void 0), n([yt()], t.AnycubicCard.prototype, "selectedPrinterDevice", void 0), n([yt()], t.AnycubicCard.prototype, "vertical", void 0), n([yt()], t.AnycubicCard.prototype, "round", void 0), n([yt()], t.AnycubicCard.prototype, "use_24hr", void 0), n([yt()], t.AnycubicCard.prototype, "showSettingsButton", void 0), n([yt()], t.AnycubicCard.prototype, "alwaysShow", void 0), n([yt()], t.AnycubicCard.prototype, "temperatureUnit", void 0), n([yt()], t.AnycubicCard.prototype, "lightEntityId", void 0), n([yt()], t.AnycubicCard.prototype, "powerEntityId", void 0), n([yt()], t.AnycubicCard.prototype, "cameraEntityId", void 0), n([yt()], t.AnycubicCard.prototype, "scaleFactor", void 0), n([yt()], t.AnycubicCard.prototype, "slotColors", void 0), n([yt()], t.AnycubicCard.prototype, "monitoredStats", void 0), t.AnycubicCard = n([vi("anycubic-card")], t.AnycubicCard);
-  const _o = window;
-  _o.customCards = _o.customCards || [], _o.customCards.push({
+  const xo = window;
+  xo.customCards = xo.customCards || [], xo.customCards.push({
     type: "anycubic-card",
     name: "Anycubic Cloud Card",
     preview: !0,
