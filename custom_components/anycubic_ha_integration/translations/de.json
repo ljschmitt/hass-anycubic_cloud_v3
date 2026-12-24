@@ -846,6 +846,26 @@
         "uploaded_gcode_file": {
           "name": "G‑code‑Datei",
           "description": "Die geslicte .gcode‑Datei."
+        },
+        "auto_leveling": {
+          "name": "Bettnivellierung",
+          "description": "Druckbett vor dem Druck vermessen."
+        },
+        "ai_detect": {
+          "name": "KI-Erkennung",
+          "description": "Probleme mit der Druckerkamera erkennen."
+        },
+        "flow_calibration": {
+          "name": "Flusskalibrierung",
+          "description": "Materialfluss vor dem Druck kalibrieren."
+        },
+        "vibration_compensation": {
+          "name": "Vibrationskompensation",
+          "description": "Resonanzen vor dem Druck messen und ausgleichen."
+        },
+        "camera_timelapse": {
+          "name": "Zeitraffer",
+          "description": "Ein Zeitraffervideo für diesen Druck aufnehmen."
         }
       }
     },
@@ -872,6 +892,26 @@
         "uploaded_gcode_file": {
           "name": "G‑code‑Datei",
           "description": "Die geslicte .gcode‑Datei."
+        },
+        "auto_leveling": {
+          "name": "Bettnivellierung",
+          "description": "Druckbett vor dem Druck vermessen."
+        },
+        "ai_detect": {
+          "name": "KI-Erkennung",
+          "description": "Probleme mit der Druckerkamera erkennen."
+        },
+        "flow_calibration": {
+          "name": "Flusskalibrierung",
+          "description": "Materialfluss vor dem Druck kalibrieren."
+        },
+        "vibration_compensation": {
+          "name": "Vibrationskompensation",
+          "description": "Resonanzen vor dem Druck messen und ausgleichen."
+        },
+        "camera_timelapse": {
+          "name": "Zeitraffer",
+          "description": "Ein Zeitraffervideo für diesen Druck aufnehmen."
         }
       }
     },
@@ -902,6 +942,26 @@
         "path": {
           "name": "Pfad",
           "description": "Ordnerpfad auf dem Druckerspeicher."
+        },
+        "auto_leveling": {
+          "name": "Bettnivellierung",
+          "description": "Druckbett vor dem Druck vermessen."
+        },
+        "ai_detect": {
+          "name": "KI-Erkennung",
+          "description": "Probleme mit der Druckerkamera erkennen."
+        },
+        "flow_calibration": {
+          "name": "Flusskalibrierung",
+          "description": "Materialfluss vor dem Druck kalibrieren."
+        },
+        "vibration_compensation": {
+          "name": "Vibrationskompensation",
+          "description": "Resonanzen vor dem Druck messen und ausgleichen."
+        },
+        "camera_timelapse": {
+          "name": "Zeitraffer",
+          "description": "Ein Zeitraffervideo für diesen Druck aufnehmen."
         }
       }
     },
@@ -932,6 +992,26 @@
         "path": {
           "name": "Pfad",
           "description": "Ordnerpfad auf dem Druckerspeicher."
+        },
+        "auto_leveling": {
+          "name": "Bettnivellierung",
+          "description": "Druckbett vor dem Druck vermessen."
+        },
+        "ai_detect": {
+          "name": "KI-Erkennung",
+          "description": "Probleme mit der Druckerkamera erkennen."
+        },
+        "flow_calibration": {
+          "name": "Flusskalibrierung",
+          "description": "Materialfluss vor dem Druck kalibrieren."
+        },
+        "vibration_compensation": {
+          "name": "Vibrationskompensation",
+          "description": "Resonanzen vor dem Druck messen und ausgleichen."
+        },
+        "camera_timelapse": {
+          "name": "Zeitraffer",
+          "description": "Ein Zeitraffervideo für diesen Druck aufnehmen."
         }
       }
     },

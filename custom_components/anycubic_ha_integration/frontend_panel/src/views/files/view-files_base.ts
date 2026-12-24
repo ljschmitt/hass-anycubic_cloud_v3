@@ -4,6 +4,7 @@ import { map } from "lit/directives/map.js";
 import { styleMap } from "lit/directives/style-map.js";
 
 import { commonFilesStyle } from "./styles";
+import { TaskOptions, taskOptionNames } from "../print/task-options";
 import { localize } from "../../../localize/localize";
 import { platform } from "../../const";
 import {
@@ -107,6 +108,9 @@ export class AnycubicViewFilesBase extends LitElement {
   protected _printSlotNumbers: string = "";
 
   @state()
+  protected _taskOptions: TaskOptions = {};
+
+  @state()
   protected _isPrinting: boolean = false;
 
   @state()
@@ -122,6 +126,15 @@ export class AnycubicViewFilesBase extends LitElement {
 
   protected willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
+
+    if (
+      changedProperties.has("selectedPrinterDevice") &&
+      changedProperties.get("selectedPrinterDevice")?.id !==
+        this.selectedPrinterDevice?.id &&
+      this._printPreparationFile
+    ) {
+      this.closePrintPreparation();
+    }
 
     if (changedProperties.has("language")) {
       this._noMqttMessage = localize(
@@ -383,6 +396,11 @@ export class AnycubicViewFilesBase extends LitElement {
           />
         </details>
 
+        <fieldset class="task-options" ?disabled=${this._isPrinting}>
+          <legend>${localize("start_options.title", this.language)}</legend>
+          ${map(taskOptionNames, this.renderTaskOption)}
+        </fieldset>
+
         ${this._printError
           ? html`<ha-alert alert-type="error">${this._printError}</ha-alert>`
           : nothing}
@@ -570,6 +588,25 @@ export class AnycubicViewFilesBase extends LitElement {
     return slotNumbers.length > 0 ? slotNumbers : undefined;
   };
 
+  private renderTaskOption = (
+    key: keyof TaskOptions,
+  ): LitTemplateResult => html`
+    <label>
+      <input
+        type="checkbox"
+        name=${key}
+        .checked=${this._taskOptions[key] === true}
+        @change=${this.updateTaskOption}
+      />
+      ${localize(`start_options.${key}`, this.language)}
+    </label>
+  `;
+
+  private updateTaskOption = (ev: Event): void => {
+    const input = ev.currentTarget as HTMLInputElement;
+    this._taskOptions = { ...this._taskOptions, [input.name]: input.checked };
+  };
+
   private renderPrintSlotOptions = (
     slotOptions: PrintSlotOption[],
     selectedSlots: number[],
@@ -731,6 +768,7 @@ export class AnycubicViewFilesBase extends LitElement {
     }
 
     this._printPreparationFile = fileInfo;
+    this._taskOptions = {};
     this._printSlotNumbers = "";
     this._printError = undefined;
     this._printPreviewImage = undefined;
@@ -743,6 +781,7 @@ export class AnycubicViewFilesBase extends LitElement {
     }
 
     this._printPreparationFile = undefined;
+    this._taskOptions = {};
     this._printSlotNumbers = "";
     this._printError = undefined;
     this._printPreviewImage = undefined;
@@ -755,7 +794,11 @@ export class AnycubicViewFilesBase extends LitElement {
   };
 
   confirmPrintFile = (): void => {
-    if (!this._printPreparationFile || !this.selectedPrinterDevice) {
+    if (
+      this._isPrinting ||
+      !this._printPreparationFile ||
+      !this.selectedPrinterDevice
+    ) {
       return;
     }
 

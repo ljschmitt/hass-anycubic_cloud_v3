@@ -26,6 +26,7 @@ from homeassistant.helpers import (
     selector,
 )
 
+from .anycubic_cloud_api.data_models.orders import PRINT_TASK_OPTIONS
 from .anycubic_cloud_api.data_models.print_response import AnycubicPrintResponse
 from .anycubic_cloud_api.data_models.printer import AnycubicPrinter
 from .anycubic_cloud_api.data_models.printer_properties import AnycubicMaterialColor
@@ -535,6 +536,11 @@ class MultiColorBoxFilamentRetract(AnycubicCloudServiceCall):
         )
 
 
+def _print_task_options(service: ServiceCall) -> dict[str, bool]:
+    """Only forward validated options explicitly selected for this job."""
+    return {key: service.data[key] for key in PRINT_TASK_OPTIONS if key in service.data}
+
+
 class BasePrintWithFile(AnycubicCloudServiceCall):
     """ Base for print with file service calls """
 
@@ -544,6 +550,7 @@ class BasePrintWithFile(AnycubicCloudServiceCall):
                 selector.FileSelectorConfig(accept=".gcode")
             ),
             vol.Optional(CONF_SLOT_NUMBER): vol.All(cv.ensure_list, [cv.positive_int]),
+            **{vol.Optional(key): cv.boolean for key in PRINT_TASK_OPTIONS},
         }
     )
 
@@ -612,6 +619,7 @@ class PrintAndUploadSaveInCloud(BasePrintWithFile):
             file_name=file_name,
             file_bytes=gcode_bytes,
             slot_index_list=slot_idx_list,
+            task_options=_print_task_options(service),
         )
 
         if print_response:
@@ -636,6 +644,7 @@ class PrintAndUploadNoCloudSave(BasePrintWithFile):
             file_name=file_name,
             file_bytes=gcode_bytes,
             slot_index_list=slot_idx_list,
+            task_options=_print_task_options(service),
         )
 
         if print_response:
@@ -665,6 +674,7 @@ class BasePrintPrinterFile(AnycubicCloudServiceCall):
             vol.Required(CONF_FILENAME): cv.string,
             vol.Optional(CONF_FILE_PATH, default="/"): cv.string,
             vol.Optional(CONF_SLOT_NUMBER): vol.All(cv.ensure_list, [cv.positive_int]),
+            **{vol.Optional(key): cv.boolean for key in PRINT_TASK_OPTIONS},
         }
     )
 
@@ -685,6 +695,7 @@ class PrintFileLocal(BasePrintPrinterFile):
                 file_name=file_name,
                 file_path=file_path,
                 slot_index_list=slot_idx_list,
+                task_options=_print_task_options(service),
             )
         except Exception as error:
             raise HomeAssistantError(error) from error
@@ -706,6 +717,7 @@ class PrintFileUdisk(BasePrintPrinterFile):
                 file_name=file_name,
                 file_path=file_path,
                 slot_index_list=slot_idx_list,
+                task_options=_print_task_options(service),
             )
         except Exception as error:
             raise HomeAssistantError(error) from error

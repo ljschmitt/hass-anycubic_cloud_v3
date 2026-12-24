@@ -78,6 +78,7 @@ export class AnycubicViewFilesLocal extends AnycubicViewFilesBase {
     }
 
     return this.hass.callService(platform, "print_file_local", {
+      ...this._taskOptions,
       config_entry: this.selectedPrinterDevice.primary_config_entry,
       device_id: this.selectedPrinterDevice.id,
       filename: fileInfo.name,

@@ -872,6 +872,26 @@
           "name": "Slot Number List",
           "description": "Visible material access numbers in print-colour order. For example: [1, 2]."
         },
+        "auto_leveling": {
+          "name": "Bed leveling",
+          "description": "Probe the bed before printing."
+        },
+        "ai_detect": {
+          "name": "AI detection",
+          "description": "Use the printer camera to detect problems."
+        },
+        "flow_calibration": {
+          "name": "Flow calibration",
+          "description": "Calibrate extrusion flow before printing."
+        },
+        "vibration_compensation": {
+          "name": "Vibration compensation",
+          "description": "Measure and compensate for resonance before printing."
+        },
+        "camera_timelapse": {
+          "name": "Timelapse",
+          "description": "Record a timelapse of this print."
+        },
         "uploaded_gcode_file": {
           "name": "Gcode File",
           "description": "The sliced .gcode file."
@@ -898,6 +918,26 @@
           "name": "Slot Number List",
           "description": "Visible material access numbers in print-colour order. For example: [1, 2]."
         },
+        "auto_leveling": {
+          "name": "Bed leveling",
+          "description": "Probe the bed before printing."
+        },
+        "ai_detect": {
+          "name": "AI detection",
+          "description": "Use the printer camera to detect problems."
+        },
+        "flow_calibration": {
+          "name": "Flow calibration",
+          "description": "Calibrate extrusion flow before printing."
+        },
+        "vibration_compensation": {
+          "name": "Vibration compensation",
+          "description": "Measure and compensate for resonance before printing."
+        },
+        "camera_timelapse": {
+          "name": "Timelapse",
+          "description": "Record a timelapse of this print."
+        },
         "uploaded_gcode_file": {
           "name": "Gcode File",
           "description": "The sliced .gcode file."
@@ -923,6 +963,26 @@
         "slot_number": {
           "name": "Slot Number List",
           "description": "Visible material access numbers in print-colour order. For example: [1, 2]."
+        },
+        "auto_leveling": {
+          "name": "Bed leveling",
+          "description": "Probe the bed before printing."
+        },
+        "ai_detect": {
+          "name": "AI detection",
+          "description": "Use the printer camera to detect problems."
+        },
+        "flow_calibration": {
+          "name": "Flow calibration",
+          "description": "Calibrate extrusion flow before printing."
+        },
+        "vibration_compensation": {
+          "name": "Vibration compensation",
+          "description": "Measure and compensate for resonance before printing."
+        },
+        "camera_timelapse": {
+          "name": "Timelapse",
+          "description": "Record a timelapse of this print."
         },
         "filename": {
           "name": "File Name",
@@ -953,6 +1013,26 @@
         "slot_number": {
           "name": "Slot Number List",
           "description": "Visible material access numbers in print-colour order. For example: [1, 2]."
+        },
+        "auto_leveling": {
+          "name": "Bed leveling",
+          "description": "Probe the bed before printing."
+        },
+        "ai_detect": {
+          "name": "AI detection",
+          "description": "Use the printer camera to detect problems."
+        },
+        "flow_calibration": {
+          "name": "Flow calibration",
+          "description": "Calibrate extrusion flow before printing."
+        },
+        "vibration_compensation": {
+          "name": "Vibration compensation",
+          "description": "Measure and compensate for resonance before printing."
+        },
+        "camera_timelapse": {
+          "name": "Timelapse",
+          "description": "Record a timelapse of this print."
         },
         "filename": {
           "name": "File Name",

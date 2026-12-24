@@ -1,11 +1,13 @@
 import * as en from './languages/en.json';
 import * as de from './languages/de.json';
+import * as it from './languages/it.json';
 
 import IntlMessageFormat from 'intl-messageformat';
 
 var languages: any = {
   en: en,
   de: de,
+  it: it,
 };
 
 export function localize(string: string, language: string, ...args: any[]): string {

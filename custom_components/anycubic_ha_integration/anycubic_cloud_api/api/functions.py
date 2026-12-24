@@ -1076,6 +1076,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         file_name: str,
         file_path: str = "",
         ams_box_mapping: list[AnycubicMaterialMapping] | None = None,
+        task_options: dict[str, bool] | None = None,
     ) -> str | None:
         if not printer:
             return None
@@ -1083,6 +1084,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         print_request = AnycubicStartPrintRequestLocal(
             filename=file_name,
             filepath=file_path,
+            task_options=task_options,
         )
 
         return await self._send_order_start_print(
@@ -1097,6 +1099,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         file_name: str,
         file_path: str = "",
         ams_box_mapping: list[AnycubicMaterialMapping] | None = None,
+        task_options: dict[str, bool] | None = None,
     ) -> str | None:
         if not printer:
             return None
@@ -1104,6 +1107,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         print_request = AnycubicStartPrintRequestUdisk(
             filename=file_name,
             filepath=file_path,
+            task_options=task_options,
         )
 
         return await self._send_order_start_print(
@@ -1962,6 +1966,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         cloud_file_id: int,
         ams_box_mapping: list[AnycubicMaterialMapping] | None = None,
         temp_file: bool = False,
+        task_options: dict[str, bool] | None = None,
     ) -> str | None:
         if printer is None:
             raise AnycubicAPIError(ErrorsGeneral.no_printer_to_print)
@@ -1975,6 +1980,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         print_request = AnycubicStartPrintRequestCloud(
             file_id=cloud_file_id,
             is_delete_file=temp_file,
+            task_options=task_options,
         )
 
         result = None
@@ -2000,6 +2006,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         gcode_id: int,
         slot_index_list: list[int] | None = None,
         file_name: str | None = None,
+        task_options: dict[str, bool] | None = None,
     ) -> AnycubicPrintResponse:
         if printer is None:
             raise AnycubicAPIError(ErrorsGeneral.no_printer_to_print)
@@ -2040,6 +2047,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
             printer=printer,
             cloud_file_id=proj.id,
             ams_box_mapping=ams_box_mapping,
+            task_options=task_options,
         )
 
         return AnycubicPrintResponse(
@@ -2060,6 +2068,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         file_name: str | None = None,
         file_bytes: bytes | None = None,
         slot_index_list: list[int] | None = None,
+        task_options: dict[str, bool] | None = None,
     ) -> AnycubicPrintResponse:
         if printer is None:
             raise AnycubicAPIError(ErrorsGeneral.no_printer_to_print)
@@ -2088,6 +2097,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
             gcode_id=latest_cloud_file.gcode_id,
             slot_index_list=slot_index_list,
             file_name=file_name,
+            task_options=task_options,
         )
 
     async def print_and_upload_no_cloud_save(
@@ -2097,6 +2107,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         file_name: str | None = None,
         file_bytes: bytes | None = None,
         slot_index_list: list[int] | None = None,
+        task_options: dict[str, bool] | None = None,
     ) -> AnycubicPrintResponse:
         if printer is None:
             raise AnycubicAPIError(ErrorsGeneral.no_printer_to_print)
@@ -2145,6 +2156,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
             cloud_file_id=cloud_file_id,
             ams_box_mapping=ams_box_mapping,
             temp_file=True,
+            task_options=task_options,
         )
 
         return AnycubicPrintResponse(

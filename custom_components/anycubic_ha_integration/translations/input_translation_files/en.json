@@ -90,6 +90,26 @@
         "name": "Box ID",
         "description": "Box ID (0-1)."
       },
+      "auto_leveling": {
+        "name": "Bed leveling",
+        "description": "Probe the bed before printing."
+      },
+      "ai_detect": {
+        "name": "AI detection",
+        "description": "Use the printer camera to detect problems."
+      },
+      "flow_calibration": {
+        "name": "Flow calibration",
+        "description": "Calibrate extrusion flow before printing."
+      },
+      "vibration_compensation": {
+        "name": "Vibration compensation",
+        "description": "Measure and compensate for resonance before printing."
+      },
+      "camera_timelapse": {
+        "name": "Timelapse",
+        "description": "Record a timelapse of this print."
+      },
       "slot_number#single": {
         "name": "Slot Number",
         "description": "Slot Number (1-4)."
@@ -151,6 +171,11 @@
         "[%dictkey:common::service_fields::device_id%]": {},
         "[%dictkey:common::service_fields::printer_id%]": {},
         "[%dictkey:common::service_fields::slot_number#list%]": {},
+        "[%dictkey:common::service_fields::auto_leveling%]": {},
+        "[%dictkey:common::service_fields::ai_detect%]": {},
+        "[%dictkey:common::service_fields::flow_calibration%]": {},
+        "[%dictkey:common::service_fields::vibration_compensation%]": {},
+        "[%dictkey:common::service_fields::camera_timelapse%]": {},
         "[%dictkey:common::service_fields::uploaded_gcode_file%]": {}
       },
       "fields#local_filename": {
@@ -165,6 +190,11 @@
         "[%dictkey:common::service_fields::device_id%]": {},
         "[%dictkey:common::service_fields::printer_id%]": {},
         "[%dictkey:common::service_fields::slot_number#list%]": {},
+        "[%dictkey:common::service_fields::auto_leveling%]": {},
+        "[%dictkey:common::service_fields::ai_detect%]": {},
+        "[%dictkey:common::service_fields::flow_calibration%]": {},
+        "[%dictkey:common::service_fields::vibration_compensation%]": {},
+        "[%dictkey:common::service_fields::camera_timelapse%]": {},
         "[%dictkey:common::service_fields::filename%]": {},
         "[%dictkey:common::service_fields::path%]": {}
       }

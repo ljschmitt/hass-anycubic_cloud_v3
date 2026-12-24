@@ -63,6 +63,26 @@ Reported or tested:
 
 Feedback about additional models is welcome. Never include tokens, private IP addresses, serial numbers, printer IDs, or other personal data in public issues.
 
+### Print start options
+
+The upload forms and the print dialog for local and USB files offer five per-job options.
+In Home Assistant, add any of these fields under `data` on `print_and_upload_save_in_cloud`,
+`print_and_upload_no_cloud_save`, `print_file_local` or `print_file_udisk`. Keep the existing printer,
+file and slot selection.
+
+```yaml
+auto_leveling: true
+ai_detect: true
+flow_calibration: true
+vibration_compensation: true
+camera_timelapse: false
+```
+
+Only select features supported by your printer and firmware. AI detection and timelapse use
+the camera. Omitting all five fields preserves the previous request, with AI detection and
+timelapse off and no explicit calibration settings. The cloud accepting a job does not confirm
+that the printer performed every requested step.
+
 ### Kobra S1 Max elapsed print time
 
 Version **0.4.4** includes the elapsed-time fix for [#17](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/17): the Kobra S1 Max (model 20029) reports elapsed print time in seconds. Only this value is converted to the minutes still expected by the existing `job_time_elapsed` sensor, panel and dashboard card. Fractional minutes preserve seconds: `2601` seconds becomes `43.35` minutes, displayed as 43 minutes 21 seconds.

@@ -316,6 +316,31 @@ export const commonFilesStyle: CSSResult = css`
     font: inherit;
   }
 
+  .task-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 8px 16px;
+    margin: 20px 0 0;
+    border: 1px solid var(--divider-color);
+    border-radius: 12px;
+    padding: 12px;
+    min-width: 0;
+  }
+
+  .task-options label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 36px;
+    cursor: pointer;
+  }
+
+  .task-options input {
+    accent-color: var(--primary-color);
+    width: 18px;
+    height: 18px;
+  }
+
   .print-preparation-actions {
     display: flex;
     justify-content: flex-end;

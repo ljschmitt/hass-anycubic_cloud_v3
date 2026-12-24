@@ -43,7 +43,7 @@ export class AnycubicViewPrintBase extends LitElement {
 
   @state() private _scriptData: Record<
     string,
-    string | Record<string, string> | undefined
+    string | Record<string, unknown> | undefined
   > = {};
 
   @state()
@@ -69,16 +69,19 @@ export class AnycubicViewPrintBase extends LitElement {
       this._buttonPrint = localize("common.actions.print", this.language);
     }
 
-    if (changedProperties.has("selectedPrinterDevice")) {
+    if (
+      changedProperties.has("selectedPrinterDevice") &&
+      (changedProperties.get("selectedPrinterDevice") as HassDevice | undefined)
+        ?.id !== this.selectedPrinterDevice?.id
+    ) {
+      // Do not carry a file, an ACE assignment or options to a different machine.
+      this._scriptData = {};
       if (this.selectedPrinterDevice) {
         const srvName = `${platform}.${this._serviceName}`;
         this._scriptData = {
-          ...this._scriptData,
           action: srvName,
           service: srvName,
           data: {
-            ...((this._scriptData.data as object | undefined) ||
-              ({} as object)),
             config_entry: this.selectedPrinterDevice.primary_config_entry,
             device_id: this.selectedPrinterDevice.id,
           },
@@ -120,6 +123,9 @@ export class AnycubicViewPrintBase extends LitElement {
   };
 
   private _runScript = (ev: Event): void => {
+    if (this._buttonProgress) {
+      return;
+    }
     const button = ev.currentTarget as unknown as HassProgressButton;
     this._error = undefined;
     ev.stopPropagation();

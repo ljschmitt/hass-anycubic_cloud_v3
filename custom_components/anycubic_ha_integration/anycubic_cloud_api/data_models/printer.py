@@ -2817,6 +2817,7 @@ class AnycubicPrinter:
         file_name: str,
         file_path: str = "/",
         slot_index_list: list[int] | None = None,
+        task_options: dict[str, bool] | None = None,
     ) -> str | None:
         file_path = self._normalise_file_list_path(file_path).strip("/")
         ams_box_mapping = self._build_manual_ams_mapping(slot_index_list)
@@ -2826,6 +2827,7 @@ class AnycubicPrinter:
             file_name=file_name,
             file_path=file_path,
             ams_box_mapping=ams_box_mapping,
+            task_options=task_options,
         )
 
     async def print_udisk_file(
@@ -2833,6 +2835,7 @@ class AnycubicPrinter:
         file_name: str,
         file_path: str = "/",
         slot_index_list: list[int] | None = None,
+        task_options: dict[str, bool] | None = None,
     ) -> str | None:
         file_path = self._normalise_file_list_path(file_path).strip("/")
         ams_box_mapping = self._build_manual_ams_mapping(slot_index_list)
@@ -2842,6 +2845,7 @@ class AnycubicPrinter:
             file_name=file_name,
             file_path=file_path,
             ams_box_mapping=ams_box_mapping,
+            task_options=task_options,
         )
 
     async def multi_color_box_drying_start(
@@ -3160,23 +3164,27 @@ class AnycubicPrinter:
         cloud_file_id: int,
         ams_box_mapping: list[AnycubicMaterialMapping] | None = None,
         temp_file: bool = False,
+        task_options: dict[str, bool] | None = None,
     ) -> str | None:
         return await self._api_parent.print_with_cloud_file_id(
             printer=self,
             cloud_file_id=cloud_file_id,
             ams_box_mapping=ams_box_mapping,
             temp_file=temp_file,
+            task_options=task_options,
         )
 
     async def print_with_cloud_gcode_id(
         self,
         gcode_id: int,
         slot_index_list: list[int] | None = None,
+        task_options: dict[str, bool] | None = None,
     ) -> AnycubicPrintResponse:
         return await self._api_parent.print_with_cloud_gcode_id(
             printer=self,
             gcode_id=gcode_id,
             slot_index_list=slot_index_list,
+            task_options=task_options,
         )
 
     async def print_and_upload_save_in_cloud(
@@ -3185,6 +3193,7 @@ class AnycubicPrinter:
         file_name: str | None = None,
         file_bytes: bytes | None = None,
         slot_index_list: list[int] | None = None,
+        task_options: dict[str, bool] | None = None,
     ) -> AnycubicPrintResponse:
         return await self._api_parent.print_and_upload_save_in_cloud(
             printer=self,
@@ -3192,6 +3201,7 @@ class AnycubicPrinter:
             file_name=file_name,
             file_bytes=file_bytes,
             slot_index_list=slot_index_list,
+            task_options=task_options,
         )
 
     async def print_and_upload_no_cloud_save(
@@ -3200,6 +3210,7 @@ class AnycubicPrinter:
         file_name: str | None = None,
         file_bytes: bytes | None = None,
         slot_index_list: list[int] | None = None,
+        task_options: dict[str, bool] | None = None,
     ) -> AnycubicPrintResponse:
         return await self._api_parent.print_and_upload_no_cloud_save(
             printer=self,
@@ -3207,6 +3218,7 @@ class AnycubicPrinter:
             file_name=file_name,
             file_bytes=file_bytes,
             slot_index_list=slot_index_list,
+            task_options=task_options,
         )
 
     async def change_print_setting_speed_mode(
