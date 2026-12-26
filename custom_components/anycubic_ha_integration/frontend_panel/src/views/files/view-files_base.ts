@@ -124,6 +124,10 @@ export class AnycubicViewFilesBase extends LitElement {
 
   private _printPreviewRequest = 0;
 
+  private _printPreparationPrinterId: string | undefined;
+
+  private _printPreparationRevision = 0;
+
   protected willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
 
@@ -133,7 +137,7 @@ export class AnycubicViewFilesBase extends LitElement {
         this.selectedPrinterDevice?.id &&
       this._printPreparationFile
     ) {
-      this.closePrintPreparation();
+      this.resetPrintPreparation();
     }
 
     if (changedProperties.has("language")) {
@@ -763,15 +767,17 @@ export class AnycubicViewFilesBase extends LitElement {
   openPrintPreparation = (ev: DomClickEvent<EvtTargFileInfo>): void => {
     const fileInfo: AnycubicFileLocal = ev.currentTarget
       .file_info as AnycubicFileLocal;
-    if (!this.canPrintFile(fileInfo)) {
+    if (
+      !this.selectedPrinterDevice ||
+      this._isPrinting ||
+      !this.canPrintFile(fileInfo)
+    ) {
       return;
     }
 
+    this.resetPrintPreparation();
+    this._printPreparationPrinterId = this.selectedPrinterDevice.id;
     this._printPreparationFile = fileInfo;
-    this._taskOptions = {};
-    this._printSlotNumbers = "";
-    this._printError = undefined;
-    this._printPreviewImage = undefined;
     void this.loadPrintPreview(fileInfo);
   };
 
@@ -780,7 +786,14 @@ export class AnycubicViewFilesBase extends LitElement {
       return;
     }
 
+    this.resetPrintPreparation();
+  };
+
+  private resetPrintPreparation = (): void => {
+    this._printPreparationRevision += 1;
+    this._printPreparationPrinterId = undefined;
     this._printPreparationFile = undefined;
+    this._isPrinting = false;
     this._taskOptions = {};
     this._printSlotNumbers = "";
     this._printError = undefined;
@@ -794,6 +807,15 @@ export class AnycubicViewFilesBase extends LitElement {
   };
 
   confirmPrintFile = (): void => {
+    // Guard clicks that arrive before Lit processes the printer change.
+    if (
+      this._printPreparationFile &&
+      this._printPreparationPrinterId !== this.selectedPrinterDevice?.id
+    ) {
+      this.resetPrintPreparation();
+      return;
+    }
+
     if (
       this._isPrinting ||
       !this._printPreparationFile ||
@@ -804,12 +826,22 @@ export class AnycubicViewFilesBase extends LitElement {
 
     this._isPrinting = true;
     this._printError = undefined;
+    const revision = this._printPreparationRevision;
+    const printerId = this._printPreparationPrinterId;
+    const isCurrentRequest = (): boolean =>
+      revision === this._printPreparationRevision &&
+      printerId === this.selectedPrinterDevice?.id;
+
     this.printFile(this._printPreparationFile, this.parseSlotNumbers())
       .then(() => {
-        this._isPrinting = false;
-        this.closePrintPreparation();
+        if (isCurrentRequest()) {
+          this.resetPrintPreparation();
+        }
       })
       .catch((e: unknown) => {
+        if (!isCurrentRequest()) {
+          return;
+        }
         this._printError =
           (e as { message?: string }).message ||
           localize("files.prepare.print_failed", this.language);

@@ -152,6 +152,12 @@ nutzen die Kamera. Ohne die fünf Felder bleibt die bisherige Anfrage unverände
 und Zeitraffer sind dann aus und die Anfrage enthält keine Vorgaben zur Kalibrierung.
 Die Annahme des Auftrags durch die Cloud bestätigt nicht, dass der Drucker alle Schritte ausgeführt hat.
 
+Beim Druckerwechsel wird eine offene lokale/USB-Druckvorbereitung verworfen, auch wenn ihre
+Anfrage noch läuft. Datei, Slotzuordnung und Druckoptionen müssen für den neu gewählten Drucker
+erneut ausgewählt werden. Verspätete Antworten der vorherigen Anfrage verändern die neue
+Vorbereitung nicht. Ein bereits gesendeter Druckauftrag wird dadurch nicht abgebrochen.
+Beim erneuten Versuch am selben Drucker bleibt die gewählte ACE-Slotreihenfolge erhalten.
+
 ### Druckzeit beim Kobra S1 Max
 
 Ab Version **0.4.4** ist die Druckzeit-Korrektur zu [#17](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/17) enthalten: Beim Kobra S1 Max (Modell 20029) wird die verstrichene Druckzeit in Sekunden gemeldet. Die Integration rechnet ausschliesslich diesen Wert in die weiterhin vom Sensor `job_time_elapsed`, Panel und Dashboard-Card erwarteten Minuten um; Sekunden bleiben als Nachkommastellen erhalten. Beispielsweise werden `2601` Sekunden als `43.35` Minuten und damit als 43 Minuten 21 Sekunden angezeigt.
