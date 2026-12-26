@@ -317,7 +317,7 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
             )
             description_placeholders = {
                 "token_instructions_url": (
-                    "https://apps.schmittit.de/anycubic_ha_cloud/"
+                    "https://schmittapps.de/anycubic_ha_cloud/"
                     f"{documentation_page}"
                 ),
             }

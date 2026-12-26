@@ -4,7 +4,7 @@ Der Bericht hilft bei MQTT-, Firmware- und Kameraproblemen. Er hält fünf Minut
 
 ## Über das Zahnrad starten und am Gerät herunterladen
 
-Dieser Weg ist ab [Integration 0.4.9-beta.5](https://github.com/ljschmitt/hass-anycubic_cloud_v3/releases/tag/v0.4.9-beta.5) verfügbar. Die [bebilderte Anleitung](https://apps.schmittit.de/anycubic_ha_cloud/druckerdiagnose.html) zeigt jeden Schritt.
+Dieser Weg ist ab [Integration 0.4.9-beta.5](https://github.com/ljschmitt/hass-anycubic_cloud_v3/releases/tag/v0.4.9-beta.5) verfügbar. Die [bebilderte Anleitung](https://schmittapps.de/anycubic_ha_cloud/druckerdiagnose.html) zeigt jeden Schritt.
 
 1. Öffne **Einstellungen → Geräte & Dienste → Anycubic Cloud**. Das **Zahnrad** befindet sich rechts am Anycubic-Cloud-Kontoeintrag. Es öffnet die Integrationsoptionen.
 2. Wähle **Druckerdiagnose starten**, wähle den Drucker und bestätige mit **Aufzeichnung starten**. Home Assistant zeigt eine Bestätigung.

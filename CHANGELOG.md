@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.5.7-beta.1
+
+- Include PR #58 by @mancioshell: optional leveling, AI detection, flow calibration, vibration compensation and timelapse settings across the four upload/local/USB print actions. Omitted settings retain the existing payload defaults; firmware support still requires model-specific testing.
+- Accept scalar filament totals in G-code metadata and validate material indices before building upload material lists.
+- Update setup-help and documentation links to the current project website on schmittapps.de. Synchronize integration, panel and bundled/optional standalone card as a test release; preserve existing ACE mappings and hardware selections.
 
 - Invalidate local/USB print preparation when switching printers, including during a pending print request. Ignore late responses from the previous preparation so they cannot restore stale file/slot/options or unlock a newer request.
 - Preserve the selected ACE slot order and print options when retrying on the same printer. Cover printer switches, late success/failure, switching back and retries with frontend regression tests.

@@ -10,6 +10,8 @@
 
 A Home Assistant integration for Anycubic cloud printers with status sensors, MQTT real-time updates, print and file actions, ACE/material management, and an optional camera view.
 
+**0.5.7-beta.1 (test release)** includes [PR #58](https://github.com/ljschmitt/hass-anycubic_cloud_v3/pull/58): optional print-start settings for leveling, AI detection, flow calibration, vibration compensation and timelapse, plus the upload fix for scalar filament totals. Omitted settings preserve the existing task defaults. Switching printers invalidates local/USB print preparation even while a request is pending; late responses cannot alter a newer preparation. ACE mappings, entity IDs, card settings, plate and nozzle are preserved. Firmware support for the new options still needs model-specific print testing. Integration and bundled/optional standalone card: 0.5.7-beta.1. Select the beta in Marketplace and restart HA after installation. [Project website](https://schmittapps.de/anycubic_ha_cloud/).
+
 **0.5.6 stable** passes the just-validated cloud session once to the same account's reload. Anycubic can reject an immediate second token exchange with `Requests are too frequent`. The handover stays in memory, must match the same credentials and is checked again during startup. This avoids a second login immediately after success; invalid credentials remain an error. Printer selections, entity IDs, card settings, plate and nozzle are preserved. Integration, panel and bundled/optional standalone card are synchronized as 0.5.6. Update through Marketplace and restart HA.
 
 **0.5.5 stable** always reloads the existing account after successful token reauthentication, including when the accepted token matches the saved credentials. This recovers the connection after an invalid token followed by the correct token instead of only displaying success. Printer selections, entity IDs, card settings, plate and nozzle are preserved. Option changes use Home Assistant's native reload flow without a duplicate listener. Integration, panel and bundled/optional standalone card are synchronized as 0.5.5. Update through Marketplace and restart HA.
@@ -20,7 +22,7 @@ A Home Assistant integration for Anycubic cloud printers with status sensors, MQ
 
 **0.5.1 stable** promotes the beta fixes for authentication retries, token-copy guidance, automatic ACE updates and the model-specific Kobra 2 Max camera path. Unknown spool-fill labels are hidden while valid estimates remain visible. Post-restart cloud, MQTT and ACE readings were checked on Kobra X and Kobra 3 Combo V2 without starting a print or heating cycle. Kobra 2 Max live playback was confirmed by the reporter; hardware confirmation of the automatic first-start retry remains pending in #31.
 
-**Help us support more printers and firmware versions.** The illustrated guide shows how to capture printer diagnostics in Home Assistant and share the reviewed `data` object. Include your printer model, firmware, accessories, and what you did during the capture. [Diagnostics guide](https://apps.schmittit.de/anycubic_ha_cloud/en/printer-diagnostics.html) · [Testing discussion #37](https://github.com/ljschmitt/hass-anycubic_cloud_v3/discussions/37)
+**Help us support more printers and firmware versions.** The illustrated guide shows how to capture printer diagnostics in Home Assistant and share the reviewed `data` object. Include your printer model, firmware, accessories, and what you did during the capture. [Diagnostics guide](https://schmittapps.de/anycubic_ha_cloud/en/printer-diagnostics.html) · [Testing discussion #37](https://github.com/ljschmitt/hass-anycubic_cloud_v3/discussions/37)
 
 [Beta 0.4.9-beta.4](https://github.com/ljschmitt/hass-anycubic_cloud_v3/releases/tag/v0.4.9-beta.4) adds **Print statistics** next to **Main** and **Side View** in the Anycubic Cloud sidebar panel. The tab appears when the cloud reports at least one total for the selected printer. The integration exposes **Print Count**, **Total Print Time**, and **Total Material Used**, with the count coming from the Anycubic printer list. Tested on Kobra X and Kobra 3 Combo V2. Availability on other models depends on their reported values.
 
@@ -156,7 +158,7 @@ Detailed token extraction, camera setup, Rinkhals/Moonraker mapping, entity migr
 
 Slicer Next 2.0.x still writes the required access token to its current debug log, but may label the URL parameter `id_token=` instead of the former `accessToken = ...` line. The command below supports both forms. It does not require Python, a repository download or process-memory access.
 
-[Token instructions with copy buttons for Windows and macOS](https://apps.schmittit.de/anycubic_ha_cloud/en/slicer-token.html). The button copies the command; running it locally copies the token. Confirmation verifies the clipboard, not authentication with the cloud service.
+[Token instructions with copy buttons for Windows and macOS](https://schmittapps.de/anycubic_ha_cloud/en/slicer-token.html). The button copies the command; running it locally copies the token. Confirmation verifies the clipboard, not authentication with the cloud service.
 
 **0.5.1 (#48/#49):** The HA setup dialog shows short, separate Windows and macOS instructions. Each section links directly to the corresponding website command with a copy button. Every explicit authentication submission uses a fresh API client with the new credentials. In earlier versions, close the dialog and start a new authentication attempt after a failure so the previous token is not checked again. Use the bundled card or matching standalone Card **0.5.1**. A copying failure and rejection by the cloud are separate symptoms; a three-part JWT alone does not prove valid authentication.
 
@@ -232,7 +234,7 @@ From [0.4.8](CHANGELOG.md#048), the power icon reflects the entity configured th
 
 ## Contribute printer data
 
-[Illustrated diagnostics guide](https://apps.schmittit.de/anycubic_ha_cloud/en/printer-diagnostics.html)
+[Illustrated diagnostics guide](https://schmittapps.de/anycubic_ha_cloud/en/printer-diagnostics.html)
 
 From **0.4.9-beta.5**, open the **gear icon** on the Anycubic Cloud account, choose **Start printer diagnostics**, and select a printer.
 After about five minutes, open that printer under **Devices** and choose **Download diagnostics** under **Device information**.

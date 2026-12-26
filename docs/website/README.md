@@ -2,8 +2,8 @@
 
 Published pages:
 
-- [German](https://apps.schmittit.de/anycubic_ha_cloud/slicer-token.html)
-- [English](https://apps.schmittit.de/anycubic_ha_cloud/en/slicer-token.html)
+- [German](https://schmittapps.de/anycubic_ha_cloud/slicer-token.html)
+- [English](https://schmittapps.de/anycubic_ha_cloud/en/slicer-token.html)
 
 The HTML pages use the existing website's `assets/site-20261115/site.css` and icon. Deploy `token-guide.js` and `token-guide.css` into `assets/token-guide-20261123/` alongside the pages. Preserve the existing homepages and change only their token-guide links. Back up changed pages and check their current hashes before replacing them.
 

@@ -10,6 +10,8 @@
 
 Home-Assistant-Integration fuer Anycubic-Cloud-Drucker mit Statussensoren, MQTT-Echtzeitupdates, Druck- und Dateifunktionen, ACE-/Materialverwaltung und optionaler Kameraansicht.
 
+**0.5.7-beta.1 (Testversion)** übernimmt [PR #58](https://github.com/ljschmitt/hass-anycubic_cloud_v3/pull/58): optionale Druckstart-Einstellungen für Nivellierung, KI-Erkennung, Flow-Kalibrierung, Vibrationskompensation und Zeitraffer sowie den Upload-Fix für skalare Filamentmengen. Ohne explizite Auswahl bleiben die bisherigen Task-Standardwerte erhalten. Lokale/USB-Druckvorbereitungen werden beim Druckerwechsel einschließlich laufender Anfragen verworfen; verspätete Antworten beeinflussen keinen neuen Dialog. ACE-Zuordnung, Entity-IDs, Karteneinstellungen, Platte und Düse bleiben erhalten. Die Wirkung neuer Optionen hängt von Modell und Firmware ab und ist nicht durch einen Testdruck bestätigt. Integration und passende enthaltene/optionale Card: 0.5.7-beta.1. Zum Testen die Beta in Marketplace auswählen und HA nach der Installation neu starten. [Projektwebsite](https://schmittapps.de/anycubic_ha_cloud/).
+
 **0.5.6 stabil** ergaenzt die erneute Anmeldung um eine einmalige Uebergabe der bereits geprueften Cloud-Sitzung an denselben Kontoeintrag. Anycubic kann einen sofortigen zweiten Token-Austausch beim Neustart mit „Requests are too frequent“ ablehnen. Die Uebergabe bleibt nur im Speicher, passt ausschliesslich zu denselben Zugangsdaten und wird beim Start erneut geprueft. Damit wird nach der Erfolgsmeldung kein zweiter Login ausgeloest; ungueltige Anmeldungen bleiben Fehler. Druckerauswahl, Entity-IDs, Karteneinstellungen sowie Platte und Duese bleiben erhalten. Integration, Panel und enthaltene/optionale separate Card sind auf 0.5.6 abgestimmt. Aktualisiere ueber Marketplace und starte HA neu.
 
 **0.5.5 stabil** laedt den bestehenden Kontoeintrag nach erfolgreicher erneuter Token-Eingabe immer neu, auch wenn der gueltige Token bereits unveraendert gespeichert war. Damit bleibt die Verbindung nach „falscher Token → richtiger Token“ nicht trotz Erfolgsmeldung im Fehlerzustand. Druckerauswahl, Entity-IDs, Karteneinstellungen sowie Platte und Duese bleiben erhalten. Optionsaenderungen verwenden den nativen HA-Reload ohne doppelten Listener. Integration, Panel und enthaltene/optionale separate Card sind auf 0.5.5 abgestimmt. Aktualisiere ueber Marketplace und starte HA neu.
@@ -20,7 +22,7 @@ Home-Assistant-Integration fuer Anycubic-Cloud-Drucker mit Statussensoren, MQTT-
 
 **0.5.1 stabil** bündelt die Slicer-Anmelde- und Kopierhilfen aus #48/#49, die automatische ACE-Aktualisierung aus #45 und die Kobra-2-Max-Kamerakorrekturen aus der 0.5.1-Betaserie. Unbekannte Spulenfüllstände werden in Karte und Panel ausgeblendet. MQTT, Cloud-Abruf und ACE-Daten wurden nach dem HA-Neustart am Kobra X und Kobra 3 Combo V2 geprüft; hierfür wurde kein Druck- oder Heizzyklus gestartet. Das Kobra-2-Max-Livebild wurde vom Melder bestätigt; die Rückmeldung zum automatischen Neuversuch beim ersten Kamerastart steht noch aus (#31).
 
-**Hilf mit, weitere Drucker und Firmware-Versionen zu unterstützen.** Die bebilderte Diagnoseanleitung zeigt, wie du in Home Assistant eine Aufzeichnung startest und den geprüften Abschnitt `data` teilst. Nenne Druckermodell, Firmware, Zubehör und den Ablauf während der Aufzeichnung. [Diagnoseanleitung](https://apps.schmittit.de/anycubic_ha_cloud/druckerdiagnose.html) · [Deutsche Testdiskussion #43](https://github.com/ljschmitt/hass-anycubic_cloud_v3/discussions/43)
+**Hilf mit, weitere Drucker und Firmware-Versionen zu unterstützen.** Die bebilderte Diagnoseanleitung zeigt, wie du in Home Assistant eine Aufzeichnung startest und den geprüften Abschnitt `data` teilst. Nenne Druckermodell, Firmware, Zubehör und den Ablauf während der Aufzeichnung. [Diagnoseanleitung](https://schmittapps.de/anycubic_ha_cloud/druckerdiagnose.html) · [Deutsche Testdiskussion #43](https://github.com/ljschmitt/hass-anycubic_cloud_v3/discussions/43)
 
 [Beta 0.4.9-beta.4](https://github.com/ljschmitt/hass-anycubic_cloud_v3/releases/tag/v0.4.9-beta.4) ergänzt im Seitenleisten-Panel **Anycubic Cloud** den Reiter **Druckstatistik** neben **Hauptansicht** und **Nebenansicht**. Er erscheint, sobald für den ausgewählten Drucker mindestens einer der drei Werte aus der Cloud vorliegt. Die Integration legt dafür die Sensoren **Print Count**, **Total Print Time** und **Total Material Used** an. Der Druckzähler verwendet den Wert aus der Anycubic-Druckerliste. Getestet mit Kobra X und Kobra 3 Combo V2. Bei weiteren Modellen hängt die Anzeige von den gemeldeten Werten ab.
 
@@ -30,7 +32,7 @@ Der Anzeigename lautet ab **0.4.5-beta.1** **Anycubic Cloud**, die optionale Das
 
 Die Integration wurde am 02.11.2026 in den [standardmaessigen HACS-Katalog aufgenommen](https://github.com/hacs/default/pull/8869). Eine bestehende Installation als benutzerdefiniertes Repository kann weiterverwendet werden.
 
-> 🗓️ **Aktuelles Release: 0.5.6**
+> 🗓️ **Aktuelles Release: 0.5.7-beta.1**
 >
 > - Kobra X meldet Druckplatte, Duesenmaterial und Durchmesser beim ersten erfolgreichen Cloud-Abruf.
 > - Platten- und Duesenauswahl in Home Assistant und der passenden Card fuer den Kobra X im Leerlauf.
@@ -97,7 +99,7 @@ Wenn du ein noch nicht bestaetigtes Modell testest, bitte Rueckmeldung geben: Wi
 ### Druckerdaten für neue Firmware und Entitäten beitragen
 
 Eine bebilderte Schritt-für-Schritt-Anleitung erklärt den Diagnoseexport und das Teilen des bereinigten Berichts.
-[Textanleitung im Repository](docs/druckerdiagnose.md) · [Anleitung auf der Projektwebsite](https://apps.schmittit.de/anycubic_ha_cloud/druckerdiagnose.html)
+[Textanleitung im Repository](docs/druckerdiagnose.md) · [Anleitung auf der Projektwebsite](https://schmittapps.de/anycubic_ha_cloud/druckerdiagnose.html)
 
 Ab **0.4.9-beta.5**: Über das **Zahnrad** des Anycubic-Cloud-Eintrags kannst du **Druckerdiagnose starten** und einen Drucker auswählen.
 Warte etwa fünf Minuten. Öffne dann den ausgewählten Drucker unter **Geräte** und wähle unter **Geräte-Informationen**
@@ -434,7 +436,7 @@ Fehler, Verbesserungsvorschlaege und Erfahrungen mit weiteren Druckermodellen ko
 
 Slicer Next 2.0.x schreibt den benoetigten Access-Token weiterhin in das aktuelle Debug-Log, verwendet dort aber teilweise den Parameternamen `id_token=` statt der frueheren Zeile `accessToken = ...`. Der folgende Befehl unterstuetzt beide Schreibweisen. Python, ein Repository-Download und Speicherzugriff sind fuer den normalen Weg nicht erforderlich.
 
-[Token-Anleitung mit Kopierknopf für Windows und macOS](https://apps.schmittit.de/anycubic_ha_cloud/slicer-token.html). Der Knopf kopiert den Befehl; erst dessen lokale Ausführung kopiert den Token. Die Bestätigung prüft die Zwischenablage, nicht die Anmeldung beim Cloud-Dienst.
+[Token-Anleitung mit Kopierknopf für Windows und macOS](https://schmittapps.de/anycubic_ha_cloud/slicer-token.html). Der Knopf kopiert den Befehl; erst dessen lokale Ausführung kopiert den Token. Die Bestätigung prüft die Zwischenablage, nicht die Anmeldung beim Cloud-Dienst.
 
 **0.5.1 (#48/#49):** Der HA-Einrichtungsdialog zeigt kurze, getrennte Anleitungen für Windows und macOS. Jeder Bereich verlinkt direkt den passenden Webseiten-Befehl mit Kopierknopf. Jede erneute Token-Eingabe prüft einen frischen API-Client mit den neu eingegebenen Zugangsdaten. In bisherigen Versionen bei einer Ablehnung den Dialog schließen und einen neuen Anmeldeversuch starten, damit kein vorheriger Token weitergeprüft wird. Verwende die integrierte Card oder die passende separate Card **0.5.1**. Ein Kopierfehler und eine Ablehnung durch die Cloud sind unterschiedliche Fehlerbilder; ein dreiteiliger JWT allein belegt keine gültige Anmeldung.
 
