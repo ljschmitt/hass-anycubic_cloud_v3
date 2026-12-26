@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.7-beta.2
 
 - Show a neutral dash for missing, unknown, unavailable, non-finite or invalid print progress and duration values in the shared panel/card frontend. Preserve real zero values, valid percentages, minute/second conversion and long print durations.
 - Keep animation geometry finite while progress is missing; reset/restart time intervals when valid data returns and stop countdowns at zero.

@@ -10,7 +10,7 @@
 
 Home-Assistant-Integration fuer Anycubic-Cloud-Drucker mit Statussensoren, MQTT-Echtzeitupdates, Druck- und Dateifunktionen, ACE-/Materialverwaltung und optionaler Kameraansicht.
 
-**In Vorbereitung – Offline-Anzeige:** Panel und Card zeigen bei fehlenden, unbekannten oder ungültigen Fortschritts- und Zeitwerten `-` statt `NaN`, `invalid duration` oder erfundener Nullwerte. Gültige 0 % und 0 Sekunden bleiben sichtbar. Die Animation bleibt bei fehlendem Fortschritt an einer endlichen Grundposition. Zeitgeber starten erst mit gültigen Daten und laufen nach einer Unterbrechung wieder an. ACE-Zuordnung, Entity-IDs, Karteneinstellungen, Platte und Düse bleiben unverändert.
+**0.5.7-beta.2 (Testversion) – Offline-Anzeige:** Panel und Card zeigen bei fehlenden, unbekannten oder ungültigen Fortschritts- und Zeitwerten `-` statt `NaN`, `invalid duration` oder erfundener Nullwerte. Gültige 0 % und 0 Sekunden bleiben sichtbar. Die Animation bleibt bei fehlendem Fortschritt an einer endlichen Grundposition. Zeitgeber starten erst mit gültigen Daten und laufen nach einer Unterbrechung wieder an. ACE-Zuordnung, Entity-IDs, Karteneinstellungen, Platte und Düse bleiben unverändert. Integration und enthaltene/optionale Card: 0.5.7-beta.2. Nach der Installation über Marketplace Home Assistant neu starten.
 
 **0.5.7-beta.1 (Testversion)** übernimmt [PR #58](https://github.com/ljschmitt/hass-anycubic_cloud_v3/pull/58): optionale Druckstart-Einstellungen für Nivellierung, KI-Erkennung, Flow-Kalibrierung, Vibrationskompensation und Zeitraffer sowie den Upload-Fix für skalare Filamentmengen. Ohne explizite Auswahl bleiben die bisherigen Task-Standardwerte erhalten. Lokale/USB-Druckvorbereitungen werden beim Druckerwechsel einschließlich laufender Anfragen verworfen; verspätete Antworten beeinflussen keinen neuen Dialog. ACE-Zuordnung, Entity-IDs, Karteneinstellungen, Platte und Düse bleiben erhalten. Die Wirkung neuer Optionen hängt von Modell und Firmware ab und ist nicht durch einen Testdruck bestätigt. Integration und passende enthaltene/optionale Card: 0.5.7-beta.1. Zum Testen die Beta in Marketplace auswählen und HA nach der Installation neu starten. [Projektwebsite](https://schmittapps.de/anycubic_ha_cloud/).
 
@@ -34,7 +34,7 @@ Der Anzeigename lautet ab **0.4.5-beta.1** **Anycubic Cloud**, die optionale Das
 
 Die Integration wurde am 02.11.2026 in den [standardmaessigen HACS-Katalog aufgenommen](https://github.com/hacs/default/pull/8869). Eine bestehende Installation als benutzerdefiniertes Repository kann weiterverwendet werden.
 
-> 🗓️ **Aktuelles Release: 0.5.7-beta.1**
+> 🗓️ **Aktuelles Release: 0.5.7-beta.2**
 >
 > - Kobra X meldet Druckplatte, Duesenmaterial und Durchmesser beim ersten erfolgreichen Cloud-Abruf.
 > - Platten- und Duesenauswahl in Home Assistant und der passenden Card fuer den Kobra X im Leerlauf.
