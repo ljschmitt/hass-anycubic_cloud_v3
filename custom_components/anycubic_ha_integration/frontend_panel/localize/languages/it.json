@@ -1,0 +1,10 @@
+{
+  "start_options": {
+    "title": "Opzioni di stampa",
+    "auto_leveling": "Livellamento del piatto",
+    "ai_detect": "Rilevamento AI",
+    "flow_calibration": "Calibrazione del flusso",
+    "vibration_compensation": "Compensazione della risonanza",
+    "camera_timelapse": "Timelapse"
+  }
+}

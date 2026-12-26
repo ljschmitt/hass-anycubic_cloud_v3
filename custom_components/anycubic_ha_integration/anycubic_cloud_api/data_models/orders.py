@@ -167,13 +167,22 @@ class AnycubicProjectCtrlOrderRequest(AnycubicProjectOrderRequest):
         )
 
 
+# Start-print order data.task_settings. Unspecified fields retain the legacy payload.
+PRINT_TASK_OPTIONS = (
+    "auto_leveling",
+    "ai_detect",
+    "flow_calibration",
+    "vibration_compensation",
+    "camera_timelapse",
+)
+
+
 class AnycubicBaseStartPrintRequest:
     __slots__ = (
         "_file_key",
         "_file_name",
         "_filetype",
-        "_task_setting_ai_detect",
-        "_task_setting_camera_timelapse",
+        "_task_settings",
     )
 
     def __init__(
@@ -183,19 +192,24 @@ class AnycubicBaseStartPrintRequest:
         filetype: int = 0,
         task_setting_ai_detect: int = 0,
         task_setting_camera_timelapse: int = 0,
+        task_options: dict[str, bool] | None = None,
     ) -> None:
         self._file_key = file_key
         self._file_name = file_name
         self._filetype = filetype
-        self._task_setting_ai_detect = task_setting_ai_detect
-        self._task_setting_camera_timelapse = task_setting_camera_timelapse
+        self._task_settings: dict[str, int] = {
+            "ai_detect": task_setting_ai_detect,
+            "camera_timelapse": task_setting_camera_timelapse,
+        }
+        if task_options is not None:
+            for name, enabled in task_options.items():
+                if name not in PRINT_TASK_OPTIONS or not isinstance(enabled, bool):
+                    raise ValueError(f"Invalid print option: {name}")
+                self._task_settings[name] = int(enabled)
 
     @property
-    def task_settings(self) -> dict[str, Any]:
-        return {
-            'ai_detect': self._task_setting_ai_detect,
-            'camera_timelapse': self._task_setting_camera_timelapse,
-        }
+    def task_settings(self) -> dict[str, int]:
+        return self._task_settings.copy()
 
     @property
     def data(self) -> dict[str, Any]:

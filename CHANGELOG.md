@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Invalidate local/USB print preparation when switching printers, including during a pending print request. Ignore late responses from the previous preparation so they cannot restore stale file/slot/options or unlock a newer request.
+- Preserve the selected ACE slot order and print options when retrying on the same printer. Cover printer switches, late success/failure, switching back and retries with frontend regression tests.
+
 ## 0.5.6
 
 - Pass the just-validated API session once to the same account's reload. Anycubic can reject an immediate second access-token exchange with `Requests are too frequent`, even after the setup dialog accepted the token. This completes the reload correction from 0.5.5.

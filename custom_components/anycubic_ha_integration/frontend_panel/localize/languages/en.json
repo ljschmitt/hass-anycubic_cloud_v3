@@ -1,4 +1,12 @@
 {
+  "start_options": {
+    "title": "Print options",
+    "auto_leveling": "Bed leveling",
+    "ai_detect": "AI detection",
+    "flow_calibration": "Flow calibration",
+    "vibration_compensation": "Vibration compensation",
+    "camera_timelapse": "Timelapse"
+  },
   "title": "Anycubic Cloud",
   "common": {
     "actions": {

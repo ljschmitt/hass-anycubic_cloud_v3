@@ -73,25 +73,38 @@ class AnycubicGcodeFile(UserDict[str, Any]):
         if self._material_list is not None:
             return self._material_list
 
-        filament_used_g = self.data.get('filament_used_g')
-        filament_used_mm = self.data.get('filament_used_mm')
-        filament_used_cm3 = self.data.get('filament_used_cm3')
+        # Slicer Next writes single-material totals as numbers, not CSV lists.
+        def quantities(key: str) -> list[Any]:
+            value = self.data.get(key)
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                return [value]
+            return value if isinstance(value, list) else []
+
+        filament_used_g = quantities('filament_used_g')
+        filament_used_mm = quantities('filament_used_mm')
+        filament_used_cm3 = quantities('filament_used_cm3')
         ams_data = self.data.get('paint_info')
 
-        if not ams_data:
+        if not isinstance(ams_data, list) or not ams_data:
             raise AnycubicGcodeParsingError(ErrorsGcodeParsing.empty_paint_info)
 
-        if not filament_used_g or len(filament_used_g) < 1:
+        if not filament_used_g:
             raise AnycubicGcodeParsingError(ErrorsGcodeParsing.empty_used_filament)
 
-        if len(filament_used_g) < len(ams_data):
+        if len(filament_used_g) < len(ams_data) or any(
+            not isinstance(paint, dict)
+            or not isinstance(paint.get('paint_index'), int)
+            or isinstance(paint['paint_index'], bool)
+            or not 0 <= paint['paint_index'] < len(filament_used_g)
+            for paint in ams_data
+        ):
             raise AnycubicGcodeParsingError(ErrorsGcodeParsing.invalid_used_filament)
 
-        if not filament_used_mm or len(filament_used_mm) < len(ams_data):
-            filament_used_mm = list([None for x in range(len(ams_data))])
-
-        if not filament_used_cm3 or len(filament_used_cm3) < len(ams_data):
-            filament_used_cm3 = list([None for x in range(len(ams_data))])
+        required = 1 + max(paint['paint_index'] for paint in ams_data)
+        if len(filament_used_mm) < required:
+            filament_used_mm = [None] * required
+        if len(filament_used_cm3) < required:
+            filament_used_cm3 = [None] * required
 
         self._material_list = list([
             {

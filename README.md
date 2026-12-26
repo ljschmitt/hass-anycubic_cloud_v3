@@ -132,6 +132,32 @@ Die Ansicht zeigt die verfügbaren Gesamtwerte und das vorhandene Druckerbild, s
 Getestet wurde der Reiter mit Kobra X und Kobra 3 Combo V2. Weitere Modelle können ihn nutzen, wenn Anycubic
 für sie gültige Gesamtwerte meldet.
 
+### Optionen beim Druckstart
+
+Beim Hochladen sowie beim Drucken aus dem internen Speicher oder von USB stehen fünf Optionen
+pro Druckauftrag zur Verfügung. In Home Assistant kannst du einzelne Felder unter `data` bei
+`print_and_upload_save_in_cloud`, `print_and_upload_no_cloud_save`, `print_file_local` oder
+`print_file_udisk` ergänzen. Die Auswahl von Drucker, Datei und Materialschacht bleibt erhalten.
+
+```yaml
+auto_leveling: true
+ai_detect: true
+flow_calibration: true
+vibration_compensation: true
+camera_timelapse: false
+```
+
+Aktiviere nur Funktionen, die Drucker und Firmware unterstützen. KI-Erkennung und Zeitraffer
+nutzen die Kamera. Ohne die fünf Felder bleibt die bisherige Anfrage unverändert. KI-Erkennung
+und Zeitraffer sind dann aus und die Anfrage enthält keine Vorgaben zur Kalibrierung.
+Die Annahme des Auftrags durch die Cloud bestätigt nicht, dass der Drucker alle Schritte ausgeführt hat.
+
+Beim Druckerwechsel wird eine offene lokale/USB-Druckvorbereitung verworfen, auch wenn ihre
+Anfrage noch läuft. Datei, Slotzuordnung und Druckoptionen müssen für den neu gewählten Drucker
+erneut ausgewählt werden. Verspätete Antworten der vorherigen Anfrage verändern die neue
+Vorbereitung nicht. Ein bereits gesendeter Druckauftrag wird dadurch nicht abgebrochen.
+Beim erneuten Versuch am selben Drucker bleibt die gewählte ACE-Slotreihenfolge erhalten.
+
 ### Druckzeit beim Kobra S1 Max
 
 Ab Version **0.4.4** ist die Druckzeit-Korrektur zu [#17](https://github.com/ljschmitt/hass-anycubic_cloud_v3/issues/17) enthalten: Beim Kobra S1 Max (Modell 20029) wird die verstrichene Druckzeit in Sekunden gemeldet. Die Integration rechnet ausschliesslich diesen Wert in die weiterhin vom Sensor `job_time_elapsed`, Panel und Dashboard-Card erwarteten Minuten um; Sekunden bleiben als Nachkommastellen erhalten. Beispielsweise werden `2601` Sekunden als `43.35` Minuten und damit als 43 Minuten 21 Sekunden angezeigt.

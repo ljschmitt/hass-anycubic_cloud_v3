@@ -1,0 +1,196 @@
+{
+  "services": {
+    "print_and_upload_save_in_cloud": {
+      "name": "Stampa e salva nel cloud",
+      "description": "Carica, salva nel cloud e avvia la stampa.",
+      "fields": {
+        "config_entry": {
+          "name": "Account Anycubic Cloud",
+          "description": "Seleziona la configurazione Anycubic."
+        },
+        "device_id": {
+          "name": "Stampante",
+          "description": "Seleziona la stampante da usare."
+        },
+        "printer_id": {
+          "name": "ID stampante",
+          "description": "Da usare solo in alternativa alla selezione della stampante."
+        },
+        "slot_number": {
+          "name": "Slot ACE",
+          "description": "Elenco degli slot in ordine di colore, ad esempio [1] per il primo slot."
+        },
+        "uploaded_gcode_file": {
+          "name": "File G-code",
+          "description": "Seleziona il file .gcode già preparato."
+        },
+        "auto_leveling": {
+          "name": "Livellamento del piatto",
+          "description": "Misura il piano prima della stampa."
+        },
+        "ai_detect": {
+          "name": "Rilevamento AI",
+          "description": "Usa la fotocamera per rilevare anomalie."
+        },
+        "flow_calibration": {
+          "name": "Calibrazione del flusso",
+          "description": "Calibra il flusso di estrusione prima della stampa."
+        },
+        "vibration_compensation": {
+          "name": "Compensazione della risonanza",
+          "description": "Misura e compensa le vibrazioni prima della stampa."
+        },
+        "camera_timelapse": {
+          "name": "Timelapse",
+          "description": "Registra un video accelerato di questa stampa."
+        }
+      }
+    },
+    "print_and_upload_no_cloud_save": {
+      "name": "Stampa senza salvare nel cloud",
+      "description": "Carica temporaneamente il file nel cloud e avvia la stampa.",
+      "fields": {
+        "config_entry": {
+          "name": "Account Anycubic Cloud",
+          "description": "Seleziona la configurazione Anycubic."
+        },
+        "device_id": {
+          "name": "Stampante",
+          "description": "Seleziona la stampante da usare."
+        },
+        "printer_id": {
+          "name": "ID stampante",
+          "description": "Da usare solo in alternativa alla selezione della stampante."
+        },
+        "slot_number": {
+          "name": "Slot ACE",
+          "description": "Elenco degli slot in ordine di colore, ad esempio [1] per il primo slot."
+        },
+        "uploaded_gcode_file": {
+          "name": "File G-code",
+          "description": "Seleziona il file .gcode già preparato."
+        },
+        "auto_leveling": {
+          "name": "Livellamento del piatto",
+          "description": "Misura il piano prima della stampa."
+        },
+        "ai_detect": {
+          "name": "Rilevamento AI",
+          "description": "Usa la fotocamera per rilevare anomalie."
+        },
+        "flow_calibration": {
+          "name": "Calibrazione del flusso",
+          "description": "Calibra il flusso di estrusione prima della stampa."
+        },
+        "vibration_compensation": {
+          "name": "Compensazione della risonanza",
+          "description": "Misura e compensa le vibrazioni prima della stampa."
+        },
+        "camera_timelapse": {
+          "name": "Timelapse",
+          "description": "Registra un video accelerato di questa stampa."
+        }
+      }
+    },
+    "print_file_local": {
+      "name": "Stampa dalla memoria interna",
+      "description": "Avvia un file nella memoria della stampante.",
+      "fields": {
+        "config_entry": {
+          "name": "Account Anycubic Cloud",
+          "description": "Seleziona la configurazione Anycubic."
+        },
+        "device_id": {
+          "name": "Stampante",
+          "description": "Seleziona la stampante da usare."
+        },
+        "printer_id": {
+          "name": "ID stampante",
+          "description": "Da usare solo in alternativa alla selezione della stampante."
+        },
+        "slot_number": {
+          "name": "Slot ACE",
+          "description": "Elenco degli slot in ordine di colore, ad esempio [1] per il primo slot."
+        },
+        "filename": {
+          "name": "Nome del file",
+          "description": "Nome completo del file G-code."
+        },
+        "path": {
+          "name": "Cartella",
+          "description": "Percorso della cartella contenente il file."
+        },
+        "auto_leveling": {
+          "name": "Livellamento del piatto",
+          "description": "Misura il piano prima della stampa."
+        },
+        "ai_detect": {
+          "name": "Rilevamento AI",
+          "description": "Usa la fotocamera per rilevare anomalie."
+        },
+        "flow_calibration": {
+          "name": "Calibrazione del flusso",
+          "description": "Calibra il flusso di estrusione prima della stampa."
+        },
+        "vibration_compensation": {
+          "name": "Compensazione della risonanza",
+          "description": "Misura e compensa le vibrazioni prima della stampa."
+        },
+        "camera_timelapse": {
+          "name": "Timelapse",
+          "description": "Registra un video accelerato di questa stampa."
+        }
+      }
+    },
+    "print_file_udisk": {
+      "name": "Stampa da USB",
+      "description": "Avvia un file presente sulla chiavetta USB.",
+      "fields": {
+        "config_entry": {
+          "name": "Account Anycubic Cloud",
+          "description": "Seleziona la configurazione Anycubic."
+        },
+        "device_id": {
+          "name": "Stampante",
+          "description": "Seleziona la stampante da usare."
+        },
+        "printer_id": {
+          "name": "ID stampante",
+          "description": "Da usare solo in alternativa alla selezione della stampante."
+        },
+        "slot_number": {
+          "name": "Slot ACE",
+          "description": "Elenco degli slot in ordine di colore, ad esempio [1] per il primo slot."
+        },
+        "filename": {
+          "name": "Nome del file",
+          "description": "Nome completo del file G-code."
+        },
+        "path": {
+          "name": "Cartella",
+          "description": "Percorso della cartella contenente il file."
+        },
+        "auto_leveling": {
+          "name": "Livellamento del piatto",
+          "description": "Misura il piano prima della stampa."
+        },
+        "ai_detect": {
+          "name": "Rilevamento AI",
+          "description": "Usa la fotocamera per rilevare anomalie."
+        },
+        "flow_calibration": {
+          "name": "Calibrazione del flusso",
+          "description": "Calibra il flusso di estrusione prima della stampa."
+        },
+        "vibration_compensation": {
+          "name": "Compensazione della risonanza",
+          "description": "Misura e compensa le vibrazioni prima della stampa."
+        },
+        "camera_timelapse": {
+          "name": "Timelapse",
+          "description": "Registra un video accelerato di questa stampa."
+        }
+      }
+    }
+  }
+}

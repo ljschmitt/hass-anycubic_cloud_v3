@@ -1,4 +1,12 @@
 {
+  "start_options": {
+    "title": "Druckoptionen",
+    "auto_leveling": "Bettnivellierung",
+    "ai_detect": "KI-Erkennung",
+    "flow_calibration": "Flusskalibrierung",
+    "vibration_compensation": "Vibrationskompensation",
+    "camera_timelapse": "Zeitraffer"
+  },
   "title": "Anycubic Cloud",
   "common": {
     "actions": {

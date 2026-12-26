@@ -126,6 +126,26 @@ print_and_upload_save_in_cloud:
       selector:
         file:
           accept: ".gcode,text/x-gcode,text/plain,application/octet-stream"
+    auto_leveling: &print_auto_leveling
+      required: false
+      selector:
+        boolean:
+    ai_detect: &print_ai_detect
+      required: false
+      selector:
+        boolean:
+    flow_calibration: &print_flow_calibration
+      required: false
+      selector:
+        boolean:
+    vibration_compensation: &print_vibration_compensation
+      required: false
+      selector:
+        boolean:
+    camera_timelapse: &print_camera_timelapse
+      required: false
+      selector:
+        boolean:
 print_and_upload_no_cloud_save:
   fields:
     config_entry: *anycubic_config_entry
@@ -133,6 +153,11 @@ print_and_upload_no_cloud_save:
     printer_id: *printer_id
     slot_number: *slot_number_list
     uploaded_gcode_file: *uploaded_gcode_file
+    auto_leveling: *print_auto_leveling
+    ai_detect: *print_ai_detect
+    flow_calibration: *print_flow_calibration
+    vibration_compensation: *print_vibration_compensation
+    camera_timelapse: *print_camera_timelapse
 print_file_local: &print_file_printer
   fields:
     config_entry: *anycubic_config_entry
@@ -147,6 +172,11 @@ print_file_local: &print_file_printer
       required: false
       selector:
         text:
+    auto_leveling: *print_auto_leveling
+    ai_detect: *print_ai_detect
+    flow_calibration: *print_flow_calibration
+    vibration_compensation: *print_vibration_compensation
+    camera_timelapse: *print_camera_timelapse
 print_file_udisk: *print_file_printer
 delete_file_local: &delete_file_printer
   fields:

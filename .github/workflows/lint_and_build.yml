@@ -36,7 +36,7 @@ jobs:
           path: "custom_components"
       - name: Run unit tests
         run: |
-          python -m pip install cryptography
+          python -m pip install cryptography aiofiles aiohttp bcrypt voluptuous PyYAML
           python -m unittest discover -s tests
       - name: Run mypy
         uses: jpetrucciani/mypy-check@master
@@ -74,6 +74,8 @@ jobs:
         run: node tests/test_print_time_frontend.cjs
       - name: Test panel and card ACE drying controls
         run: node tests/test_ace_drying_frontend.cjs
+      - name: Test print start options
+        run: node tests/test_start_options_frontend.cjs
       - name: Test Kobra 2 Max camera signaling
         run: node tests/test_kinesis_viewer_frontend.cjs
       - name: Test lazy cloud camera SDK loading
