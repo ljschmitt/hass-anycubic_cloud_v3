@@ -682,16 +682,50 @@ export function secondsToDuration(seconds: number): dfnsDuration {
   return milliSecondsToDuration(seconds * 1e3);
 }
 
+export function getPrintProgress(value: unknown): number | undefined {
+  if (
+    (typeof value !== "number" && typeof value !== "string") ||
+    (typeof value === "string" && !value.trim())
+  ) {
+    return undefined;
+  }
+  const progress = Number(value);
+  return Number.isFinite(progress) && progress >= 0 && progress <= 100
+    ? progress
+    : undefined;
+}
+
+export function formatPrintProgress(
+  value: unknown,
+  round: boolean = false,
+): string {
+  const progress = getPrintProgress(value);
+  return progress === undefined
+    ? "-"
+    : `${round ? Math.round(progress) : progress}%`;
+}
+
 export const formatDuration = (
   time: number | string | undefined,
   round: boolean,
 ): string => {
-  if (time !== 0 && (!time || isNaN(time as number))) {
-    return "invalid duration";
+  if (
+    (typeof time !== "number" && typeof time !== "string") ||
+    (typeof time === "string" && !time.trim())
+  ) {
+    return "-";
   }
-  const dur: dfnsDuration = secondsToDuration(
-    round ? Math.ceil(Number(time) / 60) * 60 : Number(time),
-  );
+  const secondsValue = Number(time);
+  const secondsRounded = round
+    ? Math.ceil(secondsValue / 60) * 60
+    : secondsValue;
+  if (
+    secondsValue < 0 ||
+    !Number.isFinite(new Date(secondsRounded * 1e3).getTime())
+  ) {
+    return "-";
+  }
+  const dur: dfnsDuration = secondsToDuration(secondsRounded);
 
   const days: string = dur.days && dur.days > 0 ? `${dur.days}d` : "";
   const hours: string = dur.hours && dur.hours > 0 ? `${dur.hours}h` : "";
@@ -700,7 +734,7 @@ export const formatDuration = (
   const seconds: string =
     dur.seconds && dur.seconds > 0 ? `${dur.seconds}s` : round ? "" : "0s";
 
-  return `${days}${hours}${minutes}${seconds}`;
+  return `${days}${hours}${minutes}${seconds}` || (round ? "0m" : "0s");
 };
 
 export const formatFutureTime = (
@@ -709,15 +743,20 @@ export const formatFutureTime = (
   use_24hr: boolean,
 ): string => {
   if (
-    futureSeconds !== 0 &&
-    (!futureSeconds || isNaN(futureSeconds as number))
+    (typeof futureSeconds !== "number" && typeof futureSeconds !== "string") ||
+    (typeof futureSeconds === "string" && !futureSeconds.trim()) ||
+    !Number.isFinite(Number(futureSeconds)) ||
+    Number(futureSeconds) < 0
   ) {
-    return "invalid time";
+    return "-";
   }
   const fmtSeconds = round ? "" : ":ss";
   const fmtString = use_24hr ? `HH:mm${fmtSeconds}` : `h:mm${fmtSeconds} a`;
   const newDate = new Date();
   newDate.setSeconds(newDate.getSeconds() + Number(futureSeconds));
+  if (!Number.isFinite(newDate.getTime())) {
+    return "-";
+  }
   return dfnsFormat(newDate, fmtString);
 };
 
@@ -740,32 +779,31 @@ export const calculateTimeStat = (
 };
 
 export function getEntityTotalSeconds(
-  timeEntity: HassEntity,
+  timeEntity: HassEntity | undefined,
   isSeconds: boolean = false,
-): number {
-  let result: number;
-  if (timeEntity.state) {
-    if (timeEntity.state.includes(", ")) {
-      const [days_string, time_string] = timeEntity.state.split(", ");
-      const [hours, minutes, seconds] = time_string.split(":");
-      const day_match = days_string.match(/\d+/);
-      const days = day_match ? day_match[0] : 0;
-      result =
-        +days * 60 * 60 * 24 + +hours * 60 * 60 + +minutes * 60 + +seconds;
-    } else if (timeEntity.state.includes(":")) {
-      const [hours, minutes, seconds] = timeEntity.state.split(":");
-      result = +hours * 60 * 60 + +minutes * 60 + +seconds;
-    } else if (isSeconds) {
-      const seconds = timeEntity.state;
-      result = +seconds;
-    } else {
-      const minutes = timeEntity.state;
-      result = +minutes * 60;
-    }
-  } else {
-    result = 0;
+): number | undefined {
+  if (typeof timeEntity?.state !== "string" || !timeEntity.state.trim()) {
+    return undefined;
   }
-  return result;
+  const state = timeEntity.state.trim();
+  const duration = state.match(
+    /^(?:(\d+) days?, )?(\d+):(\d{2}):(\d{2}(?:\.\d+)?)$/,
+  );
+  let total: number;
+  if (duration) {
+    const [, days, hours, minutes, seconds] = duration;
+    if (Number(minutes) >= 60 || Number(seconds) >= 60) {
+      return undefined;
+    }
+    total =
+      Number(days || 0) * 86400 +
+      Number(hours) * 3600 +
+      Number(minutes) * 60 +
+      Number(seconds);
+  } else {
+    total = Number(state) * (isSeconds ? 1 : 60);
+  }
+  return Number.isFinite(total) && total >= 0 ? total : undefined;
 }
 
 export const temperatureUnitFromEntity = (

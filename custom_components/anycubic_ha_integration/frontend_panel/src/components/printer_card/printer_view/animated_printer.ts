@@ -9,6 +9,7 @@ import { getDimensions } from "./utils";
 import { customElementIfUndef } from "../../../internal/register-custom-element";
 
 import {
+  getPrintProgress,
   getPrinterImageStateUrl,
   getPrinterSensorStateObj,
   isPrintStatePrinting,
@@ -149,7 +150,7 @@ export class AnycubicPrintercardAnimatedPrinter extends LitElement {
           : undefined;
       }
       this._progressNum =
-        Number(
+        (getPrintProgress(
           getPrinterSensorStateObj(
             this.hass,
             this.printerEntities,
@@ -157,7 +158,7 @@ export class AnycubicPrintercardAnimatedPrinter extends LitElement {
             "job_progress",
             0,
           ).state,
-        ) / 100;
+        ) ?? 0) / 100;
       const printingState = getPrinterSensorStateObj(
         this.hass,
         this.printerEntities,

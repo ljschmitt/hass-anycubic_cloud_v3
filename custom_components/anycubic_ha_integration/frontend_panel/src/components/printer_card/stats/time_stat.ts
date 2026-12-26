@@ -39,7 +39,7 @@ export class AnycubicPrintercardStatTime extends LitElement {
   public running?: boolean = true;
 
   @state()
-  private currentTime: number | string | undefined = 0;
+  private currentTime: number | undefined;
 
   @state()
   private lastIntervalId: number = -1;
@@ -53,9 +53,10 @@ export class AnycubicPrintercardStatTime extends LitElement {
 
     if (this.lastIntervalId !== -1) {
       clearInterval(this.lastIntervalId);
+      this.lastIntervalId = -1;
     }
 
-    this.currentTime = getEntityTotalSeconds(this.timeEntity);
+    this.currentTime = getEntityTotalSeconds(this.timeEntity, this.isSeconds);
 
     this._updateInterval();
   }
@@ -73,7 +74,7 @@ export class AnycubicPrintercardStatTime extends LitElement {
   }
 
   private _updateInterval(): void {
-    if (!this.running) {
+    if (!this.running || this.currentTime === undefined) {
       if (this.lastIntervalId !== -1) {
         clearInterval(this.lastIntervalId);
         this.lastIntervalId = -1;
@@ -109,11 +110,8 @@ export class AnycubicPrintercardStatTime extends LitElement {
   }
 
   private _incTime(): void {
-    if (
-      this.currentTime === 0 ||
-      (this.currentTime && !isNaN(this.currentTime as number))
-    ) {
-      this.currentTime = Number(this.currentTime) + this.direction;
+    if (this.currentTime !== undefined && Number.isFinite(this.currentTime)) {
+      this.currentTime = Math.max(0, this.currentTime + this.direction);
     }
   }
 

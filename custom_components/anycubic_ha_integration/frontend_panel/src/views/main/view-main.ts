@@ -4,6 +4,7 @@ import { property, state } from "lit/decorators.js";
 import { localize } from "../../../localize/localize";
 
 import {
+  formatPrintProgress,
   getPanelACEMonitoredStats,
   getPanelBasicMonitoredStats,
   getPanelFDMMonitoredStats,
@@ -227,14 +228,13 @@ export class AnycubicViewMain extends LitElement {
         this.printerEntityIdPart,
         "target_hotbed_temperature",
       );
-      const projProgress = getPrinterSensorStateFloat(
+      const projProgress = getPrinterSensorStateString(
         this.hass,
         this.printerEntities,
         this.printerEntityIdPart,
         "job_progress",
       );
-      this.jobStateProgress =
-        typeof projProgress !== "undefined" ? `${projProgress}%` : "0%";
+      this.jobStateProgress = formatPrintProgress(projProgress);
       this.jobStatePrintState = getPrinterSensorStateString(
         this.hass,
         this.printerEntities,

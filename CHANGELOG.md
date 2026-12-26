@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Show a neutral dash for missing, unknown, unavailable, non-finite or invalid print progress and duration values in the shared panel/card frontend. Preserve real zero values, valid percentages, minute/second conversion and long print durations.
+- Keep animation geometry finite while progress is missing; reset/restart time intervals when valid data returns and stop countdowns at zero.
+- Add regression coverage for horizontal/vertical rendering, offline-to-online timer recovery, malformed states, S1 Max and legacy units. Existing ACE/rack mappings and hardware selections are unchanged.
+
 ## 0.5.7-beta.1
 
 - Include PR #58 by @mancioshell: optional leveling, AI detection, flow calibration, vibration compensation and timelapse settings across the four upload/local/USB print actions. Omitted settings retain the existing payload defaults; firmware support still requires model-specific testing.

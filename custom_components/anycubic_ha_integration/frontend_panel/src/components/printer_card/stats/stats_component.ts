@@ -7,6 +7,7 @@ import { localize } from "../../../../localize/localize";
 import { customElementIfUndef } from "../../../internal/register-custom-element";
 
 import {
+  formatPrintProgress,
   getPrinterBinarySensorState,
   getPrinterSensorStateObj,
   isPrintStatePrinting,
@@ -59,7 +60,7 @@ export class AnycubicPrintercardStatsComponent extends LitElement {
   public printerEntityIdPart: string | undefined;
 
   @property({ attribute: "progress-percent" })
-  public progressPercent: number = 0;
+  public progressPercent: number | undefined;
 
   @state()
   private _statTranslations: TranslationDict;
@@ -361,9 +362,7 @@ export class AnycubicPrintercardStatsComponent extends LitElement {
           ? html`
               <div class="ac-stats-box ac-stats-part-percent">
                 <p class="ac-stats-part-percent-text">
-                  ${this.round
-                    ? Math.round(this.progressPercent)
-                    : this.progressPercent}%
+                  ${formatPrintProgress(this.progressPercent, this.round)}
                 </p>
               </div>
             `

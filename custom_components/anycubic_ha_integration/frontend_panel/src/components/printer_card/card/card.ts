@@ -30,9 +30,11 @@ import {
 } from "../../../types";
 
 import {
+  formatPrintProgress,
   getDefaultMonitoredStats,
   getEntityState,
   getEntityStateBinary,
+  getPrintProgress,
   getPrinterEntities,
   getPrinterEntityIdPart,
   getPrinterSensorStateObj,
@@ -187,7 +189,7 @@ export class AnycubicPrintercardCard extends LitElement {
   private printerEntityIdPart: string | undefined;
 
   @state()
-  private progressPercent: number = 0;
+  private progressPercent: number | undefined;
 
   @state()
   private _buttonPrintSettings: string;
@@ -451,9 +453,7 @@ export class AnycubicPrintercardCard extends LitElement {
           ></anycubic-printercard-printer_view>
           ${this.vertical
             ? html`<p class="ac-printer-card-info-vertprog">
-                ${this.round
-                  ? Math.round(this.progressPercent)
-                  : this.progressPercent}%
+                ${formatPrintProgress(this.progressPercent, this.round)}
               </p>`
             : nothing}
         </div>
@@ -976,8 +976,8 @@ export class AnycubicPrintercardCard extends LitElement {
     this.hiddenOverride = !this.hiddenOverride;
   };
 
-  private _percentComplete(): number {
-    return Number(
+  private _percentComplete(): number | undefined {
+    return getPrintProgress(
       getPrinterSensorStateObj(
         this.hass,
         this.printerEntities,
