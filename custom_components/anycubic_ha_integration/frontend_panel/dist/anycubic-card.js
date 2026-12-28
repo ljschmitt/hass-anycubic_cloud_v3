@@ -2258,7 +2258,7 @@
     return a ? Qe(t, a, n, s) : o;
   }
   function ci(t) {
-    return ["printing", "preheating", "paused", "downloading", "checking"].includes(t);
+    return ["printing", "preheating", "leveling", "paused", "downloading", "checking"].includes(t);
   }
   function hi(t) {
     return e = 1e3 * t, Te({
@@ -4954,7 +4954,7 @@
       p = u ? ts("card.ready", r) : "off" === l ? "Offline" : "on" === l && (h || d) ? "Busy" : "-";
     return {
       status: "-" === o ? p : Ke(o),
-      color: "off" === l ? "#f44336" : u ? "#4caf50" : "-" === o ? "#9e9e9e" : (g = o, "preheating" === g ? "#ffc107" : ci(g) ? "#4caf50" : "unknown" === g ? "#f44336" : "operational" === g || "finished" === g ? "#00bcd4" : "#f44336"),
+      color: "off" === l ? "#f44336" : u ? "#4caf50" : "-" === o ? "#9e9e9e" : (g = o, "preheating" === g || "leveling" === g ? "#ffc107" : ci(g) ? "#4caf50" : "unknown" === g ? "#f44336" : "operational" === g || "finished" === g ? "#00bcd4" : "#f44336"),
       printing: ci(o),
       online: "on" === l ? "Online" : "off" === l ? "Offline" : "-",
       availability: "off" === l && "available" === a ? "-" : Ke(a)
@@ -11161,7 +11161,7 @@
   };
   n([_t()], Ao.prototype, "hass", void 0), n([_t()], Ao.prototype, "language", void 0), n([_t({
     attribute: "card-config"
-  })], Ao.prototype, "cardConfig", void 0), n([_t()], Ao.prototype, "printers", void 0), n([yt()], Ao.prototype, "configPage", void 0), n([yt()], Ao.prototype, "availableStats", void 0), n([yt()], Ao.prototype, "formSchemaMain", void 0), n([yt()], Ao.prototype, "formSchemaColours", void 0), n([yt()], Ao.prototype, "printerEntities", void 0), n([yt()], Ao.prototype, "printerEntityIdPart", void 0), n([yt()], Ao.prototype, "hasColorbox", void 0), n([yt()], Ao.prototype, "isLCD", void 0), n([yt()], Ao.prototype, "_tabMain", void 0), n([yt()], Ao.prototype, "_tabStats", void 0), n([yt()], Ao.prototype, "_tabColours", void 0), n([yt()], Ao.prototype, "_labelPrinter_id", void 0), n([yt()], Ao.prototype, "_labelVertical", void 0), n([yt()], Ao.prototype, "_labelRound", void 0), n([yt()], Ao.prototype, "_labelUse_24hr", void 0), n([yt()], Ao.prototype, "_labelShowSettingsButton", void 0), n([yt()], Ao.prototype, "_labelAlwaysShow", void 0), n([yt()], Ao.prototype, "_labelTemperatureUnit", void 0), n([yt()], Ao.prototype, "_labelLightEntityId", void 0), n([yt()], Ao.prototype, "_labelPowerEntityId", void 0), n([yt()], Ao.prototype, "_labelCameraEntityId", void 0), n([yt()], Ao.prototype, "_labelScaleFactor", void 0), n([yt()], Ao.prototype, "_labelSlotColors", void 0), Ao = n([Ei("anycubic-printercard-configure")], Ao), window.console.info("%c ANYCUBIC-CARD %c v0.5.7-beta.4 ", "color: orange; font-weight: bold; background: black", "color: white; font-weight: bold; background: dimgray");
+  })], Ao.prototype, "cardConfig", void 0), n([_t()], Ao.prototype, "printers", void 0), n([yt()], Ao.prototype, "configPage", void 0), n([yt()], Ao.prototype, "availableStats", void 0), n([yt()], Ao.prototype, "formSchemaMain", void 0), n([yt()], Ao.prototype, "formSchemaColours", void 0), n([yt()], Ao.prototype, "printerEntities", void 0), n([yt()], Ao.prototype, "printerEntityIdPart", void 0), n([yt()], Ao.prototype, "hasColorbox", void 0), n([yt()], Ao.prototype, "isLCD", void 0), n([yt()], Ao.prototype, "_tabMain", void 0), n([yt()], Ao.prototype, "_tabStats", void 0), n([yt()], Ao.prototype, "_tabColours", void 0), n([yt()], Ao.prototype, "_labelPrinter_id", void 0), n([yt()], Ao.prototype, "_labelVertical", void 0), n([yt()], Ao.prototype, "_labelRound", void 0), n([yt()], Ao.prototype, "_labelUse_24hr", void 0), n([yt()], Ao.prototype, "_labelShowSettingsButton", void 0), n([yt()], Ao.prototype, "_labelAlwaysShow", void 0), n([yt()], Ao.prototype, "_labelTemperatureUnit", void 0), n([yt()], Ao.prototype, "_labelLightEntityId", void 0), n([yt()], Ao.prototype, "_labelPowerEntityId", void 0), n([yt()], Ao.prototype, "_labelCameraEntityId", void 0), n([yt()], Ao.prototype, "_labelScaleFactor", void 0), n([yt()], Ao.prototype, "_labelSlotColors", void 0), Ao = n([Ei("anycubic-printercard-configure")], Ao), window.console.info("%c ANYCUBIC-CARD %c v0.5.7-beta.5 ", "color: orange; font-weight: bold; background: black", "color: white; font-weight: bold; background: dimgray");
   const Po = vi();
   t.AnycubicPrintercardEditor = class extends pt {
     constructor() {

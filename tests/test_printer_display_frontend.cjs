@@ -63,6 +63,7 @@ for (const data of [
 assert.equal(display({ printer_online: "off" }).status, "Offline");
 assert.equal(display({ printer_online: "off", job_state: "finished" }).color, "#f44336");
 for (const [job, active, color] of [
+  ["leveling", true, "#ffc107"],
   ["finished", false, "#00bcd4"], ["preheating", true, "#ffc107"], ["printing", true, "#4caf50"],
   ["paused", true, "#4caf50"], ["checking", true, "#4caf50"], ["downloading", true, "#4caf50"],
   ["failed", false, "#f44336"], ["operational", false, "#00bcd4"],
@@ -72,6 +73,16 @@ for (const [job, active, color] of [
   assert.equal(view.printing, active);
   assert.equal(view.color, color);
 }
+// An active job can alternate between leveling and heating before it prints.
+for (const state of ["preheating", "leveling", "preheating", "printing"]) {
+  const view = display({
+    job_state: state, job_in_progress: "on", current_status: "busy", is_busy: "on", is_available: "off",
+  });
+  assert.equal(view.printing, true, state + " must keep the details and timers active");
+  assert.equal(view.color, state === "printing" ? "#4caf50" : "#ffc107");
+}
+assert.equal(display({ job_state: "Leveling" }).status, "Leveling");
+assert.equal(display({ job_state: "leveling", printer_online: "off" }).color, "#f44336");
 assert.equal(displayText("Example.3mf"), "Example.3mf");
 assert.equal(displayText("0"), "0");
 

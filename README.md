@@ -12,6 +12,10 @@ Home-Assistant-Integration fuer Anycubic-Cloud-Drucker mit Statussensoren, MQTT-
 
 > **Inoffizielles Community-Projekt.** Diese Integration läuft in Home Assistant. Sie wird unabhängig von Anycubic entwickelt und betreut. Sie verändert weder die Druckerfirmware noch die Anycubic-App oder den Slicer. Prüfe vor der Einrichtung die [Nutzungsbedingungen von Anycubic](https://www.anycubic.com/en/termsService) und die [Hinweise zum Cloud-Zugriff](#cloud-zugriff).
 
+**0.5.7-beta.5 (Testversion) – Bettnivellierung in Panel und Card.** Bei „Leveling“ bleiben die Druckdetails auch dann sichtbar, wenn „Immer anzeigen“ ausgeschaltet ist. Der Punkt ist wie beim Vorheizen gelb. Die Zeitgeber laufen bei gültigen Werten weiter. Das gilt für alle Modelle, die „Leveling“ melden. Der Wechsel zurück zu „Preheating“ oder weiter zu „Printing“ klappt die Anzeige nicht mehr ein. Die Einstellung zur automatischen Nivellierung beim Druckstart bleibt unverändert.
+
+Nach Abschluss laufender Drucke die Integration über Marketplace aktualisieren und Home Assistant neu starten. Die enthaltene Card wird dabei aktualisiert. Wer das eigenständige Modul nutzt, aktualisiert anschließend die [separate Card auf 0.5.7-beta.5](https://github.com/ljschmitt/hass-anycubic_card/releases/tag/v0.5.7-beta.5). Bei Bedarf das Dashboard neu laden.
+
 **0.5.7-beta.4 (Testversion) – Leerlaufanzeige in Panel und Card.** Ist der Drucker online und verfügbar, fehlt der Auftragsstatus und ist kein laufender oder pausierter Auftrag gemeldet, erscheint „Bereit“ mit grünem Punkt. Ein gemeldeter Auftragsstatus wie „Finished“ bleibt sichtbar. Fehlende Temperatur-, Projekt-, Schicht- und Lüfterwerte erscheinen als Strich. Echte Nullwerte bleiben erhalten. Die Anzeige ändert keine Sensorwerte oder Druckbefehle.
 
 In Marketplace die Integration aktualisieren und Home Assistant neu starten. Die enthaltene Card wird mitgeliefert. Wer das eigenständige Modul nutzt, aktualisiert zusätzlich die [separate Card auf 0.5.7-beta.4](https://github.com/ljschmitt/hass-anycubic_card/releases/tag/v0.5.7-beta.4). Bei einer veralteten Anzeige die Dashboard-Seite neu laden. Bestehende Einstellungen und Entity-IDs bleiben erhalten.
@@ -46,7 +50,7 @@ Der Anzeigename lautet ab **0.4.5-beta.1** **Anycubic Cloud**, die optionale Das
 
 Die Integration wurde am 02.11.2026 in den [standardmaessigen HACS-Katalog aufgenommen](https://github.com/hacs/default/pull/8869). Eine bestehende Installation als benutzerdefiniertes Repository kann weiterverwendet werden.
 
-> 🗓️ **Aktuelles Release: 0.5.7-beta.4**
+> 🗓️ **Aktuelles Release: 0.5.7-beta.5**
 >
 > - Kobra X meldet Druckplatte, Duesenmaterial und Durchmesser beim ersten erfolgreichen Cloud-Abruf.
 > - Platten- und Duesenauswahl in Home Assistant und der passenden Card fuer den Kobra X im Leerlauf.

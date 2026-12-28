@@ -606,6 +606,7 @@ export function isPrintStatePrinting(printStateString: string): boolean {
   return [
     "printing",
     "preheating",
+    "leveling",
     "paused",
     "downloading",
     "checking",
@@ -613,7 +614,7 @@ export function isPrintStatePrinting(printStateString: string): boolean {
 }
 
 export function printStateStatusColor(printStateString: string): string {
-  if (printStateString === "preheating") {
+  if (printStateString === "preheating" || printStateString === "leveling") {
     return "#ffc107";
   } else if (isPrintStatePrinting(printStateString)) {
     return "#4caf50";

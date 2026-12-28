@@ -2291,7 +2291,7 @@
     return e.length > 2 ? e[2] : "main";
   }
   function ui(t) {
-    return ["printing", "preheating", "paused", "downloading", "checking"].includes(t);
+    return ["printing", "preheating", "leveling", "paused", "downloading", "checking"].includes(t);
   }
   function gi(t) {
     return e = 1e3 * t, Te({
@@ -4568,7 +4568,7 @@
       u = p ? wn("card.ready", r) : "off" === l ? "Offline" : "on" === l && (h || d) ? "Busy" : "-";
     return {
       status: "-" === s ? u : Xe(s),
-      color: "off" === l ? "#f44336" : p ? "#4caf50" : "-" === s ? "#9e9e9e" : (g = s, "preheating" === g ? "#ffc107" : ui(g) ? "#4caf50" : "unknown" === g ? "#f44336" : "operational" === g || "finished" === g ? "#00bcd4" : "#f44336"),
+      color: "off" === l ? "#f44336" : p ? "#4caf50" : "-" === s ? "#9e9e9e" : (g = s, "preheating" === g || "leveling" === g ? "#ffc107" : ui(g) ? "#4caf50" : "unknown" === g ? "#f44336" : "operational" === g || "finished" === g ? "#00bcd4" : "#f44336"),
       printing: ui(s),
       online: "on" === l ? "Online" : "off" === l ? "Offline" : "-",
       availability: "off" === l && "available" === a ? "-" : Xe(a)
@@ -12183,7 +12183,7 @@
     }
   };
   n([ft()], js.prototype, "_serviceName", void 0), js = n([Si("anycubic-view-print-save_in_cloud")], js);
-  var Vs = "0.5.7-beta.4";
+  var Vs = "0.5.7-beta.5";
   const Xs = ["print_count", "total_print_time", "total_material_used"];
   window.console.info(`%c ANYCUBIC-PANEL %c v${Vs} `, "color: orange; font-weight: bold; background: black", "color: white; font-weight: bold; background: dimgray"), t.AnycubicCloudPanel = class extends ut {
     constructor() {

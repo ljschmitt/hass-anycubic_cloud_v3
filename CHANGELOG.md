@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.7-beta.5
+
+- Treat the reported Leveling phase as active preparation across models. The built-in panel and dashboard card now keep details open, show the amber preheating color and retain active timers during leveling.
+- Preserve offline and failure indicators, idle behavior, print commands and automatic leveling options. The optional standalone card has the same version.
+
 ## 0.5.7-beta.4
 
 - Show localized Ready with a green dot when online and available without job data. Retain the reported state for existing jobs and keep visibility, timers and print controls tied to actual job data.
