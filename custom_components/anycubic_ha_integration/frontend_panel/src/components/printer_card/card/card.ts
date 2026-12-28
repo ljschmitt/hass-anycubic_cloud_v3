@@ -39,10 +39,9 @@ import {
   getPrinterEntityIdPart,
   getPrinterSensorStateObj,
   getStrictMatchingEntity,
-  isPrintStatePrinting,
-  printStateStatusColor,
   undefinedDefault,
 } from "../../../helpers";
+import { printerDisplay } from "../../../printer_display";
 
 import "../camera_view/camera_view.ts";
 import "../multicolorbox_view/multicolorbox_view.ts";
@@ -271,18 +270,17 @@ export class AnycubicPrintercardCard extends LitElement {
         true,
         false,
       ) as boolean;
-      const printStateString = getPrinterSensorStateObj(
+      const display = printerDisplay(
         this.hass,
         this.printerEntities,
         this.printerEntityIdPart,
-        "job_state",
-        "unknown",
-      ).state.toLowerCase();
-      this.isPrinting = isPrintStatePrinting(printStateString);
+        this.language,
+      );
+      this.isPrinting = display.printing;
       this.isHidden = !this.alwaysShow
         ? !this.hiddenOverride && !this.isPrinting
         : false;
-      this.statusColor = printStateStatusColor(printStateString);
+      this.statusColor = display.color;
       this.lightIsOn = getEntityStateBinary(
         this.hass,
         { entity_id: this.lightEntityId ?? "" },

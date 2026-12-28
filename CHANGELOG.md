@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.7-beta.4
+
+- Show localized Ready with a green dot when online and available without job data. Retain the reported state for existing jobs and keep visibility, timers and print controls tied to actual job data.
+- Display a dash for missing temperatures, project names, layers and fan readings. Preserve legitimate zeroes and Celsius/Fahrenheit conversion. Use the same fallback in the panel details and the shared card.
+- Release the matching optional standalone card at 0.5.7-beta.4. No backend or entity changes.
+
 ## 0.5.7-beta.3
 
 - Bind account checks, reauthentication and printer selection to the current entry. Retire the shared on-disk session cache. Keep one-use session handover in memory for up to 60 seconds to avoid repeated token exchanges.

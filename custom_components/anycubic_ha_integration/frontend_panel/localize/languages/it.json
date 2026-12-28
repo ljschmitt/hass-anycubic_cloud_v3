@@ -1,4 +1,7 @@
 {
+  "card": {
+    "ready": "Pronta"
+  },
   "start_options": {
     "title": "Opzioni di stampa",
     "auto_leveling": "Livellamento del piatto",

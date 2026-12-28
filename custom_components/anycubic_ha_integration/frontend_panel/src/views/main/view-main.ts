@@ -4,6 +4,7 @@ import { property, state } from "lit/decorators.js";
 import { localize } from "../../../localize/localize";
 
 import {
+  displayNumber,
   formatPrintProgress,
   getPanelACEMonitoredStats,
   getPanelBasicMonitoredStats,
@@ -18,6 +19,7 @@ import {
   getPrinterUpdateEntityState,
   isFDMPrinter,
 } from "../../helpers";
+import { printerDisplay } from "../../printer_display";
 import { customElementIfUndef } from "../../internal/register-custom-element";
 import {
   HassDevice,
@@ -175,7 +177,8 @@ export class AnycubicViewMain extends LitElement {
 
     if (
       changedProperties.has("hass") ||
-      changedProperties.has("selectedPrinterID")
+      changedProperties.has("selectedPrinterID") ||
+      changedProperties.has("language")
     ) {
       this.isFDM = isFDMPrinter(
         this.hass,
@@ -188,44 +191,30 @@ export class AnycubicViewMain extends LitElement {
         this.printerEntityIdPart,
         "printer_firmware",
       );
-      this.printerStateAvailable = getPrinterBinarySensorState(
+      const display = printerDisplay(
         this.hass,
         this.printerEntities,
         this.printerEntityIdPart,
-        "is_available",
-        "Available",
-        "Busy",
+        this.language,
       );
-      this.printerStateOnline = getPrinterBinarySensorState(
-        this.hass,
-        this.printerEntities,
-        this.printerEntityIdPart,
-        "printer_online",
-        "Online",
-        "Offline",
-      );
-      this.printerStateCurrNozzleTemp = getPrinterSensorStateFloat(
-        this.hass,
-        this.printerEntities,
-        this.printerEntityIdPart,
-        "nozzle_temperature",
-      );
-      this.printerStateCurrHotbedTemp = getPrinterSensorStateFloat(
-        this.hass,
-        this.printerEntities,
-        this.printerEntityIdPart,
-        "hotbed_temperature",
-      );
-      this.printerStateTargetNozzleTemp = getPrinterSensorStateFloat(
-        this.hass,
-        this.printerEntities,
-        this.printerEntityIdPart,
+      this.printerStateAvailable = display.availability;
+      this.printerStateOnline = display.online;
+      this.jobStatePrintState = display.status;
+      const temperature = (key: string): number | undefined =>
+        displayNumber(
+          getPrinterSensorStateString(
+            this.hass,
+            this.printerEntities,
+            this.printerEntityIdPart,
+            key,
+          ),
+        );
+      this.printerStateCurrNozzleTemp = temperature("nozzle_temperature");
+      this.printerStateCurrHotbedTemp = temperature("hotbed_temperature");
+      this.printerStateTargetNozzleTemp = temperature(
         "target_nozzle_temperature",
       );
-      this.printerStateTargetHotbedTemp = getPrinterSensorStateFloat(
-        this.hass,
-        this.printerEntities,
-        this.printerEntityIdPart,
+      this.printerStateTargetHotbedTemp = temperature(
         "target_hotbed_temperature",
       );
       const projProgress = getPrinterSensorStateString(
@@ -235,13 +224,6 @@ export class AnycubicViewMain extends LitElement {
         "job_progress",
       );
       this.jobStateProgress = formatPrintProgress(projProgress);
-      this.jobStatePrintState = getPrinterSensorStateString(
-        this.hass,
-        this.printerEntities,
-        this.printerEntityIdPart,
-        "job_state",
-        true,
-      );
       this.aceStateFwUpdateAvailable = getPrinterUpdateEntityState(
         this.hass,
         this.printerEntities,
@@ -367,19 +349,19 @@ export class AnycubicViewMain extends LitElement {
             ? html`
                 ${this._renderInfoRow(
                   "curr_nozzle_temp",
-                  this.printerStateCurrNozzleTemp,
+                  this.printerStateCurrNozzleTemp ?? "-",
                 )}
                 ${this._renderInfoRow(
                   "curr_hotbed_temp",
-                  this.printerStateCurrHotbedTemp,
+                  this.printerStateCurrHotbedTemp ?? "-",
                 )}
                 ${this._renderInfoRow(
                   "target_nozzle_temp",
-                  this.printerStateTargetNozzleTemp,
+                  this.printerStateTargetNozzleTemp ?? "-",
                 )}
                 ${this._renderInfoRow(
                   "target_hotbed_temp",
-                  this.printerStateTargetHotbedTemp,
+                  this.printerStateTargetHotbedTemp ?? "-",
                 )}
               `
             : nothing}

@@ -7,7 +7,7 @@ on:
 
 jobs:
   test-token-macos:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     name: "Test: macOS token instructions"
     steps:
       - uses: actions/checkout@v4
@@ -70,6 +70,8 @@ jobs:
       - name: Run lint
         run: npm run lint
         working-directory: custom_components/anycubic_ha_integration/frontend_panel
+      - name: Test panel and card status and temperatures
+        run: node tests/test_printer_display_frontend.cjs
       - name: Test panel and card print-time formatting
         run: node tests/test_print_time_frontend.cjs
       - name: Test panel and card ACE drying controls

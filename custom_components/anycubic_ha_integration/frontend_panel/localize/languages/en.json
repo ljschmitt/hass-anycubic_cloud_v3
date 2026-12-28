@@ -75,6 +75,7 @@
     }
   },
   "card": {
+    "ready": "Ready",
     "power": {
       "on": "Toggle power · On",
       "off": "Toggle power · Off",

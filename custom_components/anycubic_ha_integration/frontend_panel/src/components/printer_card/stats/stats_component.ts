@@ -7,13 +7,13 @@ import { localize } from "../../../../localize/localize";
 import { customElementIfUndef } from "../../../internal/register-custom-element";
 
 import {
+  displayNumber,
   formatPrintProgress,
   getPrinterBinarySensorState,
   getPrinterSensorStateObj,
-  isPrintStatePrinting,
   speedModesFromStateObj,
-  toTitleCase,
 } from "../../../helpers";
+import { displayText, printerDisplay } from "../../../printer_display";
 import {
   AnycubicSpeedModeEntity,
   HassEntity,
@@ -147,6 +147,7 @@ export class AnycubicPrintercardStatsComponent extends LitElement {
     super.willUpdate(changedProperties);
     if (
       changedProperties.has("hass") ||
+      changedProperties.has("language") ||
       changedProperties.has("printerEntities") ||
       changedProperties.has("printerEntityIdPart")
     ) {
@@ -192,43 +193,36 @@ export class AnycubicPrintercardStatsComponent extends LitElement {
         this.printerEntityIdPart,
         "target_nozzle_temperature",
       );
-      const jobState = getPrinterSensorStateObj(
+      const display = printerDisplay(
         this.hass,
         this.printerEntities,
         this.printerEntityIdPart,
-        "job_state",
+        this.language,
       );
-      this._valStatus = toTitleCase(jobState.state);
-      this._timersRunning = isPrintStatePrinting(jobState.state.toLowerCase());
-      this._valOnline = getPrinterBinarySensorState(
-        this.hass,
-        this.printerEntities,
-        this.printerEntityIdPart,
-        "printer_online",
-        "Online",
-        "Offline",
-        "unknown",
-      ) as string;
-      this._valAvailability = toTitleCase(
+      this._valStatus = display.status;
+      this._timersRunning = display.printing;
+      this._valOnline = display.online;
+      this._valAvailability = display.availability;
+      this._valJobName = displayText(
         getPrinterSensorStateObj(
           this.hass,
           this.printerEntities,
           this.printerEntityIdPart,
-          "current_status",
+          "job_name",
         ).state,
       );
-      this._valJobName = getPrinterSensorStateObj(
-        this.hass,
-        this.printerEntities,
-        this.printerEntityIdPart,
-        "job_name",
-      ).state;
-      this._valCurrentLayer = getPrinterSensorStateObj(
-        this.hass,
-        this.printerEntities,
-        this.printerEntityIdPart,
-        "job_current_layer",
-      ).state;
+      const layer = displayNumber(
+        getPrinterSensorStateObj(
+          this.hass,
+          this.printerEntities,
+          this.printerEntityIdPart,
+          "job_current_layer",
+        ).state,
+      );
+      this._valCurrentLayer =
+        layer !== undefined && Number.isInteger(layer) && layer >= 0
+          ? String(layer)
+          : "-";
       const speedModeState: AnycubicSpeedModeEntity = getPrinterSensorStateObj(
         this.hass,
         this.printerEntities,
@@ -246,13 +240,15 @@ export class AnycubicPrintercardStatsComponent extends LitElement {
         currentSpeedModeKey >= 0 && currentSpeedModeKey in availableSpeedModes
           ? availableSpeedModes[currentSpeedModeKey]
           : "Unknown";
-      this._valFanSpeed = getPrinterSensorStateObj(
-        this.hass,
-        this.printerEntities,
-        this.printerEntityIdPart,
-        "fan_speed",
-        0,
-      ).state;
+      const fanSpeed = displayNumber(
+        getPrinterSensorStateObj(
+          this.hass,
+          this.printerEntities,
+          this.printerEntityIdPart,
+          "fan_speed",
+        ).state,
+      );
+      this._valFanSpeed = fanSpeed === undefined ? "-" : String(fanSpeed);
       this._valDryStatus = getPrinterBinarySensorState(
         this.hass,
         this.printerEntities,
@@ -516,7 +512,7 @@ export class AnycubicPrintercardStatsComponent extends LitElement {
               <anycubic-printercard-stat-line
                 .name=${this._statTranslations[condition]}
                 .value=${this._valFanSpeed}
-                .unit=${"%"}
+                .unit=${this._valFanSpeed === "-" ? "" : "%"}
               ></anycubic-printercard-stat-line>
             `;
 

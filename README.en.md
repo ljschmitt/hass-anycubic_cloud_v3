@@ -12,6 +12,10 @@ A Home Assistant integration for Anycubic cloud printers with status sensors, MQ
 
 > **Unofficial community project.** This integration runs in Home Assistant. The community develops and maintains it independently of Anycubic. It leaves the printer firmware, Anycubic app and slicer unchanged. Before setup, review [Anycubic’s terms of service](https://www.anycubic.com/en/termsService) and the [cloud access notes](#cloud-access).
 
+**0.5.7-beta.4 (test release) – Idle status in the panel and card.** When a printer is online and available with no job status and no active or paused job reported, the display shows “Ready” with a green dot. Reported job states such as “Finished” remain visible. Missing temperatures, project names, layers and fan readings display a dash. Real zeroes remain visible. This display change leaves sensor values and print commands unchanged.
+
+Update the integration in Marketplace and restart Home Assistant. The bundled card updates with it. If you use the standalone module, also update the [separate card to 0.5.7-beta.4](https://github.com/ljschmitt/hass-anycubic_card/releases/tag/v0.5.7-beta.4). Refresh the dashboard if it still shows the old display. Existing settings and entity IDs are preserved.
+
 **0.5.7-beta.3 (test release) – Cloud sign-in and MQTT.** When signing in again or selecting printers, the integration checks that the account matches the entry. If it differs, the entry stays unchanged. Use the original account. If Anycubic limits requests, wait before retrying. A temporary outage does not require a replacement token.
 
 The integration no longer reads or writes the shared session cache. An old file can remain on disk and in backups. Treat it as sensitive. The one-time session handover stays scoped to the entry. Logs and diagnostics expose less data. Local and USB file lists and explicit ACE queries wait for acknowledged MQTT subscriptions. HTTP polling can continue during MQTT outages.

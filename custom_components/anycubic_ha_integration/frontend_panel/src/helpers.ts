@@ -843,14 +843,28 @@ export const convertTemperature = (
   return temperatureMap[from][to](temperature);
 };
 
+export function displayNumber(state: string | undefined): number | undefined {
+  if (!state?.trim()) {
+    return undefined;
+  }
+  const value = Number(state);
+  return Number.isFinite(value) ? value : undefined;
+}
+
 export const getEntityTemperature = (
   temperatureEntity: HassEntity,
   temperatureUnit: TemperatureUnit | undefined,
   round: boolean = false,
 ): string => {
-  const t: number = parseFloat(temperatureEntity.state);
+  const t = displayNumber(temperatureEntity.state);
+  if (t === undefined) {
+    return "-";
+  }
   const u: TemperatureUnit = temperatureUnitFromEntity(temperatureEntity);
   const tc: number = convertTemperature(t, u, temperatureUnit || u);
+  if (!Number.isFinite(tc)) {
+    return "-";
+  }
 
   return `${round ? Math.round(tc) : tc.toFixed(2)}°${temperatureUnit || u}`;
 };

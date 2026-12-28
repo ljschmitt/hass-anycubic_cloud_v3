@@ -75,6 +75,7 @@
     }
   },
   "card": {
+    "ready": "Bereit",
     "power": {
       "on": "Strom umschalten · An",
       "off": "Strom umschalten · Aus",

@@ -12,6 +12,10 @@ Home-Assistant-Integration fuer Anycubic-Cloud-Drucker mit Statussensoren, MQTT-
 
 > **Inoffizielles Community-Projekt.** Diese Integration läuft in Home Assistant. Sie wird unabhängig von Anycubic entwickelt und betreut. Sie verändert weder die Druckerfirmware noch die Anycubic-App oder den Slicer. Prüfe vor der Einrichtung die [Nutzungsbedingungen von Anycubic](https://www.anycubic.com/en/termsService) und die [Hinweise zum Cloud-Zugriff](#cloud-zugriff).
 
+**0.5.7-beta.4 (Testversion) – Leerlaufanzeige in Panel und Card.** Ist der Drucker online und verfügbar, fehlt der Auftragsstatus und ist kein laufender oder pausierter Auftrag gemeldet, erscheint „Bereit“ mit grünem Punkt. Ein gemeldeter Auftragsstatus wie „Finished“ bleibt sichtbar. Fehlende Temperatur-, Projekt-, Schicht- und Lüfterwerte erscheinen als Strich. Echte Nullwerte bleiben erhalten. Die Anzeige ändert keine Sensorwerte oder Druckbefehle.
+
+In Marketplace die Integration aktualisieren und Home Assistant neu starten. Die enthaltene Card wird mitgeliefert. Wer das eigenständige Modul nutzt, aktualisiert zusätzlich die [separate Card auf 0.5.7-beta.4](https://github.com/ljschmitt/hass-anycubic_card/releases/tag/v0.5.7-beta.4). Bei einer veralteten Anzeige die Dashboard-Seite neu laden. Bestehende Einstellungen und Entity-IDs bleiben erhalten.
+
 **0.5.7-beta.3 (Testversion) – Cloud-Anmeldung und MQTT.** Die Integration prüft bei der erneuten Anmeldung und Druckerauswahl, ob das Konto zum Eintrag passt. Bei einer Abweichung bleibt der bisherige Eintrag erhalten. Verwende dann das ursprüngliche Konto. Bei zu vielen Anfragen bitte warten. Ein zeitweise nicht erreichbarer Dienst erfordert keinen neuen Token.
 
 Die Integration verwendet den alten gemeinsamen Sitzungsspeicher nicht mehr. Eine vorhandene Datei aus früheren Versionen kann auf der Installation und in Backups verbleiben. Behandle sie wie andere Zugangsdaten. Die einmalige Übergabe beim Neuladen bleibt auf das Konto beschränkt. Protokolle und Diagnosen geben weniger Daten aus. Für lokale und USB-Dateilisten sowie gezielte ACE-Abfragen wartet die Integration auf bestätigte MQTT-Abonnements. Die Cloud-Abfragen über HTTP bleiben auch bei einem MQTT-Ausfall möglich.
@@ -42,7 +46,7 @@ Der Anzeigename lautet ab **0.4.5-beta.1** **Anycubic Cloud**, die optionale Das
 
 Die Integration wurde am 02.11.2026 in den [standardmaessigen HACS-Katalog aufgenommen](https://github.com/hacs/default/pull/8869). Eine bestehende Installation als benutzerdefiniertes Repository kann weiterverwendet werden.
 
-> 🗓️ **Aktuelles Release: 0.5.7-beta.3**
+> 🗓️ **Aktuelles Release: 0.5.7-beta.4**
 >
 > - Kobra X meldet Druckplatte, Duesenmaterial und Durchmesser beim ersten erfolgreichen Cloud-Abruf.
 > - Platten- und Duesenauswahl in Home Assistant und der passenden Card fuer den Kobra X im Leerlauf.
