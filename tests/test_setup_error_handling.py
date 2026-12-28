@@ -17,7 +17,11 @@ from unittest.mock import AsyncMock, MagicMock
 INTEGRATION_ROOT = Path(__file__).resolve().parents[1] / "custom_components/anycubic_ha_integration"
 sys.path.insert(0, str(INTEGRATION_ROOT))
 
-from anycubic_cloud_api.exceptions.exceptions import AnycubicAPIParsingError, AnycubicRateLimited, AnycubicUnavailable  # noqa: E402
+from anycubic_cloud_api.exceptions.exceptions import (  # noqa: E402
+    AnycubicAPIParsingError,
+    AnycubicRateLimited,
+    AnycubicUnavailable,
+)
 
 
 class ConfigEntryAuthFailed(Exception):

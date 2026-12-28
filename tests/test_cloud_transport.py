@@ -7,13 +7,22 @@ import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, MagicMock, Mock, patch
+from unittest.mock import (
+    AsyncMock,
+    MagicMock,
+    Mock,
+    patch,
+)
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'custom_components/anycubic_ha_integration'))
 
 from anycubic_cloud_api.api.mqtt import AnycubicMQTTAPI
 from anycubic_cloud_api.cloud_access import CloudAccess
-from anycubic_cloud_api.exceptions.exceptions import AnycubicAPIParsingError, AnycubicRateLimited, AnycubicUnavailable
+from anycubic_cloud_api.exceptions.exceptions import (
+    AnycubicAPIParsingError,
+    AnycubicRateLimited,
+    AnycubicUnavailable,
+)
 from anycubic_cloud_api.models.auth import AnycubicAuthMode as Mode
 from anycubic_cloud_api.printer_capture import diagnostic_fields
 
@@ -159,6 +168,7 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
         """Use only ephemeral test certificates and a loopback broker stub."""
         import socket
         import ssl
+
         import test_mqtt_tls
         from anycubic_cloud_api.api import mqtt
 
