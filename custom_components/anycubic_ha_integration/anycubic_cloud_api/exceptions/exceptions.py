@@ -7,6 +7,14 @@ class AnycubicAPIError(Exception):
     pass
 
 
+class AnycubicUnavailable(AnycubicAPIError):
+    """Retry a transient outage without asking for a new token."""
+
+
+class AnycubicRateLimited(AnycubicUnavailable):
+    """The server requested a pause before another attempt."""
+
+
 class AnycubicAuthTokensExpired(AnycubicAPIError):
     pass
 

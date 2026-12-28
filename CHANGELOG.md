@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.7-beta.3
+
+- Bind account checks, reauthentication and printer selection to the current entry. Retire the shared on-disk session cache. Keep one-use session handover in memory for up to 60 seconds to avoid repeated token exchanges.
+- Separate temporary cloud failures and throttling from rejected credentials. Filter diagnostic responses and avoid logging raw MQTT reports.
+- Wait for MQTT subscription acknowledgements, clear failed connections and keep HTTP polling available. Separate shared client material from per-account sessions without changing the existing cloud credentials, certificates or verification rules.
+- Integration-only beta. No change to dashboard contracts, entity IDs or print defaults. The separate card remains at 0.5.7-beta.2.
+
 ## 0.5.7-beta.2
 
 - Show a neutral dash for missing, unknown, unavailable, non-finite or invalid print progress and duration values in the shared panel/card frontend. Preserve real zero values, valid percentages, minute/second conversion and long print durations.

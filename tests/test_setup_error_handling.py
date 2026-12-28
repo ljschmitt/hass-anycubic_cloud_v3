@@ -17,7 +17,7 @@ from unittest.mock import AsyncMock, MagicMock
 INTEGRATION_ROOT = Path(__file__).resolve().parents[1] / "custom_components/anycubic_ha_integration"
 sys.path.insert(0, str(INTEGRATION_ROOT))
 
-from anycubic_cloud_api.exceptions.exceptions import AnycubicAPIParsingError  # noqa: E402
+from anycubic_cloud_api.exceptions.exceptions import AnycubicAPIParsingError, AnycubicRateLimited, AnycubicUnavailable  # noqa: E402
 
 
 class ConfigEntryAuthFailed(Exception):
@@ -46,6 +46,7 @@ def load_setup_methods(namespace):
 class SetupErrorHandlingTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         self.api = MagicMock()
+        self.api.anycubic_auth.api_user_id = 123
         self.api.check_api_tokens = AsyncMock(return_value=True)
         self.api.printer_info_for_id = AsyncMock(return_value=object())
         self.store = SimpleNamespace(async_save=AsyncMock())
@@ -55,6 +56,7 @@ class SetupErrorHandlingTests(unittest.IsolatedAsyncioTestCase):
             "ConfigEntryError": ConfigEntryError,
             "ConfigEntryNotReady": ConfigEntryNotReady,
             "AnycubicAPIParsingError": AnycubicAPIParsingError,
+            "AnycubicRateLimited": AnycubicRateLimited, "AnycubicUnavailable": AnycubicUnavailable,
             "Store": MagicMock(), "CookieJar": MagicMock(),
             "async_create_clientsession": MagicMock(), "AnycubicAPI": MagicMock(return_value=self.api),
             "LOGGER": MagicMock(), "asyncio": SimpleNamespace(sleep=AsyncMock()),
@@ -69,7 +71,7 @@ class SetupErrorHandlingTests(unittest.IsolatedAsyncioTestCase):
         coordinator_type = load_setup_methods(self.namespace)
         self.coordinator = coordinator_type()
         self.coordinator.entry = SimpleNamespace(
-            data={"CONF_USER_TOKEN": "synthetic-token", "CONF_PRINTER_ID_LIST": [1]}, options={}, entry_id="synthetic-entry"
+            data={"CONF_USER_TOKEN": "synthetic-token", "CONF_PRINTER_ID_LIST": [1]}, options={}, entry_id="synthetic-entry", unique_id="123"
         )
         self.coordinator.hass = MagicMock()
         self.coordinator.hass.data = {}
@@ -79,6 +81,20 @@ class SetupErrorHandlingTests(unittest.IsolatedAsyncioTestCase):
         self.coordinator._anycubic_printers = {}
         self.coordinator._async_request_missing_multi_color_box_info_after_startup = AsyncMock()
 
+    async def test_rate_limit_and_outage_do_not_require_new_credentials(self):
+        for error in (AnycubicRateLimited("slow down"), AnycubicUnavailable("offline")):
+            self.api.check_api_tokens.side_effect = error
+            with self.assertRaises(ConfigEntryNotReady):
+                await self.coordinator._setup_anycubic_api_connection()
+        self.api.printer_info_for_id.assert_not_awaited()
+
+    async def test_mismatched_account_never_queries_printers(self):
+        self.api.anycubic_auth.api_user_id = 456
+        with self.assertRaises(ConfigEntryAuthFailed):
+            await self.coordinator._setup_anycubic_api_connection()
+        self.api.printer_info_for_id.assert_not_awaited()
+        self.store.async_save.assert_not_awaited()
+
     async def test_genuine_login_rejection_still_requests_reauthentication(self):
         self.api.check_api_tokens.return_value = False
         with self.assertRaises(ConfigEntryAuthFailed):
@@ -86,15 +102,16 @@ class SetupErrorHandlingTests(unittest.IsolatedAsyncioTestCase):
         self.api.printer_info_for_id.assert_not_awaited()
 
     async def test_validated_session_avoids_second_login_and_is_consumed_once(self):
-        auth = {"auth_token": "validated-session", "auth_access_token": "synthetic-token"}
+        auth = "validated-session"
         self.coordinator.hass.data = {"anycubic": {"auth_handovers": {
-            "synthetic-entry": {"credentials": ("synthetic-token", None, None), "auth": auth},
+            "synthetic-entry": {"credentials": ("synthetic-token", None, None), "session": auth, "account": "123"},
         }}}
         # A fresh access-token exchange would be rate-limited; checking the
         # already authenticated session succeeds without that second login.
-        self.api.check_api_tokens.side_effect = lambda: self.api.load_auth_config_from_dict.called
+        self.api.check_api_tokens.side_effect = lambda: self.api.anycubic_auth.set_auth_token.called
         await self.coordinator._setup_anycubic_api_connection()
-        self.api.load_auth_config_from_dict.assert_called_once_with(auth, minimal=True)
+        self.api.anycubic_auth.set_auth_token.assert_called_once_with(auth)
+        self.store.async_save.assert_not_awaited()
         self.api.check_api_tokens.assert_awaited_once()
         self.assertEqual(self.coordinator.hass.data["anycubic"]["auth_handovers"], {})
 
@@ -102,29 +119,29 @@ class SetupErrorHandlingTests(unittest.IsolatedAsyncioTestCase):
         for credentials in (("different-token", None, None), ("synthetic-token", 3, None),
                             ("synthetic-token", None, "different-device")):
             with self.subTest(credentials=credentials):
-                self.api.load_auth_config_from_dict.reset_mock()
+                self.api.anycubic_auth.set_auth_token.reset_mock()
                 self.coordinator.hass.data = {"anycubic": {"auth_handovers": {
                     "synthetic-entry": {"credentials": credentials, "auth": {"auth_token": "must-not-use"}},
                 }}}
                 await self.coordinator._setup_anycubic_api_connection()
-                self.api.load_auth_config_from_dict.assert_not_called()
+                self.api.anycubic_auth.set_auth_token.assert_not_called()
                 self.assertEqual(self.coordinator.hass.data["anycubic"]["auth_handovers"], {})
 
     async def test_handover_for_other_account_is_untouched(self):
         other = {"credentials": ("other-token", None, None), "auth": {"auth_token": "other-session"}}
         self.coordinator.hass.data = {"anycubic": {"auth_handovers": {"other-entry": other}}}
         await self.coordinator._setup_anycubic_api_connection()
-        self.api.load_auth_config_from_dict.assert_not_called()
+        self.api.anycubic_auth.set_auth_token.assert_not_called()
         self.assertEqual(self.coordinator.hass.data["anycubic"]["auth_handovers"], {"other-entry": other})
 
     async def test_rejected_handover_still_requests_reauthentication(self):
         self.coordinator.hass.data = {"anycubic": {"auth_handovers": {
-            "synthetic-entry": {"credentials": ("synthetic-token", None, None), "auth": {"auth_token": "invalid"}},
+            "synthetic-entry": {"credentials": ("synthetic-token", None, None), "session": "invalid", "account": "123"},
         }}}
         self.api.check_api_tokens.return_value = False
         with self.assertRaises(ConfigEntryAuthFailed):
             await self.coordinator._setup_anycubic_api_connection()
-        self.api.load_auth_config_from_dict.assert_called_once()
+        self.api.anycubic_auth.set_auth_token.assert_called_once()
 
     async def test_response_data_errors_are_retryable_and_do_not_request_reauthentication(self):
         for error in (KeyError("required_field"), TypeError("null integer field"), ValueError("invalid field")):

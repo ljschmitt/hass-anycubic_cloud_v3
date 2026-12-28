@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import asyncio
-import json
 from typing import (
     Any,
     Literal,
@@ -143,7 +142,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
             )
         ):
             raise AnycubicCloudUploadError(
-                ErrorsCloudUpload.file_claim_failed.format(resp)
+                ErrorsCloudUpload.file_claim_failed.format("invalid response")
             )
 
         data = resp['data']
@@ -381,15 +380,13 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
     # ------------------------------------------
 
     async def _get_print_history(self) -> None:
-        resp = await self._fetch_api_resp(endpoint=API_ENDPOINT.print_history)
-        self._log_to_debug(f"print_history output:\n{json.dumps(resp)}")
+        await self._fetch_api_resp(endpoint=API_ENDPOINT.print_history)
 
     async def _get_project_monitor(self, project_id: int) -> None:
         query = {
             'id': str(project_id)
         }
-        resp = await self._fetch_api_resp(endpoint=API_ENDPOINT.project_monitor, query=query)
-        self._log_to_debug(f"project_monitor output:\n{json.dumps(resp)}")
+        await self._fetch_api_resp(endpoint=API_ENDPOINT.project_monitor, query=query)
 
     #
     #
@@ -438,7 +435,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         data: str | None = resp['data'].get('msgid')
 
         if data is None:
-            self._log_to_error(f"Empty reply when sending order to Anycubic Cloud, message: {error_message}")
+            self._log_to_error("Empty reply when sending order to Anycubic Cloud.")
 
         return data
 
@@ -1748,7 +1745,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
             for x in data:
                 if x is None or x.initialisation_error:
                     self._log_to_error(
-                        f"Failed to load data for printer list from response: {resp}"
+                        "Incomplete printer information in cloud response."
                     )
                     break
 
@@ -1761,9 +1758,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         query = {
             'id': str(printer_id)
         }
-        resp = await self._fetch_api_resp(endpoint=API_ENDPOINT.printer_status, query=query)
-        data = resp['data']
-        self._log_to_debug(f"printer_status output:\n{json.dumps(data)}")
+        await self._fetch_api_resp(endpoint=API_ENDPOINT.printer_status, query=query)
 
     @overload
     async def printer_info_for_id(
@@ -1811,7 +1806,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
             if ignore_init_errors:
                 if data is None or data.initialisation_error:
                     self._log_to_error(
-                        f"Failed to load data for printer list from response: {resp}"
+                        "Incomplete printer information in cloud response."
                     )
         except Exception as e:
             if resp and (
@@ -1866,7 +1861,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
             if proj:
                 proj_list.append(proj)
             else:
-                raise AnycubicDataParsingError(ErrorsDataParsing.projects.format(resp['data']))
+                raise AnycubicDataParsingError(ErrorsDataParsing.projects.format("invalid response"))
 
         return proj_list
 

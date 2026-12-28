@@ -36,7 +36,7 @@ jobs:
           path: "custom_components"
       - name: Run unit tests
         run: |
-          python -m pip install cryptography aiofiles aiohttp bcrypt voluptuous PyYAML
+          python -m pip install cryptography aiofiles aiohttp bcrypt voluptuous PyYAML "paho-mqtt>=2,<3"
           python -m unittest discover -s tests
       - name: Run mypy
         uses: jpetrucciani/mypy-check@master

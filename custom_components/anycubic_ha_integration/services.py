@@ -761,7 +761,7 @@ class RequestFileListUdisk(BaseRequestPrinterFileList):
         printer = self._get_printer(service)
 
         try:
-            await coordinator._connect_mqtt_for_action_response()
+            await coordinator._connect_mqtt_for_action_response(required=True)
             await printer.request_udisk_file_list(file_path=file_path)
             await coordinator._async_force_data_refresh()
         except Exception as error:

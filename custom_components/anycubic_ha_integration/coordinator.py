@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import asyncio
 import time
-import traceback
 from datetime import timedelta
 from typing import TYPE_CHECKING, Any
 
@@ -24,7 +23,6 @@ from homeassistant.exceptions import (
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.device_registry import DeviceInfo, async_get as async_get_device_registry
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .anycubic_cloud_api.anycubic_api import AnycubicMQTTAPI as AnycubicAPI
@@ -33,7 +31,12 @@ from .anycubic_cloud_api.const.enums import (
     KOBRA_X_NOZZLES,
     kobra_x_nozzle_option,
 )
-from .anycubic_cloud_api.exceptions.exceptions import AnycubicAPIError, AnycubicAPIParsingError
+from .anycubic_cloud_api.exceptions.exceptions import (
+    AnycubicAPIError,
+    AnycubicAPIParsingError,
+    AnycubicRateLimited,
+    AnycubicUnavailable,
+)
 from .const import (
     API_SETUP_RETRIES,
     API_SETUP_RETRY_INTERVAL_SECONDS,
@@ -59,8 +62,6 @@ from .const import (
     MQTT_REFRESH_INTERVAL,
     MQTT_SCAN_INTERVAL,
     PRINT_JOB_STARTED_UPDATE_DELAY,
-    STORAGE_KEY,
-    STORAGE_VERSION,
     PrinterEntityType,
 )
 from .helpers import (
@@ -102,6 +103,7 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._last_state_update: int | None = None
         self._failed_updates: int = 0
         self._mqtt_task: asyncio.Future[None] | None = None
+        self._mqtt_retry_at = 0.0
         self._mqtt_manually_connected = False
         self._mqtt_idle_since: int | None = None
         self._mqtt_last_action: int | None = None
@@ -124,6 +126,7 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             hass,
             LOGGER,
             name=DOMAIN,
+            config_entry=entry,
             update_interval=timedelta(seconds=MQTT_SCAN_INTERVAL),
             always_update=False,
         )
@@ -623,8 +626,7 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if printer.printer_online:
                     await printer.query_printer_options()
             except Exception as error:
-                tb = traceback.format_exc()
-                LOGGER.warning(f"Anycubic MQTT on subscribe error: {error}\n{tb}")
+                LOGGER.warning("Anycubic MQTT on subscribe error (%s)", type(error).__name__)
 
         await self._refresh_ace_info(after_subscribe=True)
 
@@ -705,36 +707,34 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         async with self._mqtt_connect_check_lock:
             if self._anycubic_mqtt_connection_should_start():
 
-                for printer_id, printer in self._anycubic_printers.items():
-                    self.anycubic_api.mqtt_add_subscribed_printer(
-                        printer
-                    )
+                for printer in self._anycubic_printers.values():
+                    self.anycubic_api.mqtt_add_subscribed_printer(printer)
 
-                if self._mqtt_task is None:
+                if self._mqtt_task is None and time.monotonic() >= self._mqtt_retry_at:
                     LOGGER.debug("Starting Anycubic MQTT Task.")
+                    self.anycubic_api.prepare_mqtt()
                     self._mqtt_task = self.hass.async_add_executor_job(
                         self.anycubic_api.connect_mqtt
                     )
+                    self._mqtt_task.add_done_callback(self._mqtt_worker_done)
 
             elif self._anycubic_mqtt_connection_should_stop():
                 await self._stop_anycubic_mqtt_connection()
 
+    def _mqtt_worker_done(self, task: asyncio.Future[None]) -> None:
+        error = None if task.cancelled() else task.exception()
+        if task is self._mqtt_task:
+            self._mqtt_task = None
+            if error is not None:
+                self._mqtt_retry_at = time.monotonic() + 30
+                LOGGER.warning("MQTT worker stopped (%s). HTTP polling remains active.", type(error).__name__)
+
     async def _stop_anycubic_mqtt_connection(self) -> None:
-        for printer_id, printer in self._anycubic_printers.items():
-            await self.hass.async_add_executor_job(
-                self.anycubic_api.mqtt_unsubscribe_printer_status,
-                printer,
-            )
-        await self.hass.async_add_executor_job(
-            self.anycubic_api.disconnect_mqtt,
-        )
-
-        await self.anycubic_api.mqtt_wait_for_disconnect()
-
-        if self._mqtt_task is not None and not self._mqtt_task.done():
-            self._mqtt_task.cancel()
-
-        self._mqtt_task = None
+        await self.hass.async_add_executor_job(self.anycubic_api.disconnect_mqtt)
+        # Cancelling an executor future cannot stop its thread. The completion
+        # callback owns the task until Paho really exits.
+        if not await self.anycubic_api.mqtt_wait_for_disconnect():
+            LOGGER.warning("MQTT worker is still shutting down.")
 
     async def stop_anycubic_mqtt_connection_if_started(self) -> None:
         if self._anycubic_api and self._anycubic_api.mqtt_is_started:
@@ -757,7 +757,7 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def async_request_local_file_list(self, printer: AnycubicPrinter, file_path: str = "/") -> None:
         """Request a directory and check that the initial response arrives."""
         prev_file_list = printer.local_file_list_object
-        await self._connect_mqtt_for_action_response()
+        await self._connect_mqtt_for_action_response(required=True)
         await printer.request_local_file_list(file_path=file_path)
         if prev_file_list is None:
             self.hass.create_task(
@@ -779,13 +779,11 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _setup_anycubic_api_connection(self) -> None:
         LOGGER.debug("Coordinator setting up Anycubic Cloud API connection.")
-        store = Store[dict[str, Any]](self.hass, STORAGE_VERSION, STORAGE_KEY)
 
         if self.entry.data.get(CONF_USER_TOKEN) is None:
             raise ConfigEntryAuthFailed("Authentication Token not found.")
 
         try:
-            # config = await store.async_load()
             cookie_jar = CookieJar(unsafe=True)
             websession = async_create_clientsession(
                 self.hass,
@@ -799,6 +797,9 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 mqtt_callback_printer_busy=self._mqtt_callback_print_job_started,
                 mqtt_callback_subscribed=self._mqtt_callback_subscribed,
             )
+            # Keep Retry-After across automatic HA setup retries for this entry only.
+            cooldowns = self.hass.data.setdefault(DOMAIN, {}).setdefault("cloud_backoff", {})
+            self._anycubic_api.backoff = cooldowns.setdefault(self.entry.entry_id, self._anycubic_api.backoff)
             self._anycubic_api.set_authentication(
                 auth_token=self.entry.data[CONF_USER_TOKEN],
                 auth_mode=self.entry.data.get(CONF_USER_AUTH_MODE),
@@ -812,8 +813,9 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             credentials = tuple(self.entry.data.get(key) for key in (
                 CONF_USER_TOKEN, CONF_USER_AUTH_MODE, CONF_USER_DEVICE_ID,
             ))
-            if handover is not None and handover["credentials"] == credentials:
-                self._anycubic_api.load_auth_config_from_dict(handover["auth"], minimal=True)
+            if (handover is not None and handover["credentials"] == credentials
+                    and handover["account"] == self.entry.unique_id):
+                self._anycubic_api.anycubic_auth.set_auth_token(handover["session"])
 
             debug_all: bool = bool(self.entry.options.get(CONF_DEBUG_DEPRECATED))
             debug_mqtt_msg: bool = bool(
@@ -830,8 +832,8 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             if not success:
                 raise ConfigEntryAuthFailed("Authentication failed. Check credentials.")
 
-            # Create config
-            await store.async_save(self._anycubic_api.get_auth_config_dict())
+            if self.entry.unique_id is not None and self.entry.unique_id != str(self._anycubic_api.anycubic_auth.api_user_id):
+                raise ConfigEntryAuthFailed("This token belongs to a different Anycubic account.")
 
             first_printer_id = self.entry.data[CONF_PRINTER_ID_LIST][0]
 
@@ -843,6 +845,8 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         except (ConfigEntryAuthFailed, ConfigEntryError):
             raise
 
+        except (AnycubicRateLimited, AnycubicUnavailable) as error:
+            raise ConfigEntryNotReady(str(error)) from error
         except AnycubicAPIParsingError:
             raise
 
@@ -863,6 +867,8 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._anycubic_printers[int(printer_id)] = printer
             except ConfigEntryError:
                 raise
+            except (AnycubicRateLimited, AnycubicUnavailable) as error:
+                raise ConfigEntryNotReady(str(error)) from error
             except AnycubicAPIParsingError:
                 raise
             except (KeyError, TypeError, ValueError) as error:
@@ -894,23 +900,25 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 )
             self._printer_device_map[printer_device.id] = printer_id
 
-    async def _check_or_save_tokens(self) -> None:
+    async def _check_account_session(self) -> None:
         success = await self.anycubic_api.check_api_tokens()
 
         if not success:
             raise ConfigEntryAuthFailed("Authentication failed. Check credentials.")
 
-        if self.anycubic_api.tokens_changed:
-            store = Store[dict[str, Any]](self.hass, STORAGE_VERSION, STORAGE_KEY)
-            await store.async_save(self.anycubic_api.get_auth_config_dict())
+        if self.entry.unique_id is not None and self.entry.unique_id != str(self.anycubic_api.anycubic_auth.api_user_id):
+            raise ConfigEntryAuthFailed("This token belongs to a different Anycubic account.")
 
-    async def _connect_mqtt_for_action_response(self) -> None:
+    async def _connect_mqtt_for_action_response(self, *, required: bool = False) -> None:
+        if (self._mqtt_connection_mode == AnycubicMQTTConnectMode.Never_Connect
+                or not self.anycubic_api.anycubic_auth.supports_mqtt_login):
+            if required:
+                raise HomeAssistantError("This action requires an enabled Anycubic MQTT connection.")
+            return
         self._mqtt_last_action = int(time.time())
         await self._check_anycubic_mqtt_connection()
-        if not await self.anycubic_api.mqtt_wait_for_connect():
-            raise HomeAssistantError(
-                "Anycubic MQTT Timed out waiting for connection, try manually enabling MQTT."
-            )
+        if required and not await self.anycubic_api.mqtt_wait_for_connect():
+            raise HomeAssistantError("Anycubic MQTT subscriptions are not ready. Try again after reconnecting.")
 
     def _printer_supports_ace_info_request(self, printer: AnycubicPrinter) -> bool:
         return (
@@ -964,7 +972,9 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if not printers:
             return
 
-        await self._connect_mqtt_for_action_response()
+        # Background refresh must not wait on a broker outage.
+        self._mqtt_last_action = int(time.time())
+        await self._check_anycubic_mqtt_connection()
 
     async def _async_request_missing_multi_color_box_info_after_startup(self) -> None:
         await asyncio.sleep(30)
@@ -974,8 +984,7 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         try:
             await self._request_missing_multi_color_box_info()
         except Exception as error:
-            tb = traceback.format_exc()
-            LOGGER.warning(f"Anycubic MQTT multi-color info startup request error: {error}\n{tb}")
+            LOGGER.warning("Anycubic MQTT multi-color info startup request error (%s)", type(error).__name__)
 
     async def _async_setup(self) -> None:
         setup_retries = 0
@@ -1008,7 +1017,7 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._last_state_update = int(time.time())
 
         try:
-            await self._check_or_save_tokens()
+            await self._check_account_session()
 
             for printer_id, printer in self._anycubic_printers.items():
                 await printer.update_info_from_api(True)
@@ -1034,8 +1043,7 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             raise UpdateFailed(error) from error
 
         except Exception as error:
-            tb = traceback.format_exc()
-            LOGGER.debug(f"Anycubic update error: {error}\n{tb}")
+            LOGGER.debug("Anycubic update error (%s)", type(error).__name__)
             self._failed_updates += 1
             raise UpdateFailed(error) from error
 
@@ -1248,13 +1256,13 @@ class AnycubicCloudDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 await self.async_request_local_file_list(printer)
 
             elif printer and event_key == 'request_file_list_udisk':
-                await self._connect_mqtt_for_action_response()
+                await self._connect_mqtt_for_action_response(required=True)
                 await printer.request_udisk_file_list()
 
             elif printer and event_key == 'request_ace_info':
                 if not self._printer_supports_ace_info_request(printer):
                     raise HomeAssistantError("The printer must be online and support ACE status requests.")
-                await self._connect_mqtt_for_action_response()
+                await self._connect_mqtt_for_action_response(required=True)
                 if not self.anycubic_api.mqtt_is_connected:
                     raise HomeAssistantError("An active Anycubic MQTT connection is required.")
                 await self._request_ace_info(printer)

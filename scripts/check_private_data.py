@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import ast
+import os
 import re
 import sys
 from pathlib import Path
@@ -54,6 +56,13 @@ ALLOWLIST_PATTERNS: list[re.Pattern[str]] = [
 ]
 
 
+def source_files(folder: Path):
+    for base, directories, files in os.walk(folder):
+        directories[:] = [name for name in directories if name not in SKIPPED_DIRS]
+        for name in files:
+            yield Path(base) / name
+
+
 def iter_files(paths: list[Path]) -> list[Path]:
     files: list[Path] = []
     for path in paths:
@@ -63,12 +72,7 @@ def iter_files(paths: list[Path]) -> list[Path]:
         if resolved.is_file():
             files.append(resolved)
             continue
-        for candidate in resolved.rglob("*"):
-            if candidate.is_dir():
-                continue
-            relative_parts = set(candidate.relative_to(ROOT).parts)
-            if relative_parts & SKIPPED_DIRS:
-                continue
+        for candidate in source_files(resolved):
             if candidate.suffix.lower() in SKIPPED_SUFFIXES:
                 continue
             files.append(candidate)
@@ -77,6 +81,29 @@ def iter_files(paths: list[Path]) -> list[Path]:
 
 def is_allowed(match_text: str) -> bool:
     return any(pattern.search(match_text) for pattern in ALLOWLIST_PATTERNS)
+
+
+def check_client_material() -> list[str]:
+    """Permit only the existing client material in its original package locations."""
+    package = ROOT / "custom_components" / "anycubic_ha_integration"
+    api = package / "anycubic_cloud_api"
+    source = api / "const" / "const.py"
+    client = api / "resources" / "anycubic_mqqt_tls_client.key"
+    values = [
+        node.value.value.encode() for node in ast.parse(source.read_text(encoding="utf-8")).body
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant)
+        and isinstance(node.value.value, str) and node.value.value
+        and any(isinstance(target, ast.Name) and target.id == "AC_KNOWN_SEC" for target in node.targets)
+    ]
+    failures = []
+    for path in source_files(package):
+        data = path.read_bytes()
+        count = len(re.findall(rb"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----", data))
+        if count > int(path == client):
+            failures.append(f"{path.relative_to(ROOT)}: unexpected private key")
+        if any(data.count(value) > int(path == source) for value in values):
+            failures.append(f"{path.relative_to(ROOT)}: duplicated client material")
+    return failures
 
 
 def scan_file(path: Path) -> list[str]:
@@ -92,7 +119,7 @@ def scan_file(path: Path) -> list[str]:
                 if is_allowed(match.group(0)):
                     continue
                 relative = path.relative_to(ROOT)
-                findings.append(f"{relative}:{line_number}: {label}: {match.group(0)}")
+                findings.append(f"{relative}:{line_number}: {label}")
     return findings
 
 
@@ -107,7 +134,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    findings: list[str] = []
+    findings = check_client_material()
     for path in iter_files(args.paths):
         findings.extend(scan_file(path))
 

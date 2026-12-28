@@ -3,9 +3,8 @@ from __future__ import annotations
 import asyncio
 import json
 import ssl
-import traceback
 from collections.abc import Callable
-from os import path
+from threading import Event
 from typing import TYPE_CHECKING, Any
 
 from paho.mqtt import client as mqtt_client
@@ -21,19 +20,8 @@ from ..const.mqtt import (
 )
 from ..data_models.consumable import AnycubicConsumableData
 from ..exceptions.error_strings import ErrorsMQTTClient
-from ..exceptions.exceptions import (
-    AnycubicMQTTClientError,
-    AnycubicMQTTUnhandledData,
-    AnycubicMQTTUnknownUpdate,
-)
-from ..helpers.helpers import (
-    get_mqtt_ssl_path_ca,
-    get_mqtt_ssl_path_cert,
-    get_mqtt_ssl_path_key,
-    get_part_from_mqtt_topic,
-    get_ssl_cert_directory,
-    redact_part_from_mqtt_topic,
-)
+from ..exceptions.exceptions import AnycubicMQTTClientError, AnycubicMQTTUnhandledData
+from ..helpers.helpers import get_part_from_mqtt_topic
 from .functions import AnycubicAPIFunctions
 
 if TYPE_CHECKING:
@@ -45,8 +33,10 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
         "_mqtt_client",
         "_mqtt_subscribed_printers",
         "_mqtt_log_all_messages",
-        "_mqtt_connected",
-        "_mqtt_disconnected",
+        "_mqtt_ready",
+        "_mqtt_running",
+        "_mqtt_stopping",
+        "_mqtt_pending",
         "_mqtt_callback_printer_update",
         "_mqtt_callback_printer_busy",
         "_mqtt_callback_subscribed",
@@ -63,8 +53,11 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
         self._mqtt_client: mqtt_client.Client | None = None
         self._mqtt_subscribed_printers: dict[str, AnycubicPrinter] = dict()
         self._mqtt_log_all_messages: bool = False
-        self._mqtt_connected: asyncio.Event | None = None
-        self._mqtt_disconnected: asyncio.Event | None = None
+        # Paho runs on an executor thread. asyncio.Event.set() is not thread-safe.
+        self._mqtt_ready = Event()
+        self._mqtt_running = Event()
+        self._mqtt_stopping = Event()
+        self._mqtt_pending: set[int] = set()
         self._mqtt_callback_printer_update: Callable[[], None] | None = mqtt_callback_printer_update
         self._mqtt_callback_printer_busy: Callable[[], None] | None = mqtt_callback_printer_busy
         self._mqtt_callback_subscribed: Callable[[], None] | None = mqtt_callback_subscribed
@@ -72,39 +65,40 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
 
     @property
     def mqtt_is_started(self) -> bool:
-        return self._mqtt_client is not None
+        return self._mqtt_running.is_set()
 
     @property
     def mqtt_is_connected(self) -> bool:
         client = self._mqtt_client
-        return client is not None and client.is_connected()
+        return self._mqtt_ready.is_set() and client is not None and client.is_connected()
 
     def set_mqtt_log_all_messages(self, val: bool) -> None:
         self._mqtt_log_all_messages = bool(val)
 
-    async def mqtt_wait_for_connect(self) -> bool:
-        if self._mqtt_connected is None:
-            return True
+    def prepare_mqtt(self) -> None:
+        """Reserve the connection before scheduling the worker, including the first wait."""
+        self._mqtt_stopping.clear()
+        self._mqtt_ready.clear()
+        self._mqtt_running.set()
 
+    async def mqtt_wait_for_connect(self) -> bool:
         try:
             async with asyncio.timeout(10):
-                await self._mqtt_connected.wait()
-            self._mqtt_connected = None
-            await asyncio.sleep(2)
-            return True
-        except (asyncio.TimeoutError, asyncio.CancelledError):
-            return False
+                while self.mqtt_is_started and not self._mqtt_stopping.is_set():
+                    if self.mqtt_is_connected:
+                        return True
+                    await asyncio.sleep(0.05)
+        except TimeoutError:
+            pass
+        return False
 
     async def mqtt_wait_for_disconnect(self) -> bool:
-        if self._mqtt_disconnected is None:
-            return True
-
         try:
             async with asyncio.timeout(10):
-                await self._mqtt_disconnected.wait()
-            self._mqtt_disconnected = None
-            return True
-        except (asyncio.TimeoutError, asyncio.CancelledError):
+                while self.mqtt_is_started:
+                    await asyncio.sleep(0.05)
+                return True
+        except TimeoutError:
             return False
 
     def _build_mqtt_printer_subscription(self, printer: AnycubicPrinter) -> list[str]:
@@ -135,20 +129,12 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
         try:
             topic = str(message.topic)
             payload = json.loads(message.payload.decode('utf-8'))
-        except Exception as e:
-            self._log_to_error(
-                f"Anycubic MQTT Message decode error: {e}\n"
-                f"  on MQTT topic: {message.topic}\n"
-                f"    {message.payload!r}"
-            )
+        except (ValueError, UnicodeError, TypeError):
+            self._log_to_error("Could not decode MQTT message.")
             return
 
         if self._mqtt_topic_is_user_topic(topic):
-            self._log_to_debug(
-                f"Anycubic MQTT USER Msg Received on `{topic}`:\n"
-                f"    {payload}"
-            )
-
+            self._log_to_debug("Received MQTT account report.")
         else:
             printer_key = get_part_from_mqtt_topic(topic, 6)
             printer = self._mqtt_subscribed_printers.get(printer_key) if printer_key is not None else None
@@ -170,27 +156,10 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
             try:
                 printer.process_mqtt_update(topic, AnycubicConsumableData(payload))
 
-            except AnycubicMQTTUnhandledData as e:
-                redacted_topic = redact_part_from_mqtt_topic(topic, 6)
-                self._log_to_warn(
-                    f"Anycubic MQTT Message unhandled data in: {e}\n"
-                    f"  on MQTT topic: {redacted_topic}\n"
-                    f"  with type: {e.unhandled_mqtt_type}, "
-                    f"action: {e.unhandled_mqtt_action}, "
-                    f"state: {e.unhandled_mqtt_state}\n"
-                    f"    unhandled data: {e.unhandled_mqtt_data}"
-                )
-
-            except (AnycubicMQTTUnknownUpdate, Exception) as e:
-                tb = traceback.format_exc()
-                redacted_topic = redact_part_from_mqtt_topic(topic, 6)
-                error_type = type(e)
-                self._log_to_error(
-                    f"Anycubic MQTT Message error: {error_type}: {e}\n"
-                    f"  on MQTT topic: {redacted_topic}\n"
-                    f"    {payload}\n"
-                    f"{tb}"
-                )
+            except AnycubicMQTTUnhandledData:
+                self._log_to_warn("Unsupported MQTT printer report.")
+            except Exception as error:
+                self._log_to_error(f"MQTT update failed ({type(error).__name__}).")
 
             try:
                 if self._mqtt_callback_printer_update:
@@ -202,18 +171,11 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
                 ):
                     self._mqtt_callback_printer_busy()
 
-            except Exception as e:
-                tb = traceback.format_exc()
-                self._log_to_error(
-                    f"Anycubic MQTT Callback error: {e}\n"
-                    f"{tb}"
-                )
+            except Exception as error:
+                self._log_to_error(f"MQTT callback failed ({type(error).__name__}).")
 
             if self._mqtt_log_all_messages:
-                self._log_to_debug(
-                    f"Anycubic MQTT Message processed on topic: {topic}\n"
-                    f"    {payload}"
-                )
+                self._log_to_debug(f"Processed MQTT printer report ({len(message.payload)} bytes).")
 
     def _mqtt_publish_on_topic(
         self,
@@ -237,14 +199,6 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
         self._mqtt_publish_on_topic(mqtt_topic, payload=payload)
 
     def _mqtt_build_ssl_context(self) -> ssl.SSLContext:
-        ssl_root = get_ssl_cert_directory()
-
-        crt_path = get_mqtt_ssl_path_cert(ssl_root)
-
-        if not path.exists(crt_path):
-            self._log_to_error(f"Anycubic MQTT unable to start, no certificate found in root: {ssl_root}.")
-            raise AnycubicMQTTClientError(ErrorsMQTTClient.cert_missing)
-
         # Use standard client verification: the vendor CA lacks KeyUsage and
         # cannot pass the extra VERIFY_X509_STRICT defaults of newer Python.
         ssl_context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
@@ -254,14 +208,10 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
         # require the pinned Anycubic CA, certificate validity and hostname match.
         # DEFAULT keeps anonymous/null/export ciphers out of the offered suites.
         ssl_context.set_ciphers('DEFAULT:!aNULL:!eNULL:!PSK:!SRP:@SECLEVEL=0')
-        ssl_context.load_cert_chain(
-            crt_path,
-            get_mqtt_ssl_path_key(ssl_root),
-            None,
-        )
+        self._access.load_client_identity(ssl_context)
         ssl_context.verify_mode = ssl.CERT_REQUIRED
         ssl_context.check_hostname = True
-        ssl_context.load_verify_locations(get_mqtt_ssl_path_ca(ssl_root))
+        ssl_context.load_verify_locations(self._access.ca_path())
 
         return ssl_context
 
@@ -270,11 +220,20 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
         client: mqtt_client.Client,
         userdata: Any,
         mid: int,
-        granted_qos: tuple[int],
+        granted_qos: tuple[int, ...],
         properties: Any = None,  # <-- neu für paho 2.x; stört 1.x nicht
     ) -> None:
-        if self._mqtt_connected is not None:
-            self._mqtt_connected.set()
+        if client is not self._mqtt_client or mid not in self._mqtt_pending:
+            return
+        if not granted_qos or any(qos >= 128 for qos in granted_qos):
+            self._log_to_warn("MQTT subscription rejected.")
+            self.disconnect_mqtt()
+            return
+        self._mqtt_pending.remove(mid)
+        if not self._mqtt_pending and not self._mqtt_stopping.is_set():
+            self._mqtt_ready.set()
+            if self._mqtt_callback_subscribed:
+                self._mqtt_callback_subscribed()
 
     def _mqtt_on_message(
         self,
@@ -284,10 +243,8 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
     ) -> None:
         try:
             self._mqtt_message_router(message)
-        except Exception as e:
-            tb = traceback.format_exc()
-            self._log_to_error(f"Anycubic MQTT internal error: {e}\n{tb}")
-            return
+        except Exception as error:
+            self._log_to_error(f"MQTT message failed ({type(error).__name__}).")
 
     def _mqtt_on_disconnect(
         self,
@@ -295,14 +252,11 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
         userdata: Any,
         rc: int,
     ) -> None:
-        if rc == 0:
-            self._mqtt_client = None
-            self._log_to_debug("Anycubic MQTT Disconnected.")
-            if self._mqtt_disconnected is not None:
-                self._mqtt_disconnected.set()
-        else:
+        self._mqtt_ready.clear()
+        self._mqtt_pending.clear()
+        if rc and not self._mqtt_stopping.is_set():
             self._set_mqtt_username_password()
-            self._log_to_debug("Anycubic MQTT unintentionally disconnected, will reconnect.")
+            self._log_to_debug("MQTT disconnected, waiting for reconnect.")
 
     def _mqtt_on_connect(
         self,
@@ -312,28 +266,24 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
         rc: int,
         properties: Any = None,  # <-- neu für paho 2.x; stört 1.x nicht
     ) -> None:
-        if rc == 0:
-            if self._mqtt_connected is None:
-                self._mqtt_connected = asyncio.Event()
-
-            self._log_to_debug("Anycubic MQTT Connected.")
-
-            if not self._mqtt_client:
-                raise AnycubicMQTTClientError(ErrorsMQTTClient.connect_client_missing)
-
-            for sub in self._build_mqtt_user_subscription():
-                self._log_to_debug(f"Anycubic MQTT Subscribing to USER {sub}.")
-                self._mqtt_client.subscribe(sub)
-
-            for printer_id, printer in self._mqtt_subscribed_printers.items():
-                self._mqtt_subscribe_printer_status(printer)
-
-            self._log_to_debug("Anycubic MQTT Subscribed.")
-
-            if (self._mqtt_callback_subscribed):
-                self._mqtt_callback_subscribed()
-        else:
-            self._log_to_warn(f"Anycubic MQTT Failed to connect, return code {rc}")
+        self._mqtt_ready.clear()
+        self._mqtt_pending.clear()
+        if rc:
+            self._log_to_warn(f"MQTT connection refused (code {rc}).")
+            return
+        if self._mqtt_stopping.is_set():
+            client.disconnect()
+            return
+        topics = self._build_mqtt_user_subscription()
+        for printer in list(self._mqtt_subscribed_printers.values()):
+            topics.extend(self._build_mqtt_printer_subscription(printer))
+        for topic in topics:
+            result, mid = client.subscribe(topic)
+            if result or mid is None:
+                self._log_to_warn("MQTT subscription could not be sent.")
+                self.disconnect_mqtt()
+                return
+            self._mqtt_pending.add(mid)
 
     def _set_mqtt_username_password(self) -> None:
         mqtt_username, mqtt_password = self.anycubic_auth.get_mqtt_login_info()
@@ -347,9 +297,23 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
         )
 
     def connect_mqtt(self) -> None:
-        self._mqtt_connected = asyncio.Event()
-        self._mqtt_disconnected = asyncio.Event()
+        if not self.mqtt_is_started:
+            self.prepare_mqtt()
+        try:
+            self._run_mqtt()
+        finally:
+            self._mqtt_ready.clear()
+            self._mqtt_pending.clear()
+            client, self._mqtt_client = self._mqtt_client, None
+            try:
+                if client is not None and client.is_connected():
+                    client.disconnect()
+            finally:
+                self._mqtt_running.clear()
 
+    def _run_mqtt(self) -> None:
+        if self._mqtt_stopping.is_set():
+            return
         self._log_to_debug("Anycubic MQTT Connecting.")
         client_id = self.anycubic_auth.get_mqtt_client_id()
 
@@ -386,27 +350,17 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
             keepalive=MQTT_TIMEOUT,
         )
 
+        if self._mqtt_stopping.is_set():
+            self._mqtt_client.disconnect()
+            return
         self._mqtt_client.loop_forever()
-        self._mqtt_client = None
-        if self._mqtt_disconnected is not None:
-            self._mqtt_disconnected.set()
-        self._mqtt_connected = None
-        self._mqtt_disconnected = None
-        self._log_to_debug("Anycubic MQTT Client removed.")
 
     def disconnect_mqtt(self) -> None:
-        self._log_to_debug("Anycubic MQTT Disconnecting.")
-        if self._mqtt_client is None:
-            return
-
-        self._mqtt_client.disconnect()
-
-    def _mqtt_subscribe_printer_status(self, printer: AnycubicPrinter) -> None:
-        if not self._mqtt_client:
-            raise AnycubicMQTTClientError(ErrorsMQTTClient.sub_printer_status_client_missing)
-        for sub in self._build_mqtt_printer_subscription(printer):
-            self._log_to_debug(f"Anycubic MQTT Subscribing to PRINTER {sub}.")
-            self._mqtt_client.subscribe(sub)
+        self._mqtt_stopping.set()
+        self._mqtt_ready.clear()
+        client = self._mqtt_client
+        if client is not None:
+            client.disconnect()
 
     def mqtt_add_subscribed_printer(self, printer: AnycubicPrinter) -> None:
         if not printer.key:
@@ -422,7 +376,6 @@ class AnycubicMQTTAPI(AnycubicAPIFunctions):
         if printer.key in self._mqtt_subscribed_printers:
             if self._mqtt_client is not None:
                 for sub in self._build_mqtt_printer_subscription(printer):
-                    self._log_to_debug(f"Anycubic MQTT Ubsubscribing to PRINTER {sub}.")
                     self._mqtt_client.unsubscribe(sub)
 
             del self._mqtt_subscribed_printers[printer.key]

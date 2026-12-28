@@ -1,7 +1,7 @@
 """Adds config flow for Anycubic Cloud integration."""
 from __future__ import annotations
 
-import traceback
+import asyncio
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any
 
@@ -17,9 +17,9 @@ from homeassistant.config_entries import (
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.selector import BooleanSelector, ObjectSelector
-from homeassistant.helpers.storage import Store
 
 from .anycubic_cloud_api.anycubic_api import AnycubicMQTTAPI as AnycubicAPI
+from .anycubic_cloud_api.exceptions.exceptions import AnycubicRateLimited
 from .anycubic_cloud_api.models.auth import AnycubicAuthMode
 from .const import (
     AUTH_HANDOVERS,
@@ -38,8 +38,6 @@ from .const import (
     DOMAIN,
     LOGGER,
     MAX_DRYING_PRESETS,
-    STORAGE_KEY,
-    STORAGE_VERSION,
 )
 from .helpers import (
     AnycubicMQTTConnectMode,
@@ -113,17 +111,6 @@ def async_create_anycubic_api(
     return api
 
 
-async def async_load_tokens_from_store(
-    hass: HomeAssistant,
-    anycubic_api: AnycubicAPI,
-) -> None:
-    store = Store[dict[str, Any]](hass, STORAGE_VERSION, STORAGE_KEY)
-    config = await store.async_load()
-
-    if config:
-        anycubic_api.load_auth_config_from_dict(config, minimal=True)
-
-
 class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a config flow for AnycubicCloud integration."""
 
@@ -148,18 +135,25 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
         return AnycubicCloudOptionsFlowHandler(config_entry)
 
     def _async_create_anycubic_api(self) -> AnycubicAPI:
-        return async_create_anycubic_api(
+        api = async_create_anycubic_api(
             self.hass,
             self._user_token,
             self._user_auth_mode,
             self._user_device_id,
         )
+        if self.entry:
+            cooldowns = self.hass.data.get(DOMAIN, {}).get("cloud_backoff", {})
+            if self.entry.entry_id in cooldowns:
+                api.backoff = cooldowns[self.entry.entry_id]
+        return api
 
     def _errors_unknown_authentication_failure(
         self,
         error: Exception,
     ) -> dict[str, str]:
-        LOGGER.error("Authentication failed with unknown Error. Check credentials %s", error)
+        if isinstance(error, AnycubicRateLimited):
+            return {"base": "rate_limited"}
+        LOGGER.warning("Cloud authentication check failed (%s)", type(error).__name__)
         return {"base": "cannot_connect"}
 
     async def _async_check_anycubic_api_instance_exists(self) -> None:
@@ -170,23 +164,28 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
 
         self._anycubic_api = self._async_create_anycubic_api()
 
-        if not self.entry or self._is_reauth:
-            return
-
-        await async_load_tokens_from_store(self.hass, self._anycubic_api)
+        # Reuse only this entry's current in-memory session. Never read the old
+        # domain-wide Store, even if a previous release left it on disk.
+        if self.entry and not self._is_reauth:
+            host = self.hass.data.get(DOMAIN, {}).get(self.entry.entry_id, {})
+            coordinator = host.get(COORDINATOR)
+            if coordinator is not None and coordinator.entry is self.entry:
+                auth = coordinator.anycubic_api.anycubic_auth
+                if self.entry.unique_id == str(auth.api_user_id):
+                    self._anycubic_api.anycubic_auth.set_auth_token(auth.auth_token)
 
     async def _async_check_login_errors(self) -> dict[str, str]:
         LOGGER.debug("Config flow checking authentication.")
         assert self._anycubic_api
         success = await self._anycubic_api.check_api_tokens()
         if not success:
-            LOGGER.error(
-                "Authentication failed. Check credentials. auth_mode=%s token_len=%s jwt_parts=%s",
-                self._user_auth_mode,
-                len(self._user_token) if self._user_token else 0,
-                self._user_token.count(".") + 1 if self._user_token else 0,
-            )
             return {"base": "invalid_auth"}
+
+        account = self._anycubic_api.anycubic_auth.api_user_id
+        if account is None:
+            return {"base": "cannot_connect"}
+        if self.entry and self.entry.unique_id != str(account):
+            return {"base": "wrong_account"}
 
         LOGGER.debug("Config flow auth successful.")
 
@@ -199,8 +198,7 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> dict[str, str]:
         try:
             self._user_token = remove_quotes_from_string(user_input[CONF_USER_TOKEN])
-        except TypeError as error:
-            LOGGER.warning("Token normalization failed: %s", error)
+        except TypeError:
 
             self._user_token = user_input[CONF_USER_TOKEN]
 
@@ -209,23 +207,18 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
 
         self._user_auth_mode = auth_mode
         self._user_device_id = user_input.get(CONF_USER_DEVICE_ID)
-        LOGGER.debug(
-            "Config flow received auth input. auth_mode=%s token_len=%s jwt_parts=%s",
-            self._user_auth_mode,
-            len(self._user_token) if self._user_token else 0,
-            self._user_token.count(".") + 1 if self._user_token else 0,
-        )
-
+        if not self._user_token:
+            return {"base": "invalid_token"}
         try:
             # Each submission must validate the newly entered credentials, even
-            # after a failed attempt or an authentication-mode change. Loading
-            # saved credentials is reserved for the existing printer setup path.
+            # after a failed attempt or an authentication-mode change.
+            previous = self._anycubic_api
             self._anycubic_api = self._async_create_anycubic_api()
+            if previous is not None and previous.backoff.until > 0:
+                self._anycubic_api.backoff = previous.backoff
             errors = await self._async_check_login_errors()
 
         except Exception as error:
-            tb = traceback.format_exc()
-            LOGGER.debug(f"Error during authentication with user_input: {error}\n{tb}")
             errors = self._errors_unknown_authentication_failure(error)
 
         return errors
@@ -334,11 +327,22 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
         """Pass the validated session once to this account's imminent reload."""
         assert self._anycubic_api
         handovers = self.hass.data.setdefault(DOMAIN, {}).setdefault(AUTH_HANDOVERS, {})
-        handovers[entry.entry_id] = {
-            "credentials": tuple(data_updates.get(key) for key in (
+        key = entry.entry_id
+        marker = object()
+
+        def expire() -> None:
+            if handovers.get(key, {}).get("marker") is marker:
+                handovers.pop(key, None)
+
+        # The timer captures only the mapping and an opaque marker, no credentials.
+        asyncio.get_running_loop().call_later(60, expire)
+        handovers[key] = {
+            "marker": marker,
+            "account": str(self._anycubic_api.anycubic_auth.api_user_id),
+            "credentials": tuple(data_updates.get(field) for field in (
                 CONF_USER_TOKEN, CONF_USER_AUTH_MODE, CONF_USER_DEVICE_ID,
             )),
-            "auth": self._anycubic_api.get_auth_config_dict(),
+            "session": self._anycubic_api.anycubic_auth.auth_token,
         }
         try:
             return self.async_update_reload_and_abort(
@@ -372,17 +376,18 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
 
             assert self._anycubic_api
 
+            if errors:
+                return self.async_abort(reason=errors["base"])
             printer_list = await self._anycubic_api.list_my_printers(ignore_init_errors=True)
 
             if printer_list is None or len(printer_list) < 1:
                 LOGGER.error("No printers found. Check config.")
                 errors = {"base": "no_printers"}
 
-            printer_id_map = {f"{x.id}": x.name for x in printer_list}
+            else:
+                printer_id_map = {f"{x.id}": x.name for x in printer_list}
 
         except Exception as error:
-            tb = traceback.format_exc()
-            LOGGER.debug(f"Error during printers list fetch: {error}\n{tb}")
             errors = self._errors_unknown_authentication_failure(error)
 
         if user_input and not errors:
@@ -390,6 +395,8 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
 
             printer_id_list = list([int(x) for x in user_input[CONF_PRINTER_ID_LIST]])
 
+            if not printer_id_list or any(str(pid) not in printer_id_map for pid in printer_id_list):
+                return self.async_abort(reason="invalid_printer")
             for printer_id in printer_id_list:
                 try:
                     printer_status = await self._anycubic_api.printer_info_for_id(printer_id, ignore_init_errors=True)
@@ -400,8 +407,6 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
                         break
 
                 except Exception as error:
-                    tb = traceback.format_exc()
-                    LOGGER.debug(f"Error during printer info fetch: {error}\n{tb}")
                     errors = self._errors_unknown_authentication_failure(error)
                     break
 
@@ -409,9 +414,11 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
                 existing_entry = await self.async_set_unique_id(
                     f"{self._anycubic_api.anycubic_auth.api_user_id}"
                 )
-                if existing_entry and self.entry:
+                if self.entry:
+                    if existing_entry is None or existing_entry.entry_id != self.entry.entry_id:
+                        return self.async_abort(reason="wrong_account")
                     return self._async_finish_account_update(
-                        existing_entry,
+                        self.entry,
                         data_updates={
                             CONF_USER_TOKEN: self._user_token,
                             CONF_USER_AUTH_MODE: self._user_auth_mode,
@@ -420,6 +427,8 @@ class AnycubicCloudConfigFlow(ConfigFlow, domain=DOMAIN):
                         },
                         reason="reconfigure_successful",
                     )
+                elif existing_entry:
+                    return self.async_abort(reason="already_configured")
                 else:
                     return self.async_create_entry(
                         title=self._anycubic_api.anycubic_auth.api_user_identifier,
@@ -485,7 +494,6 @@ class AnycubicCloudOptionsFlowHandler(OptionsFlowWithReload):
     def __init__(self, entry: ConfigEntry) -> None:
         """Initialize Anycubic Cloud options flow."""
         self.entry = entry
-        self._anycubic_api: AnycubicAPI | None = None
         self._supports_drying = False
 
     def _build_drying_options_schema(self) -> vol.Schema:
@@ -509,31 +517,12 @@ class AnycubicCloudOptionsFlowHandler(OptionsFlowWithReload):
         return vol.Schema(schema)
 
     async def _async_check_printer_options(self) -> None:
-        try:
-            self._anycubic_api = async_create_anycubic_api(
-                self.hass,
-                self.entry.data[CONF_USER_TOKEN],
-                self.entry.data.get(CONF_USER_AUTH_MODE),
-                self.entry.data.get(CONF_USER_DEVICE_ID),
-            )
-
-            await async_load_tokens_from_store(
-                self.hass,
-                self._anycubic_api,
-            )
-            await self._anycubic_api.check_api_tokens()
-
-            printer_list = await self._anycubic_api.list_my_printers()
-
-            if printer_list and len(printer_list) > 0:
-                for printer in printer_list:
-
-                    if printer.supports_function_multi_color_box:
-                        self._supports_drying = True
-                        break
-
-        except Exception:
-            self._anycubic_api = None
+        # Opening options should not exchange credentials or require a working cloud.
+        coordinator = self.hass.data.get(DOMAIN, {}).get(self.entry.entry_id, {}).get(COORDINATOR)
+        self._supports_drying = coordinator is not None and any(
+            printer is not None and printer.supports_function_multi_color_box
+            for printer in (coordinator.get_printer_for_id(pid) for pid in self.entry.data[CONF_PRINTER_ID_LIST])
+        )
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None

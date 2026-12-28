@@ -17,7 +17,7 @@ from datetime import (
 from os import path
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
@@ -27,6 +27,7 @@ from cryptography.x509.oid import NameOID
 ROOT = Path(__file__).resolve().parents[1] / "custom_components/anycubic_ha_integration"
 sys.path.insert(0, str(ROOT))
 
+from anycubic_cloud_api.cloud_access import CloudAccess
 from anycubic_cloud_api.exceptions.error_strings import ErrorsMQTTClient  # noqa: E402
 from anycubic_cloud_api.exceptions.exceptions import AnycubicMQTTClientError  # noqa: E402
 from anycubic_cloud_api.helpers.helpers import (  # noqa: E402
@@ -41,7 +42,7 @@ def load_methods(**overrides):
     tree = ast.parse((ROOT / "anycubic_cloud_api/api/mqtt.py").read_text(encoding="utf-8"))
     owner = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "AnycubicMQTTAPI")
     methods = [n for n in owner.body if isinstance(n, ast.FunctionDef)
-               and n.name in ("_mqtt_build_ssl_context", "connect_mqtt")]
+               and n.name in ("_mqtt_build_ssl_context", "connect_mqtt", "_run_mqtt")]
     namespace = dict(ssl=ssl, path=path, asyncio=asyncio, AnycubicMQTTClientError=AnycubicMQTTClientError,
                      ErrorsMQTTClient=ErrorsMQTTClient, get_ssl_cert_directory=get_ssl_cert_directory,
                      get_mqtt_ssl_path_ca=get_mqtt_ssl_path_ca, get_mqtt_ssl_path_cert=get_mqtt_ssl_path_cert,
@@ -88,8 +89,11 @@ class MQTTTLSTests(unittest.TestCase):
         cls.temp.cleanup()
 
     def context(self, **overrides):
-        host = SimpleNamespace(_log_to_error=lambda message: None)
-        return load_methods(**overrides)["_mqtt_build_ssl_context"](host)
+        host = SimpleNamespace(_access=CloudAccess())
+        with patch.multiple("anycubic_cloud_api.cloud_access", **overrides) if overrides else patch(
+            "anycubic_cloud_api.cloud_access.get_ssl_cert_directory", get_ssl_cert_directory
+        ):
+            return load_methods()["_mqtt_build_ssl_context"](host)
 
     def handshake(self, label="valid", hostname="localhost"):
         context = self.context(get_mqtt_ssl_path_ca=lambda root: str(self.ca_path))
@@ -169,7 +173,10 @@ class MQTTTLSTests(unittest.TestCase):
                 context = self.context()
                 host = MagicMock()
                 host._mqtt_build_ssl_context.return_value = context
-                method = load_methods(mqtt_client=mqtt)["connect_mqtt"]
+                methods = load_methods(mqtt_client=mqtt)
+                host._mqtt_stopping.is_set.return_value = False
+                host._run_mqtt.side_effect = lambda: methods["_run_mqtt"](host)
+                method = methods["connect_mqtt"]
                 if fail:
                     with self.assertRaises(ssl.SSLCertVerificationError):
                         method(host)
@@ -177,6 +184,8 @@ class MQTTTLSTests(unittest.TestCase):
                 else:
                     method(host)
                     client.loop_forever.assert_called_once()
+                self.assertIsNone(host._mqtt_client)
+                host._mqtt_running.clear.assert_called_once()
                 client.tls_set_context.assert_called_once_with(context)
                 client.tls_insecure_set.assert_called_once_with(False)
                 client.connect.assert_called_once_with(host="broker.invalid", port=8883, keepalive=60)

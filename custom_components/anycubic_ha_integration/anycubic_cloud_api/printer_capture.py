@@ -85,6 +85,11 @@ def _safe_payload(payload: object, max_fields: int) -> dict[str, dict[str, objec
     return fields
 
 
+def diagnostic_fields(payload: object) -> dict[str, dict[str, object]]:
+    """Expose the bounded field report, never a copy of the account response."""
+    return _safe_payload(payload, _MAX_FIELDS["cloud"])
+
+
 class PrinterCapture:
     """Keep only sanitized data in memory and serialize access from MQTT and HA."""
 

@@ -9,10 +9,9 @@ import aiohttp
 from aiofiles import open as aio_file_open
 from aiofiles.os import path as aio_path
 
+from ..cloud_access import CloudAccess
 from ..const.api_endpoints import API_ENDPOINT
 from ..const.const import (
-    ACCESS_TOKEN_LOGIN_RETRIES,
-    ACCESS_TOKEN_LOGIN_RETRY_INTERVAL,
     AUTH_DOMAIN,
     BASE_DOMAIN,
     DEFAULT_USER_AGENT,
@@ -26,13 +25,16 @@ from ..exceptions.error_strings import (
     ErrorsAuthTokenExpired,
 )
 from ..exceptions.exceptions import (
+    AnycubicAPIError,
     AnycubicAPIParsingError,
     AnycubicAuthError,
     AnycubicAuthTokensExpired,
+    AnycubicUnavailable,
 )
 from ..models.auth import AnycubicAuthentication, AnycubicAuthMode
 from ..models.http import HTTP_METHODS, AnycubicAPIEndpoint
 from ..printer_capture import PrinterCapture
+from .backoff import CloudBackoff
 
 
 class AnycubicAPIBase:
@@ -43,7 +45,9 @@ class AnycubicAPIBase:
         "_session",
         "_sessionjar",
         "_debug_logger",
-        "_tokens_changed",
+        "_access",
+        "_auth_lock",
+        "backoff",
         "_log_api_call_info",
         "_last_warn_api_duration",
         "_anycubic_auth",
@@ -58,6 +62,7 @@ class AnycubicAPIBase:
         auth_token: str | None = None,
         auth_mode: AnycubicAuthMode | None = None,
         device_id: str | None = None,
+        access: CloudAccess | None = None,
     ) -> None:
         # Cache
         self._cached_web_auth_token_path: str | None = None
@@ -68,7 +73,9 @@ class AnycubicAPIBase:
         self._session: aiohttp.ClientSession = session
         self._sessionjar: aiohttp.CookieJar = cookie_jar
         self._debug_logger: Any = debug_logger
-        self._tokens_changed: bool = False
+        self._access = access or CloudAccess()
+        self._auth_lock = asyncio.Lock()
+        self.backoff = CloudBackoff()
         self._log_api_call_info: bool = False
         self._last_warn_api_duration: int | None = None
         self._anycubic_auth: AnycubicAuthentication | None = None
@@ -96,10 +103,6 @@ class AnycubicAPIBase:
         if self._anycubic_auth is None:
             raise AnycubicAuthError(ErrorsAuth.missing_auth)
         return self._anycubic_auth
-
-    @property
-    def tokens_changed(self) -> bool:
-        return self._tokens_changed
 
     def _log_to_debug(self, msg: str) -> None:
         if self._debug_logger:
@@ -190,13 +193,21 @@ class AnycubicAPIBase:
         try:
             async with h_coro as resp:
                 if is_json:
+                    self.backoff.observe(resp.status, retry_after=resp.headers.get("Retry-After"))
+                    if resp.status == 401:
+                        raise AnycubicAuthTokensExpired(ErrorsAuthTokenExpired.invalid_credentials)
                     resp_data: dict[str, Any] | str = await resp.json()
+                    self.backoff.observe(resp.status, resp_data, resp.headers.get("Retry-After"))
                 else:
                     resp_data = await resp.text()
 
                 response_url = resp.url
-        except Exception:
-            raise AnycubicAPIParsingError(ErrorsAPIParsing.api_error_server_maintenance)
+        except AnycubicAPIError:
+            raise
+        except (aiohttp.ClientError, TimeoutError, OSError):
+            raise AnycubicUnavailable("Anycubic Cloud connection failed.") from None
+        except (TypeError, ValueError):
+            raise AnycubicAPIParsingError(ErrorsAPIParsing.api_error_server_maintenance) from None
 
         time_end: float = time.time()
         time_diff: float = time_end - time_start
@@ -213,7 +224,7 @@ class AnycubicAPIBase:
             )
         if self._log_api_call_info:
             self._log_to_debug(
-                f"Finished fetching {url} in {time_diff:.2f}s."
+                f"Cloud request finished in {time_diff:.2f}s."
             )
 
         if return_url:
@@ -242,6 +253,7 @@ class AnycubicAPIBase:
         with_origin: str | None = AUTH_DOMAIN,
         with_token: bool = True,
     ) -> dict[Any, Any]:
+        self.backoff.check()
         resp = await self._fetch_ext_resp(
             method=endpoint.method,
             base_url=self._build_api_url(endpoint),
@@ -295,19 +307,8 @@ class AnycubicAPIBase:
             auth_mode=auth_mode,
             device_id=device_id,
             auth_access_token=auth_access_token,
+            access=self._access,
         )
-
-    async def _get_user_token_with_access_token_with_retry(self) -> None:
-        retries = ACCESS_TOKEN_LOGIN_RETRIES
-        for x in range(retries):
-            try:
-                await self._get_user_token_with_access_token()
-                return
-            except AnycubicAuthError:
-                if x < retries - 1:
-                    await asyncio.sleep(ACCESS_TOKEN_LOGIN_RETRY_INTERVAL)
-                else:
-                    raise
 
     async def _get_user_token_with_access_token(self) -> None:
         params = self.anycubic_auth.auth_access_token_payload
@@ -317,34 +318,15 @@ class AnycubicAPIBase:
             params=params,
             with_token=False,
         )
-        if not resp or not resp['data']:
-            server_message = resp.get('msg') if resp else None
-            server_code = resp.get('code') if resp else None
-            error_message = ErrorsAuth.access_token_login_failed.format(server_message)
-            self._log_to_debug(
-                f"{error_message} code={server_code} has_response={resp is not None}"
-            )
-            raise AnycubicAuthError(error_message)
-        self.anycubic_auth.set_auth_token(
-            resp['data']['token']
-        )
+        if not isinstance(resp, dict) or "data" not in resp:
+            raise AnycubicAPIParsingError(ErrorsAPIParsing.api_error_server_maintenance)
+        data = resp["data"]
+        if not data:
+            raise AnycubicAuthError(ErrorsAuthTokenExpired.invalid_credentials)
+        if not isinstance(data, dict) or not isinstance(data.get("token"), str) or not data["token"]:
+            raise AnycubicAPIParsingError(ErrorsAPIParsing.api_error_server_maintenance)
+        self.anycubic_auth.set_auth_token(data["token"])
         self._log_to_debug("Logged in and retrieved user token with access_token.")
-
-    def get_auth_config_dict(self) -> dict[str, Any]:
-        self._tokens_changed = False
-
-        return self.anycubic_auth.get_auth_config_dict()
-
-    def load_auth_config_from_dict(
-        self,
-        data: dict[str, Any],
-        minimal: bool = False,
-    ) -> None:
-        self.anycubic_auth.load_auth_config_from_dict(
-            data,
-            minimal=minimal,
-        )
-        self._log_to_debug("Loaded auth tokens from dict.")
 
     async def _load_cached_web_auth_token(self) -> None:
         if (
@@ -366,31 +348,23 @@ class AnycubicAPIBase:
         self,
     ) -> bool:
         await self._load_cached_web_auth_token()
-        if self.anycubic_auth.requires_access_token:
-            try:
-                await self._get_user_token_with_access_token_with_retry()
-            except AnycubicAuthError as error:
-                self._log_to_debug(f"Access-token login failed: {error}")
-                return False
         try:
+            if self.anycubic_auth.requires_access_token:
+                await self._get_user_token_with_access_token()
             await self.get_user_info()
             return True
-        except AnycubicAuthTokensExpired:
-            self._log_to_debug("Tokens expired.")
-            return False
-        except AnycubicAuthError as error:
-            self._log_to_debug(f"User-info auth check failed: {error}")
+        except (AnycubicAuthTokensExpired, AnycubicAuthError):
             return False
 
     async def check_api_tokens(self) -> bool:
-        if not await self._check_can_access_api():
+        # Parallel checks share the result of a successful exchange. Transient
+        # failures must never invalidate a usable session or trigger a new login.
+        async with self._auth_lock:
+            if await self._check_can_access_api():
+                return True
             if self.anycubic_auth.clear_cached_access_user_token():
-                self._tokens_changed = True
-                self._log_to_debug("Cleared cached user token.")
                 return await self._check_can_access_api()
             return False
-
-        return True
 
     async def get_user_info(
         self,
@@ -400,11 +374,13 @@ class AnycubicAPIBase:
         if raw_data:
             return resp
 
-        data: dict[str, Any] | None = resp['data']
-        if resp and resp.get('msg') == 'request error':
-            raise AnycubicAPIParsingError(ErrorsAPIParsing.api_error_user_server_maintenance)
+        if not isinstance(resp, dict) or "data" not in resp:
+            raise AnycubicAPIParsingError(ErrorsAPIParsing.api_error_server_maintenance)
+        data: dict[str, Any] | None = resp["data"]
         if data is None:
             raise AnycubicAuthTokensExpired(ErrorsAuthTokenExpired.invalid_credentials)
+        if not isinstance(data, dict) or not str(data.get("id")).isdecimal() or "user_email" not in data:
+            raise AnycubicAPIParsingError(ErrorsAPIParsing.api_error_server_maintenance)
 
         self.anycubic_auth.set_api_user_id(data['id'])
         self.anycubic_auth.set_api_user_email(data['user_email'])

@@ -12,11 +12,9 @@ from cryptography import x509
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicKey
 
+from ..cloud_access import CloudAccess
 from ..const.const import (
     AC_KNOWN_AID,
-    AC_KNOWN_CID_APP,
-    AC_KNOWN_CID_WEB,
-    AC_KNOWN_SEC,
     AC_KNOWN_VID_APP,
     AC_KNOWN_VID_SLICER_NEXT,
     AC_KNOWN_VID_WEB,
@@ -27,8 +25,6 @@ from ..helpers.helpers import (
     generate_android_app_nonce,
     generate_fake_device_id,
     generate_web_nonce,
-    get_mqtt_ssl_path_ca,
-    get_ssl_cert_directory,
     md5_hex_of_string,
 )
 
@@ -44,9 +40,8 @@ class AnycubicAuthentication:
         "_auth_token",
         "_auth_mode",
         "_app_id",
-        "_app_secret",
+        "_access",
         "_app_version",
-        "_app_client_id",
         "_device_id",
         "_device_type",
         "_auth_cn",
@@ -61,13 +56,13 @@ class AnycubicAuthentication:
         auth_mode: AnycubicAuthMode | None = None,
         device_id: str | None = None,
         auth_access_token: str | None = None,
+        access: CloudAccess | None = None,
     ) -> None:
         self._auth_token: str | None = auth_token
         self._auth_mode: AnycubicAuthMode = auth_mode or AnycubicAuthMode.WEB
         self._app_id: str | None = None
-        self._app_secret: str | None = None
+        self._access = access or CloudAccess()
         self._app_version: str | None = None
-        self._app_client_id: str | None = None
         self._device_id: str | None = device_id
         self._device_type: str | None = None
         self._auth_cn: str | None = None
@@ -75,9 +70,7 @@ class AnycubicAuthentication:
         self._api_user_id: int | None = None
         self._api_user_email: str | None = None
         self._set_app_id()
-        self._set_app_secret()
         self._set_version()
-        self._set_client_id()
         self._set_device_type()
         self._set_cn()
 
@@ -160,9 +153,6 @@ class AnycubicAuthentication:
     def _set_app_id(self) -> None:
         self._app_id = AC_KNOWN_AID
 
-    def _set_app_secret(self) -> None:
-        self._app_secret = AC_KNOWN_SEC
-
     def _set_version(self) -> None:
         if self._auth_mode == AnycubicAuthMode.WEB:
             self._app_version = AC_KNOWN_VID_WEB
@@ -170,12 +160,6 @@ class AnycubicAuthentication:
             self._app_version = AC_KNOWN_VID_SLICER_NEXT
         else:
             self._app_version = AC_KNOWN_VID_APP
-
-    def _set_client_id(self) -> None:
-        if self._auth_mode == AnycubicAuthMode.WEB:
-            self._app_client_id = AC_KNOWN_CID_WEB
-        else:
-            self._app_client_id = AC_KNOWN_CID_APP
 
     def _set_device_type(self) -> None:
         if self._auth_mode == AnycubicAuthMode.ANDROID:
@@ -216,51 +200,14 @@ class AnycubicAuthentication:
 
         return False
 
-    def load_auth_config_from_dict(
-        self,
-        data: dict[str, Any],
-        minimal: bool = False,
-    ) -> None:
-        if 'auth_token' in data:
-            self._auth_token = data['auth_token']
-        if 'device_id' in data:
-            self._device_id = data['device_id']
-        if 'auth_access_token' in data:
-            self._auth_access_token = data['auth_access_token']
-
-        if minimal:
-            return
-
-        if 'app_client_id' in data:
-            self._app_client_id = data['app_client_id']
-        if 'app_id' in data:
-            self._app_id = data['app_id']
-        if 'app_version' in data:
-            self._app_version = data['app_version']
-        if 'app_secret' in data:
-            self._app_secret = data['app_secret']
-        if 'auth_mode' in data:
-            self._auth_mode = AnycubicAuthMode(data['auth_mode'])
-
-    def get_auth_config_dict(self) -> dict[str, Any]:
-        return {
-            'app_client_id': self._app_client_id,
-            'app_id': self._app_id,
-            'app_version': self._app_version,
-            'app_secret': self._app_secret,
-            'auth_token': self._auth_token,
-            'device_id': self._device_id,
-            'auth_access_token': self._auth_access_token,
-            'auth_mode': self._auth_mode,
-        }
-
     def get_auth_headers(
         self,
         with_token: bool = False,
     ) -> dict[str, Any]:
         auth_nonce = self._generate_nonce()
         timestamp = int(time.time() * 1e3)
-        sig_input = f"{self._app_id}{timestamp}{self._app_version}{self._app_secret}{auth_nonce}{self._app_id}"
+        signing_value = self._access.signing_value()
+        sig_input = f"{self._app_id}{timestamp}{self._app_version}{signing_value}{auth_nonce}{self._app_id}"
         signature = hashlib.md5(sig_input.encode('utf-8'))
         auth_headers = {
             'Xx-Device-Type': self._device_type,
@@ -315,8 +262,7 @@ class AnycubicAuthentication:
         return md5_hex_of_string(client_id_string)
 
     def get_anycubic_ca_public_key(self) -> RSAPublicKey:
-        ssl_root = get_ssl_cert_directory()
-        ca_path = get_mqtt_ssl_path_ca(ssl_root)
+        ca_path = self._access.ca_path()
 
         if not path.exists(ca_path):
             raise AnycubicMQTTClientError(ErrorsMQTTClient.cert_ca_missing)

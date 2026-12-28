@@ -1,10 +1,17 @@
 {
   "config": {
     "abort": {
+      "wrong_account": "Verwende das ursprünglich mit diesem Eintrag verbundene Anycubic-Konto.",
+      "rate_limited": "Anycubic begrenzt die Anfragen. Warte vor dem nächsten Versuch.",
+      "invalid_auth": "Anmeldung fehlgeschlagen.",
+      "cannot_connect": "Verbindung zu Anycubic fehlgeschlagen.",
+      "invalid_printer": "Wähle einen Drucker aus diesem Konto.",
       "already_configured": "Bereits konfiguriert.",
       "reauth_successful": "Erneute Anmeldung erfolgreich."
     },
     "error": {
+      "wrong_account": "Verwende das ursprünglich mit diesem Eintrag verbundene Anycubic-Konto.",
+      "rate_limited": "Anycubic begrenzt die Anfragen. Warte vor dem nächsten Versuch.",
       "invalid_auth": "Ungültige Authentifizierung.",
       "invalid_token": "Ungültiger Benutzertoken.",
       "cannot_connect": "Verbindung fehlgeschlagen.",
