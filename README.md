@@ -10,6 +10,8 @@
 
 Home-Assistant-Integration fuer Anycubic-Cloud-Drucker mit Statussensoren, MQTT-Echtzeitupdates, Druck- und Dateifunktionen, ACE-/Materialverwaltung und optionaler Kameraansicht.
 
+> **Inoffizielles Community-Projekt.** Diese Integration läuft in Home Assistant. Sie wird unabhängig von Anycubic entwickelt und betreut. Sie verändert weder die Druckerfirmware noch die Anycubic-App oder den Slicer. Prüfe vor der Einrichtung die [Nutzungsbedingungen von Anycubic](https://www.anycubic.com/en/termsService) und die [Hinweise zum Cloud-Zugriff](#cloud-zugriff).
+
 **0.5.7-beta.2 (Testversion) – Offline-Anzeige:** Panel und Card zeigen bei fehlenden, unbekannten oder ungültigen Fortschritts- und Zeitwerten `-` statt `NaN`, `invalid duration` oder erfundener Nullwerte. Gültige 0 % und 0 Sekunden bleiben sichtbar. Die Animation bleibt bei fehlendem Fortschritt an einer endlichen Grundposition. Zeitgeber starten erst mit gültigen Daten und laufen nach einer Unterbrechung wieder an. ACE-Zuordnung, Entity-IDs, Karteneinstellungen, Platte und Düse bleiben unverändert. Integration und enthaltene/optionale Card: 0.5.7-beta.2. Nach der Installation über Marketplace Home Assistant neu starten.
 
 **0.5.7-beta.1 (Testversion)** übernimmt [PR #58](https://github.com/ljschmitt/hass-anycubic_cloud_v3/pull/58): optionale Druckstart-Einstellungen für Nivellierung, KI-Erkennung, Flow-Kalibrierung, Vibrationskompensation und Zeitraffer sowie den Upload-Fix für skalare Filamentmengen. Ohne explizite Auswahl bleiben die bisherigen Task-Standardwerte erhalten. Lokale/USB-Druckvorbereitungen werden beim Druckerwechsel einschließlich laufender Anfragen verworfen; verspätete Antworten beeinflussen keinen neuen Dialog. ACE-Zuordnung, Entity-IDs, Karteneinstellungen, Platte und Düse bleiben erhalten. Die Wirkung neuer Optionen hängt von Modell und Firmware ab und ist nicht durch einen Testdruck bestätigt. Integration und passende enthaltene/optionale Card: 0.5.7-beta.1. Zum Testen die Beta in Marketplace auswählen und HA nach der Installation neu starten. [Projektwebsite](https://schmittapps.de/anycubic_ha_cloud/).
@@ -422,7 +424,16 @@ Diese Integration steuert und liest 3D-Drucker ueber Anycubic Cloud, Services un
 
 Ich uebernehme keine Haftung fuer Schaeden am 3D-Drucker, an angeschlossenem Zubehoer, an Filament, Druckobjekten oder der Umgebung. Bitte alle Funktionen vorsichtig verwenden, neue Versionen gruendlich testen und insbesondere Steuerbefehle wie Druckstart, Pause, Abbruch, Temperatur-, ACE- und Materialslot-Aenderungen aufmerksam pruefen.
 
-Fuer die Anycubic-MQTT-Verbindung sind die im Projekt enthaltenen Anycubic-TLS-Client-Zertifikatsdateien erforderlich. Sie gehoeren zur Anycubic-Protokollanbindung und enthalten keine benutzerspezifischen Home-Assistant- oder Anycubic-Zugangsdaten. Eigene Tokens, Logs, Screenshots mit Tokens oder lokale Konfigurationsdateien sollten niemals in Issues, Pull Requests oder Releases hochgeladen werden.
+### Cloud-Zugriff
+
+Verwende nur dein eigenes Anycubic-Konto und nur Drucker, für die du eine Zugriffsberechtigung hast. Anycubic kann die Cloud-Schnittstellen ändern oder den Zugriff einschränken. Dadurch können Anmeldung, Statusabfragen und Steuerbefehle ausfallen.
+
+- **Cloud-Anfragen** werden mit einem im Projekt enthaltenen, für alle Installationen gleichen Wert (App-Secret) signiert. Das gilt auch beim Web-Login ohne MQTT.
+- **MQTT** verwendet zusätzlich ein mitgeliefertes TLS-Client-Zertifikat und den zugehörigen privaten Schlüssel. Mit der MQTT-Option `Never Connect` bleibt die MQTT-Verbindung aus. Die Dateien bleiben im Installationspaket. Echtzeitmeldungen und Funktionen, die MQTT-Antworten benötigen, entfallen.
+
+Diese gemeinsamen Werte ersetzen deinen persönlichen Token nicht. Sie stammen aus dem [Ursprungsprojekt](https://github.com/WaresWichall/hass-anycubic_cloud). Eine ausdrückliche Freigabe von Anycubic für ihre Weitergabe ist uns nicht bekannt. Die [Projektlizenz](LICENSE) allein belegt keine Erlaubnis zur Nutzung der Cloud. Beachte die geltenden Gesetze und die [Nutzungsbedingungen von Anycubic](https://www.anycubic.com/en/termsService).
+
+Veröffentliche keine persönlichen Tokens, unbereinigten Protokolle, Screenshots mit Zugangsdaten oder lokalen Konfigurationsdateien.
 
 **MQTT-Zertifikatspruefung (ab 0.4.4):** Die Verbindung verlangt ein gueltiges Broker-Zertifikat der mitgelieferten Anycubic-CA und einen passenden Hostnamen (`CERT_REQUIRED`, `check_hostname=True`); die Paho-Ausnahme fuer unsichere Verbindungen ist deaktiviert. TLS 1.2 ist die Mindestversion. Fehlende, fremde oder abgelaufene Zertifikate und falsche Hostnamen fuehren zum Verbindungsfehler, ohne Rueckfall auf eine ungepruefte Verbindung.
 

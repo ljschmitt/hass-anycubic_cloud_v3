@@ -10,6 +10,8 @@
 
 A Home Assistant integration for Anycubic cloud printers with status sensors, MQTT real-time updates, print and file actions, ACE/material management, and an optional camera view.
 
+> **Unofficial community project.** This integration runs in Home Assistant. The community develops and maintains it independently of Anycubic. It leaves the printer firmware, Anycubic app and slicer unchanged. Before setup, review [Anycubic’s terms of service](https://www.anycubic.com/en/termsService) and the [cloud access notes](#cloud-access).
+
 **0.5.7-beta.2 (test release) – Offline display:** The panel and card display `-` for missing, unknown or invalid progress/time values instead of `NaN`, `invalid duration` or an invented zero. Real 0% and zero seconds remain visible. Missing progress uses finite animation geometry; timers start only with valid values and recover when data returns. ACE mapping, entity IDs, card settings, plate and nozzle are preserved. Integration and bundled/optional standalone card: 0.5.7-beta.2. Restart Home Assistant after installing through Marketplace.
 
 **0.5.7-beta.1 (test release)** includes [PR #58](https://github.com/ljschmitt/hass-anycubic_cloud_v3/pull/58): optional print-start settings for leveling, AI detection, flow calibration, vibration compensation and timelapse, plus the upload fix for scalar filament totals. Omitted settings preserve the existing task defaults. Switching printers invalidates local/USB print preparation even while a request is pending; late responses cannot alter a newer preparation. ACE mappings, entity IDs, card settings, plate and nozzle are preserved. Firmware support for the new options still needs model-specific print testing. Integration and bundled/optional standalone card: 0.5.7-beta.1. Select the beta in Marketplace and restart HA after installation. [Project website](https://schmittapps.de/anycubic_ha_cloud/).
@@ -279,7 +281,14 @@ HACS 2.0.5 still [hardcodes a public Brands CDN URL for update-entity images](ht
 
 Following [Frenck's review](https://github.com/hacs/default/pull/8869#pullrequestreview-5735268964), unused diagnostics, delete/upload/print helpers and their token sample are moved outside the installed integration to [`scripts/anycubic_helpers/`](scripts/anycubic_helpers/README.md). Imports do not execute their actions. The translation generator now runs with `python scripts/build_translations.py`; CI and development instructions use that path. Existing installed files are not removed by this source change until an updated package is installed through the normal workflow.
 
-This integration communicates with Anycubic cloud services and can control supported printer actions. Use it at your own risk and test control functions carefully.
+### Cloud access
+
+Use your own Anycubic account and only access printers you have permission to use. Anycubic may change its cloud interfaces or restrict access. This can interrupt sign-in, status updates and printer controls. Use the integration at your own risk and test control functions carefully.
+
+- **Cloud requests** use a shared value bundled with the project (an app secret) to sign requests. This also applies to web sign-in without MQTT.
+- **MQTT** also uses a bundled TLS client certificate and its private key. The `Never Connect` MQTT option keeps MQTT disconnected. The files remain in the installation package. Live updates and features that depend on MQTT responses are unavailable in this mode.
+
+These shared values do not replace your personal token. They come from the [upstream project](https://github.com/WaresWichall/hass-anycubic_cloud). We are unaware of any explicit permission from Anycubic to redistribute them. The [project license](LICENSE) alone does not grant access to Anycubic’s cloud. Follow applicable laws and [Anycubic’s terms of service](https://www.anycubic.com/en/termsService).
 
 Do not publish Anycubic tokens, Home Assistant credentials, printer IDs, serial numbers, MAC addresses, private URLs, local IP addresses, diagnostics containing personal data, or environment-specific camera mappings.
 
