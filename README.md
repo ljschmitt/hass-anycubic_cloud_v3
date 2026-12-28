@@ -10,6 +10,8 @@
 
 Home-Assistant-Integration fuer Anycubic-Cloud-Drucker mit Statussensoren, MQTT-Echtzeitupdates, Druck- und Dateifunktionen, ACE-/Materialverwaltung und optionaler Kameraansicht.
 
+> **Inoffizielles Community-Projekt.** Diese Integration läuft in Home Assistant. Sie wird unabhängig von Anycubic entwickelt und betreut. Sie verändert weder die Druckerfirmware noch die Anycubic-App oder den Slicer. Prüfe vor der Einrichtung die [Nutzungsbedingungen von Anycubic](https://www.anycubic.com/en/termsService) und die [Hinweise zum Cloud-Zugriff](#cloud-zugriff).
+
 **0.5.6 stabil** ergaenzt die erneute Anmeldung um eine einmalige Uebergabe der bereits geprueften Cloud-Sitzung an denselben Kontoeintrag. Anycubic kann einen sofortigen zweiten Token-Austausch beim Neustart mit „Requests are too frequent“ ablehnen. Die Uebergabe bleibt nur im Speicher, passt ausschliesslich zu denselben Zugangsdaten und wird beim Start erneut geprueft. Damit wird nach der Erfolgsmeldung kein zweiter Login ausgeloest; ungueltige Anmeldungen bleiben Fehler. Druckerauswahl, Entity-IDs, Karteneinstellungen sowie Platte und Duese bleiben erhalten. Integration, Panel und enthaltene/optionale separate Card sind auf 0.5.6 abgestimmt. Aktualisiere ueber Marketplace und starte HA neu.
 
 **0.5.5 stabil** laedt den bestehenden Kontoeintrag nach erfolgreicher erneuter Token-Eingabe immer neu, auch wenn der gueltige Token bereits unveraendert gespeichert war. Damit bleibt die Verbindung nach „falscher Token → richtiger Token“ nicht trotz Erfolgsmeldung im Fehlerzustand. Druckerauswahl, Entity-IDs, Karteneinstellungen sowie Platte und Duese bleiben erhalten. Optionsaenderungen verwenden den nativen HA-Reload ohne doppelten Listener. Integration, Panel und enthaltene/optionale separate Card sind auf 0.5.5 abgestimmt. Aktualisiere ueber Marketplace und starte HA neu.
@@ -392,7 +394,16 @@ Diese Integration steuert und liest 3D-Drucker ueber Anycubic Cloud, Services un
 
 Ich uebernehme keine Haftung fuer Schaeden am 3D-Drucker, an angeschlossenem Zubehoer, an Filament, Druckobjekten oder der Umgebung. Bitte alle Funktionen vorsichtig verwenden, neue Versionen gruendlich testen und insbesondere Steuerbefehle wie Druckstart, Pause, Abbruch, Temperatur-, ACE- und Materialslot-Aenderungen aufmerksam pruefen.
 
-Fuer die Anycubic-MQTT-Verbindung sind die im Projekt enthaltenen Anycubic-TLS-Client-Zertifikatsdateien erforderlich. Sie gehoeren zur Anycubic-Protokollanbindung und enthalten keine benutzerspezifischen Home-Assistant- oder Anycubic-Zugangsdaten. Eigene Tokens, Logs, Screenshots mit Tokens oder lokale Konfigurationsdateien sollten niemals in Issues, Pull Requests oder Releases hochgeladen werden.
+### Cloud-Zugriff
+
+Verwende nur dein eigenes Anycubic-Konto und nur Drucker, für die du eine Zugriffsberechtigung hast. Anycubic kann die Cloud-Schnittstellen ändern oder den Zugriff einschränken. Dadurch können Anmeldung, Statusabfragen und Steuerbefehle ausfallen.
+
+- **Cloud-Anfragen** werden mit einem im Projekt enthaltenen, für alle Installationen gleichen Wert (App-Secret) signiert. Das gilt auch beim Web-Login ohne MQTT.
+- **MQTT** verwendet zusätzlich ein mitgeliefertes TLS-Client-Zertifikat und den zugehörigen privaten Schlüssel. Mit der MQTT-Option `Never Connect` bleibt die MQTT-Verbindung aus. Die Dateien bleiben im Installationspaket. Echtzeitmeldungen und Funktionen, die MQTT-Antworten benötigen, entfallen.
+
+Diese gemeinsamen Werte ersetzen deinen persönlichen Token nicht. Sie stammen aus dem [Ursprungsprojekt](https://github.com/WaresWichall/hass-anycubic_cloud). Eine ausdrückliche Freigabe von Anycubic für ihre Weitergabe ist uns nicht bekannt. Die [Projektlizenz](LICENSE) allein belegt keine Erlaubnis zur Nutzung der Cloud. Beachte die geltenden Gesetze und die [Nutzungsbedingungen von Anycubic](https://www.anycubic.com/en/termsService).
+
+Veröffentliche keine persönlichen Tokens, unbereinigten Protokolle, Screenshots mit Zugangsdaten oder lokalen Konfigurationsdateien.
 
 **MQTT-Zertifikatspruefung (ab 0.4.4):** Die Verbindung verlangt ein gueltiges Broker-Zertifikat der mitgelieferten Anycubic-CA und einen passenden Hostnamen (`CERT_REQUIRED`, `check_hostname=True`); die Paho-Ausnahme fuer unsichere Verbindungen ist deaktiviert. TLS 1.2 ist die Mindestversion. Fehlende, fremde oder abgelaufene Zertifikate und falsche Hostnamen fuehren zum Verbindungsfehler, ohne Rueckfall auf eine ungepruefte Verbindung.
 
