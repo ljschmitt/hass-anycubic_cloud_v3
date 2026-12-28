@@ -10,6 +10,8 @@
 
 A Home Assistant integration for Anycubic cloud printers with status sensors, MQTT real-time updates, print and file actions, ACE/material management, and an optional camera view.
 
+> **Unofficial community project.** This integration runs in Home Assistant. The community develops and maintains it independently of Anycubic. It leaves the printer firmware, Anycubic app and slicer unchanged. Before setup, review [Anycubic’s terms of service](https://www.anycubic.com/en/termsService) and the [cloud access notes](#cloud-access).
+
 **0.5.6 stable** passes the just-validated cloud session once to the same account's reload. Anycubic can reject an immediate second token exchange with `Requests are too frequent`. The handover stays in memory, must match the same credentials and is checked again during startup. This avoids a second login immediately after success; invalid credentials remain an error. Printer selections, entity IDs, card settings, plate and nozzle are preserved. Integration, panel and bundled/optional standalone card are synchronized as 0.5.6. Update through Marketplace and restart HA.
 
 **0.5.5 stable** always reloads the existing account after successful token reauthentication, including when the accepted token matches the saved credentials. This recovers the connection after an invalid token followed by the correct token instead of only displaying success. Printer selections, entity IDs, card settings, plate and nozzle are preserved. Option changes use Home Assistant's native reload flow without a duplicate listener. Integration, panel and bundled/optional standalone card are synchronized as 0.5.5. Update through Marketplace and restart HA.
@@ -255,7 +257,14 @@ HACS 2.0.5 still [hardcodes a public Brands CDN URL for update-entity images](ht
 
 Following [Frenck's review](https://github.com/hacs/default/pull/8869#pullrequestreview-5735268964), unused diagnostics, delete/upload/print helpers and their token sample are moved outside the installed integration to [`scripts/anycubic_helpers/`](scripts/anycubic_helpers/README.md). Imports do not execute their actions. The translation generator now runs with `python scripts/build_translations.py`; CI and development instructions use that path. Existing installed files are not removed by this source change until an updated package is installed through the normal workflow.
 
-This integration communicates with Anycubic cloud services and can control supported printer actions. Use it at your own risk and test control functions carefully.
+### Cloud access
+
+Use your own Anycubic account and only access printers you have permission to use. Anycubic may change its cloud interfaces or restrict access. This can interrupt sign-in, status updates and printer controls. Use the integration at your own risk and test control functions carefully.
+
+- **Cloud requests** use a shared value bundled with the project (an app secret) to sign requests. This also applies to web sign-in without MQTT.
+- **MQTT** also uses a bundled TLS client certificate and its private key. The `Never Connect` MQTT option keeps MQTT disconnected. The files remain in the installation package. Live updates and features that depend on MQTT responses are unavailable in this mode.
+
+These shared values do not replace your personal token. They come from the [upstream project](https://github.com/WaresWichall/hass-anycubic_cloud). We are unaware of any explicit permission from Anycubic to redistribute them. The [project license](LICENSE) alone does not grant access to Anycubic’s cloud. Follow applicable laws and [Anycubic’s terms of service](https://www.anycubic.com/en/termsService).
 
 Do not publish Anycubic tokens, Home Assistant credentials, printer IDs, serial numbers, MAC addresses, private URLs, local IP addresses, diagnostics containing personal data, or environment-specific camera mappings.
 
