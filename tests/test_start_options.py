@@ -12,7 +12,6 @@ from unittest.mock import AsyncMock, Mock
 import test_print_slot_mapping as mapping_tests
 import voluptuous as vol
 import yaml
-
 from anycubic_cloud_api.api.functions import AnycubicAPIFunctions
 from anycubic_cloud_api.data_models.gcode_file import AnycubicGcodeFile
 from anycubic_cloud_api.data_models.orders import PRINT_TASK_OPTIONS, AnycubicStartPrintRequestCloud

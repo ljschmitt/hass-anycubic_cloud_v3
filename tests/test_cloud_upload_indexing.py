@@ -3,10 +3,13 @@ from __future__ import annotations
 
 import asyncio
 import unittest
-from unittest.mock import AsyncMock, call, patch
+from unittest.mock import (
+    AsyncMock,
+    call,
+    patch,
+)
 
 import test_print_slot_mapping as mapping
-
 from anycubic_cloud_api.api.functions import AnycubicAPIFunctions
 from anycubic_cloud_api.const.api_endpoints import API_ENDPOINT
 from anycubic_cloud_api.data_models.printer import AnycubicPrinter
@@ -17,7 +20,6 @@ from anycubic_cloud_api.exceptions.exceptions import (
     AnycubicGcodeParsingError,
     AnycubicRateLimited,
 )
-
 
 FILE = {"id": 10, "gcode_id": 20}
 OTHER = {"id": 11, "gcode_id": 21}
