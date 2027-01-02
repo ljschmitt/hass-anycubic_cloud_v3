@@ -12,6 +12,10 @@ A Home Assistant integration for Anycubic cloud printers with status sensors, MQ
 
 > **Unofficial community project.** This integration runs in Home Assistant. The community develops and maintains it independently of Anycubic. It leaves the printer firmware, Anycubic app and slicer unchanged. Before setup, review [Anycubic’s terms of service](https://www.anycubic.com/en/termsService) and the [cloud access notes](#cloud-access).
 
+**0.5.7-beta.6 (test release) – Cloud upload [#58](https://github.com/ljschmitt/hass-anycubic_cloud_v3/pull/58#issuecomment-8283838284).** When printing with cloud storage enabled, the integration matches the upload by its confirmed file ID. It waits up to 30 seconds for the matching project data and any required material information. If the data remains unavailable, no print is requested. Check the cloud library before uploading again.
+
+If the start acknowledgement is missing, the integration will not automatically repeat the start request. Check the printer before trying again. Once active prints have finished, update the integration in Marketplace and restart Home Assistant. The card is included.
+
 **0.5.7-beta.5 (test release) – Bed leveling in the panel and card.** During “Leveling”, print details stay open even with “Always show” turned off. The dot stays amber as it does during preheating. Timers keep running when valid readings are available. This applies to every model reporting “Leveling”. Returning to “Preheating” or continuing to “Printing” keeps the display open. The automatic leveling option at print start is unchanged.
 
 After active prints finish, update the integration in Marketplace and restart Home Assistant. The bundled card updates with it. Standalone users should then update the [separate card to 0.5.7-beta.5](https://github.com/ljschmitt/hass-anycubic_card/releases/tag/v0.5.7-beta.5). Refresh the dashboard if needed.
@@ -85,7 +89,7 @@ Feedback about additional models is welcome. Never include tokens, private IP ad
 
 ### Print start options
 
-**Cloud upload in development ([#58](https://github.com/ljschmitt/hass-anycubic_cloud_v3/pull/58)).**
+**Cloud upload from 0.5.7-beta.6 ([#58](https://github.com/ljschmitt/hass-anycubic_cloud_v3/pull/58)).**
 With `print_and_upload_save_in_cloud`, Anycubic may list a file before its project data is ready.
 The integration looks for the confirmed file ID and checks the matching G-code metadata in up to five attempts
 within 30 seconds after the upload. If required data is still missing, the file stays in the cloud and no print

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.7-beta.6
 
 - For saved uploads, wait for the claimed file ID, its matching G-code project and any required material data before requesting a print. This handles concurrent uploads and a possible indexing delay behind the missing metadata reported in [#58](https://github.com/ljschmitt/hass-anycubic_cloud_v3/pull/58). Never upload again during the wait.
 - Surface a missing print acknowledgement as unconfirmed. Only temporary uploads retain the bounded retry after an explicit file-not-found rejection.
