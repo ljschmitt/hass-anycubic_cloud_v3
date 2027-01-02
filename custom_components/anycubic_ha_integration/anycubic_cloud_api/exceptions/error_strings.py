@@ -29,6 +29,7 @@ class ErrorsGeneral:
     send_order_fail = str(
         "Error sending order to Anycubic Cloud, is the printer online? Message: {0}"
     )
+    print_unconfirmed = "Print request unconfirmed. Check the printer before trying again."
     file_upload_mismatch = str(
         "File upload mis-match, cannot print."
     )
@@ -148,6 +149,10 @@ class ErrorsGcodeParsing:
     )
     invalid_ext = str(
         "Can only parse gcode files."
+    )
+    upload_not_ready = (
+        "Upload completed, but cloud metadata is not ready. No print request was sent. "
+        "Check the saved file in the cloud library before uploading again."
     )
     fetch_failed = str(
         "Failed to fetch project gcode data."

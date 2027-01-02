@@ -85,6 +85,13 @@ Feedback about additional models is welcome. Never include tokens, private IP ad
 
 ### Print start options
 
+**Cloud upload in development ([#58](https://github.com/ljschmitt/hass-anycubic_cloud_v3/pull/58)).**
+With `print_and_upload_save_in_cloud`, Anycubic may list a file before its project data is ready.
+The integration looks for the confirmed file ID and checks the matching G-code metadata in up to five attempts
+within 30 seconds after the upload. If required data is still missing, the file stays in the cloud and no print
+is requested. Check the cloud library before uploading again. If a submitted order lacks an acknowledgement,
+check the printer first. An uncertain start is never repeated automatically.
+
 The upload forms and the print dialog for local and USB files offer five per-job options.
 In Home Assistant, add any of these fields under `data` on `print_and_upload_save_in_cloud`,
 `print_and_upload_no_cloud_save`, `print_file_local` or `print_file_udisk`. Keep the existing printer,

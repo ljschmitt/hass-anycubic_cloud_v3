@@ -1,7 +1,6 @@
 """Exercise rack-only and ACE printing with real models and offline cloud boundaries."""
 from __future__ import annotations
 
-import ast
 import sys
 import unittest
 from pathlib import Path
@@ -13,23 +12,11 @@ import test_print_slot_mapping as mapping_tests
 ROOT = Path(__file__).resolve().parents[1] / "custom_components/anycubic_ha_integration"
 sys.path.insert(0, str(ROOT))
 
+from anycubic_cloud_api.api.functions import AnycubicAPIFunctions  # noqa: E402
 from anycubic_cloud_api.const.enums import AnycubicOrderID  # noqa: E402
-from anycubic_cloud_api.data_models.orders import AnycubicProjectCtrlOrderRequest, AnycubicStartPrintRequestCloud  # noqa: E402
-from anycubic_cloud_api.data_models.print_response import AnycubicPrintResponse  # noqa: E402
+from anycubic_cloud_api.data_models.orders import AnycubicProjectCtrlOrderRequest  # noqa: E402
 from anycubic_cloud_api.data_models.printer import AnycubicPrinter  # noqa: E402
-from anycubic_cloud_api.exceptions.error_strings import ErrorsGcodeParsing, ErrorsGeneral  # noqa: E402
-from anycubic_cloud_api.exceptions.exceptions import AnycubicAPIError, AnycubicGcodeParsingError  # noqa: E402
-
-NAMES = {"print_with_cloud_file_id", "print_with_cloud_gcode_id", "print_and_upload_save_in_cloud", "print_and_upload_no_cloud_save"}
-tree = ast.parse((ROOT / "anycubic_cloud_api/api/functions.py").read_text(encoding="utf-8"))
-owner = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "AnycubicAPIFunctions")
-selected = [n for n in owner.body if isinstance(n, ast.AsyncFunctionDef) and n.name in NAMES]
-assert len(selected) == len(NAMES)
-module = ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0), *selected],
-                    type_ignores=[])
-namespace = dict(globals())
-exec(compile(ast.fix_missing_locations(module), "functions.py", "exec"), namespace)
-OfflineAPI = type("OfflineAPI", (), {name: namespace[name] for name in NAMES})
+from anycubic_cloud_api.exceptions.exceptions import AnycubicAPIError  # noqa: E402
 
 
 def printer(model=20030, ace_count=0, rack=True):
@@ -37,17 +24,17 @@ def printer(model=20030, ace_count=0, rack=True):
     boxes = [box(-1, ["PLA", "PETG", "ABS", "TPU"])] if rack else []
     boxes += [box(i, ["PLA", "ASA", "PETG", "ABS"]) for i in range(ace_count)]
     return AnycubicPrinter(api_parent=SimpleNamespace(), machine_type=model, machine_name="Test printer", id=1,
-                          multi_color_box=boxes, ignore_init_errors=True)
+                           multi_color_box=boxes, ignore_init_errors=True)
 
 
 class RackPrintingTests(unittest.IsolatedAsyncioTestCase):
     def api(self):
-        api = OfflineAPI()
+        api = object.__new__(AnycubicAPIFunctions)
         api._send_order_start_print = AsyncMock(return_value="accepted")
         api.fetch_project_gcode_info_fdm = AsyncMock(return_value=SimpleNamespace(
-            id=10, slice_material_info_list=[{"material_type": "TPU", "filament_used": 1, "paint_index": 0}]))
+            id=10, gcode_id=20, slice_material_info_list=[{"material_type": "TPU", "filament_used": 1, "paint_index": 0}]))
         api.upload_file_to_cloud = AsyncMock(return_value=10)
-        api.get_latest_cloud_file = AsyncMock(return_value=SimpleNamespace(id=10, gcode_id=20))
+        api.get_user_cloud_files = AsyncMock(return_value=[SimpleNamespace(id=10, gcode_id=20)])
         api.read_gcode_file = AsyncMock(return_value=SimpleNamespace(
             material_list=[{"material_type": "TPU", "filament_used": 1, "paint_index": 0}]))
         return api
@@ -78,7 +65,8 @@ class RackPrintingTests(unittest.IsolatedAsyncioTestCase):
         for path in ("print_with_cloud_gcode_id", "print_and_upload_save_in_cloud", "print_and_upload_no_cloud_save"):
             with self.subTest(path=path):
                 device, api = printer(), self.api()
-                kwargs = {"gcode_id": 20} if path == "print_with_cloud_gcode_id" else {"file_bytes": b"; test", "file_name": "test.gcode"}
+                kwargs = ({"gcode_id": 20} if path == "print_with_cloud_gcode_id"
+                          else {"file_bytes": b"; test", "file_name": "test.gcode"})
                 response = await getattr(api, path)(device, slot_index_list=[-1], **kwargs)
                 self.assertEqual(response.event_dict["ams_box_mapping"][0]["ams_index"], 3)
                 api._send_order_start_print.assert_awaited_once()

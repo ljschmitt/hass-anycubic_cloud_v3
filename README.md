@@ -154,6 +154,14 @@ für sie gültige Gesamtwerte meldet.
 
 ### Optionen beim Druckstart
 
+**Cloud-Upload im Entwicklungsstand ([#58](https://github.com/ljschmitt/hass-anycubic_cloud_v3/pull/58)).**
+Bei `print_and_upload_save_in_cloud` kann Anycubic die Datei schon anzeigen, während die Projektdaten noch fehlen.
+Die Integration sucht die bestätigte Datei-ID und prüft die zugehörigen G-Code-Daten in bis zu fünf Versuchen
+innerhalb von maximal 30 Sekunden nach dem Upload. Fehlen die benötigten Daten weiterhin, bleibt die Datei in
+der Cloud und es wird kein Druck angefordert. Prüfe vor einem erneuten Upload die Cloud-Bibliothek.
+Fehlt nach dem Senden die Auftragsbestätigung, prüfe zuerst den Drucker. Der Start wird bei unklarem Ergebnis
+nicht automatisch wiederholt.
+
 Beim Hochladen sowie beim Drucken aus dem internen Speicher oder von USB stehen fünf Optionen
 pro Druckauftrag zur Verfügung. In Home Assistant kannst du einzelne Felder unter `data` bei
 `print_and_upload_save_in_cloud`, `print_and_upload_no_cloud_save`, `print_file_local` oder

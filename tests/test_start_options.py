@@ -5,9 +5,7 @@ import ast
 import asyncio
 import itertools
 import json
-import sys
 import unittest
-from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
@@ -15,15 +13,13 @@ import test_print_slot_mapping as mapping_tests
 import voluptuous as vol
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1] / "custom_components" / "anycubic_ha_integration"
-sys.path.append(str(ROOT))
-
 from anycubic_cloud_api.api.functions import AnycubicAPIFunctions
 from anycubic_cloud_api.data_models.gcode_file import AnycubicGcodeFile
 from anycubic_cloud_api.data_models.orders import PRINT_TASK_OPTIONS, AnycubicStartPrintRequestCloud
 from anycubic_cloud_api.data_models.printer import AnycubicPrinter
 from anycubic_cloud_api.exceptions.exceptions import AnycubicGcodeParsingError
 
+ROOT = mapping_tests.INTEGRATION_ROOT
 KEYS = ("auto_leveling", "ai_detect", "flow_calibration", "vibration_compensation", "camera_timelapse")
 SINGLE_MATERIAL = (
     b"; filament used [mm] = 4100.0\n"
@@ -104,9 +100,10 @@ class TestPrintOptions(unittest.IsolatedAsyncioTestCase):
         api = object.__new__(AnycubicAPIFunctions)
         api._fetch_api_resp = AsyncMock(return_value={"code": 1, "data": {"msgid": "test"}})
         api.upload_file_to_cloud = AsyncMock(return_value=10)
-        api.get_latest_cloud_file = AsyncMock(return_value=SimpleNamespace(id=10, gcode_id=20))
+        api.get_user_cloud_files = AsyncMock(return_value=[SimpleNamespace(id=10, gcode_id=20)])
         material = [{"material_type": "PLA+", "filament_used": 12.5, "paint_index": 0}]
-        api.fetch_project_gcode_info_fdm = AsyncMock(return_value=SimpleNamespace(id=10, slice_material_info_list=material))
+        api.fetch_project_gcode_info_fdm = AsyncMock(return_value=SimpleNamespace(
+            id=10, gcode_id=20, slice_material_info_list=material))
         box = mapping_tests.PrintSlotMappingTests._box(0, ["PLA+"] * 4)
         box["slots"][0]["color"] = [30, 60, 90]
         printer = AnycubicPrinter(api_parent=api, machine_type=20025, machine_name="Anycubic Kobra S1",

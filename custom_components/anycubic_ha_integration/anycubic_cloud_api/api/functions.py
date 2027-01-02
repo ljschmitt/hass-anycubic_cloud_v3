@@ -274,6 +274,8 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         resp = await self._fetch_api_resp(endpoint=API_ENDPOINT.user_files, params=params)
         if raw_data:
             return resp
+        if not isinstance(resp, dict) or resp.get("code", 1) not in (1, "1") or "data" not in resp:
+            raise AnycubicAPIError("Failed to read the cloud file list.")
 
         data = resp['data']
 
@@ -341,9 +343,19 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         if raw_data:
             return resp
 
-        data = resp['data']
-
-        return AnycubicProject.from_gcode_json(self, data)
+        if not isinstance(resp, dict):
+            raise AnycubicAPIParsingError(ErrorsGcodeParsing.fetch_failed)
+        if resp.get("msg") == AnycubicServerMessage.FILE_NOT_FOUND:
+            return None
+        if resp.get("code", 1) not in (1, "1") or "data" not in resp:
+            raise AnycubicAPIError(ErrorsGcodeParsing.fetch_failed)
+        data = resp["data"]
+        if data is None or data == {} or data == []:
+            return None
+        try:
+            return AnycubicProject.from_gcode_json(self, data)
+        except (KeyError, TypeError, ValueError):
+            raise AnycubicGcodeParsingError(ErrorsGcodeParsing.fetch_failed) from None
 
     @overload
     async def delete_file_from_cloud(
@@ -1962,7 +1974,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
         ams_box_mapping: list[AnycubicMaterialMapping] | None = None,
         temp_file: bool = False,
         task_options: dict[str, bool] | None = None,
-    ) -> str | None:
+    ) -> str:
         if printer is None:
             raise AnycubicAPIError(ErrorsGeneral.no_printer_to_print)
 
@@ -1978,10 +1990,9 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
             task_options=task_options,
         )
 
-        result = None
-        try_count = 0
-
-        while result is None and try_count < 3:
+        # A missing acknowledgement can still mean the printer accepted the job.
+        # Only a temporary file explicitly rejected as missing can be retried.
+        for attempt in range(3):
             try:
                 result = await self._send_order_start_print(
                     printer=printer,
@@ -1989,11 +2000,43 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
                     ams_box_mapping=ams_box_mapping,
                 )
             except AnycubicFileNotFoundError:
+                if not temp_file or attempt == 2:
+                    raise
                 await asyncio.sleep(3)
+                continue
+            if result:
+                return result
+            break
+        raise AnycubicAPIError(ErrorsGeneral.print_unconfirmed)
 
-            try_count += 1
+    async def _uploaded_project(self, file_id: int, require_materials: bool) -> AnycubicProject:
+        """Wait only for read-side indexing. The upload and print stay outside this loop."""
+        if file_id <= 0:
+            raise AnycubicAPIError(ErrorsGeneral.file_upload_mismatch)
 
-        return result
+        gcode_id = None
+        for delay in (0, 1, 2, 4, 8):
+            if delay:
+                await asyncio.sleep(delay)
+            if gcode_id is None:
+                rows = await self.get_user_cloud_files(printable=True, machine_type=0)
+                matches = [row for row in rows or [] if row.id == file_id]
+                if len(matches) > 1:
+                    raise AnycubicAPIError(ErrorsGeneral.file_upload_mismatch)
+                if not matches or not matches[0].gcode_id:
+                    continue
+                gcode_id = matches[0].gcode_id
+                if gcode_id < 0:
+                    raise AnycubicAPIError(ErrorsGeneral.cloud_file_no_gcodeid)
+
+            project = await self.fetch_project_gcode_info_fdm(gcode_id)
+            if project is None:
+                continue
+            if project.id != file_id or project.gcode_id != gcode_id:
+                raise AnycubicAPIError(ErrorsGeneral.file_upload_mismatch)
+            if not require_materials or project.slice_material_info_list:
+                return project
+        raise AnycubicGcodeParsingError(ErrorsGcodeParsing.upload_not_ready)
 
     async def print_with_cloud_gcode_id(
         self,
@@ -2016,7 +2059,18 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
 
         if not proj:
             raise AnycubicGcodeParsingError(ErrorsGcodeParsing.fetch_failed)
+        if proj.gcode_id != gcode_id:
+            raise AnycubicAPIError(ErrorsGeneral.file_upload_mismatch)
+        return await self._print_cloud_project(printer, proj, slot_index_list, file_name, task_options)
 
+    async def _print_cloud_project(
+        self,
+        printer: AnycubicPrinter,
+        proj: AnycubicProject,
+        slot_index_list: list[int] | None,
+        file_name: str | None,
+        task_options: dict[str, bool] | None,
+    ) -> AnycubicPrintResponse:
         if slot_index_list is not None:
 
             material_list = proj.slice_material_info_list
@@ -2051,7 +2105,7 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
             saved_in_cloud=True,
             file_name=file_name,
             cloud_file_id=proj.id,
-            gcode_id=gcode_id,
+            gcode_id=proj.gcode_id,
             material_list=proj.slice_material_info_list,
             ams_box_mapping=ams_box_mapping,
         )
@@ -2079,17 +2133,15 @@ class AnycubicAPIFunctions(AnycubicAPIBase):
             file_name=file_name,
             file_bytes=file_bytes,
         )
-        latest_cloud_file = await self.get_latest_cloud_file()
+        try:
+            async with asyncio.timeout(30):
+                project = await self._uploaded_project(cloud_file_id, slot_index_list is not None)
+        except TimeoutError:
+            raise AnycubicGcodeParsingError(ErrorsGcodeParsing.upload_not_ready) from None
 
-        if not latest_cloud_file or latest_cloud_file.id != cloud_file_id:
-            raise AnycubicAPIError(ErrorsGeneral.file_upload_mismatch)
-
-        if latest_cloud_file.gcode_id is None:
-            raise AnycubicAPIError(ErrorsGeneral.cloud_file_no_gcodeid)
-
-        return await self.print_with_cloud_gcode_id(
+        return await self._print_cloud_project(
             printer=printer,
-            gcode_id=latest_cloud_file.gcode_id,
+            proj=project,
             slot_index_list=slot_index_list,
             file_name=file_name,
             task_options=task_options,
